@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "recast-rna"
-version = "1.0.1"
+version = "1.0.2"
 description = "ReCAST-RNA: Non-Monotonic Remasking via Cross-Attention and Structural Trajectories for Protein-Conditioned RNA Sequence Design"
 readme = "README.md"
 license = {text = "Apache-2.0"}
 requires-python = ">=3.10"
 authors = [
-  {name = "Ik-Gyun Lim"}
+  {name = "Ik-Gyun Lim", email = "limikgyun@pusan.ac.kr"}
 ]
 dependencies = [
   "numpy>=1.24",
