@@ -122,7 +122,7 @@ def render_standardized_figures() -> None:
         if mk == "codr_kpart83":
             if tk == "nelfe_70nt_hit10":
                 return 0.0, 0.0
-            ent = e4["multiseed_9run_raw_unguarded"][tk]["codr_kpartition"]
+            ent = e4["multiseed_9run_valid_guarded"][tk]["codr_kpartition"]
             return float(ent["primary"]), float(ent["sd_9run"])
         ent = e2["tiers"][tk][mk]
         return float(ent["primary_t0_s0"]), float(ent["combined_9run_sd"])

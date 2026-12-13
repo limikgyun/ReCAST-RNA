@@ -26,32 +26,76 @@ def _cmd_verify_audit(args: argparse.Namespace) -> int:
         print(f"[ERROR] Candidate audit CSV not found at: {csv_path}", file=sys.stderr)
         return 1
 
+    required_cols = {
+        "construct_id", "species", "uniprot_id", "method", "rna_sequence",
+        "oracle_seed11", "oracle_seed22", "oracle_seed33", "oracle_ensemble_mean",
+        "hit_threshold", "raw_threshold_pass", "homopolymer_collapse_flag_ge55pct",
+        "in_panel_K10", "in_panel_K25", "in_panel_K50", "in_panel_K100",
+    }
     rows: List[Dict[str, str]] = []
     with csv_path.open("r", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
+        if not reader.fieldnames or not required_cols.issubset(set(reader.fieldnames)):
+            print(f"[ERROR] CSV missing required columns: {sorted(required_cols - set(reader.fieldnames or ( )))}", file=sys.stderr)
+            return 1
         for r in reader:
             rows.append(r)
+
+    if not rows:
+        print(f"[ERROR] Candidate audit CSV contains 0 candidate rows: {csv_path}", file=sys.stderr)
+        return 1
+
+    higher_is_better_cids = {"ELAVL1_HuR", "SRSF1"}
+    for idx_r, r in enumerate(rows):
+        seq = r["rna_sequence"].strip().upper()
+        if not seq or any(ch not in {"A", "C", "G", "U"} for ch in seq):
+            print(f"[ERROR] Invalid RNA sequence at row {idx_r}: {seq!r}", file=sys.stderr)
+            return 1
+        s11, s22, s33 = float(r["oracle_seed11"]), float(r["oracle_seed22"]), float(r["oracle_seed33"])
+        ens_recomp = (s11 + s22 + s33) / 3.0
+        ens_csv = float(r["oracle_ensemble_mean"])
+        if abs(ens_recomp - ens_csv) > 1.5e-3:
+            print(f"[ERROR] Ensemble mean mismatch at row {idx_r}: csv={ens_csv} vs recomputed={ens_recomp:.4f}", file=sys.stderr)
+            return 1
+        thr = float(r["hit_threshold"])
+        hib = r["construct_id"] in higher_is_better_cids
+        expected_pass = int((ens_csv >= thr) if hib else (ens_csv <= thr))
+        if int(r["raw_threshold_pass"]) != expected_pass:
+            print(f"[ERROR] Threshold pass flag mismatch at row {idx_r}: csv={r['raw_threshold_pass']} vs expected={expected_pass}", file=sys.stderr)
+            return 1
+        max_cand_base = max(seq.count(b) / float(len(seq)) for b in ("A", "C", "G", "U"))
+        expected_coll = int(max_cand_base >= 0.55)
+        if int(r["homopolymer_collapse_flag_ge55pct"]) != expected_coll:
+            print(f"[ERROR] Candidate collapse flag mismatch at row {idx_r}", file=sys.stderr)
+            return 1
+        f10, f25, f50, f100 = int(r["in_panel_K10"]), int(r["in_panel_K25"]), int(r["in_panel_K50"]), int(r["in_panel_K100"])
+        if not (f10 <= f25 <= f50 <= f100 == 1):
+            print(f"[ERROR] Non-nested panel flags at row {idx_r}: {(f10, f25, f50, f100)}", file=sys.stderr)
+            return 1
 
     by_mc: Dict[tuple, List[Dict[str, str]]] = {}
     for r in rows:
         by_mc.setdefault((r["method"], r["construct_id"]), []).append(r)
 
     print("========================================================================================")
-    print(" ReCAST-RNA Candidate-Level Audit Verification (PanStruct-83 Equal-Pool Comparators)")
+    print(" ReCAST-RNA Candidate-Level Audit Verification (Independent Recomputation & Nesting)")
     print("========================================================================================")
-    print(f"Loaded {len(rows)} candidate rows from {csv_path.name}\n")
+    print(f"Verified {len(rows)} candidate rows from {csv_path.name}\n")
 
     unseen_pufs = ["PUM1_828_1176", "PUM2_706_1059", "PUM1_MUT3_1"]
     seen_rbps = ["ELAVL1_HuR", "SRSF1", "PUF4_537_888"]
+    expected_methods = ("FT-RNAtranslator_PanStruct83", "Monotonic_FT-ProRB_PanStruct83", "ReCAST-RNA_PanStruct83")
 
-    for method in ("FT-RNAtranslator_PanStruct83", "Monotonic_FT-ProRB_PanStruct83", "ReCAST-RNA_PanStruct83"):
+    for method in expected_methods:
         print(f"--- Method: {method} ---")
         puf_h10_num = 0
+        puf_wt2_h10_num = 0
         seen_h10_num = 0
         for cid in seen_rbps + unseen_pufs + ["NELFE_70nt"]:
             sub = by_mc.get((method, cid), [])
-            if not sub:
-                continue
+            if len(sub) != 100:
+                print(f"[ERROR] Expected 100 candidate rows for {(method, cid)}, found {len(sub)}", file=sys.stderr)
+                return 1
             total_nt = sum(len(x["rna_sequence"]) for x in sub)
             max_panel_base = max(
                 sum(x["rna_sequence"].count(b) for x in sub) / float(max(1, total_nt))
@@ -61,10 +105,21 @@ def _cmd_verify_audit(args: argparse.Namespace) -> int:
             counts = {}
             for k_col, k_val in (("in_panel_K10", 10), ("in_panel_K25", 25), ("in_panel_K50", 50), ("in_panel_K100", 100)):
                 k_rows = [x for x in sub if int(x[k_col]) == 1]
-                valid_hits = sum(int(x["raw_threshold_pass"]) for x in k_rows) if panel_non_collapsed else 0
+                if len(k_rows) != k_val:
+                    print(f"[ERROR] Expected K={k_val} selected rows for {(method, cid)}, found {len(k_rows)}", file=sys.stderr)
+                    return 1
+                thr = float(sub[0]["hit_threshold"])
+                hib = cid in higher_is_better_cids
+                recomp_raw_hits = sum(
+                    1 for x in k_rows
+                    if ((float(x["oracle_ensemble_mean"]) >= thr) if hib else (float(x["oracle_ensemble_mean"]) <= thr))
+                )
+                valid_hits = recomp_raw_hits if panel_non_collapsed else 0
                 counts[k_val] = (valid_hits, len(k_rows))
             if cid in unseen_pufs:
                 puf_h10_num += counts[10][0]
+            if cid in ("PUM1_828_1176", "PUM2_706_1059"):
+                puf_wt2_h10_num += counts[10][0]
             if cid in seen_rbps:
                 seen_h10_num += counts[10][0]
             print(
@@ -77,7 +132,8 @@ def _cmd_verify_audit(args: argparse.Namespace) -> int:
             )
         print(
             f"  => Seen RBP HitRate@10 (Precision@10): {seen_h10_num}/30 ({100.0 * seen_h10_num / 30.0:.1f}%) | "
-            f"Held-Out PUF HitRate@10 (Precision@10): {puf_h10_num}/30 ({100.0 * puf_h10_num / 30.0:.1f}%)\n"
+            f"Held-Out PUF (3-construct) HitRate@10: {puf_h10_num}/30 ({100.0 * puf_h10_num / 30.0:.1f}%) | "
+            f"Held-Out WT PUF (PUM1+PUM2) HitRate@10: {puf_wt2_h10_num}/20 ({100.0 * puf_wt2_h10_num / 20.0:.1f}%)\n"
         )
     return 0
 

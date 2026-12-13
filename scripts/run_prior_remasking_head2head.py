@@ -85,10 +85,10 @@ def pick_idle_gpus(max_n: int = 3) -> List[int]:
     cand = []
     for line in out.strip().splitlines():
         g_idx, mem, util = [int(x.strip()) for x in line.split(",")]
-        if g_idx != 3 and mem < 300 and util < 10:
+        if mem < 300 and util < 10:
             cand.append(g_idx)
     if not cand:
-        raise RuntimeError("No clean idle GPUs found (GPU 3 strictly excluded).")
+        raise RuntimeError("No clean idle GPUs found (<300 MiB, <10% util).")
     return cand[:max_n]
 
 
@@ -267,7 +267,6 @@ def score_ranked_panel(
 def eval_train_seed_worker(cfg: Dict[str, Any]) -> Dict[str, Any]:
     t_idx = int(cfg["t_idx"])
     gpu_id = int(cfg["gpu_id"])
-    assert gpu_id != 3, "Strictly never touch GPU 3!"
     torch.cuda.set_device(gpu_id)
     device = torch.device(f"cuda:{gpu_id}")
 
@@ -437,6 +436,8 @@ def main() -> None:
             "seen_rbp_hit100": _agg(SEEN_CIDS, "valid_hit_at_100"),
             "unseen_puf_hit10": _agg(UNSEEN_PUF_CIDS, "valid_hit_at_10"),
             "unseen_puf_hit100": _agg(UNSEEN_PUF_CIDS, "valid_hit_at_100"),
+            "wt_puf_pum1_pum2_hit10": _agg(["PUM1_828_1176", "PUM2_706_1059"], "valid_hit_at_10"),
+            "wt_puf_pum1_pum2_hit100": _agg(["PUM1_828_1176", "PUM2_706_1059"], "valid_hit_at_100"),
             "nelfe_70nt_hit25": _agg(["NELFE_70nt"], "valid_hit_at_25"),
             "nelfe_70nt_hit50": _agg(["NELFE_70nt"], "valid_hit_at_50"),
             "nelfe_70nt_hit100": _agg(["NELFE_70nt"], "valid_hit_at_100"),

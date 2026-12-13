@@ -1,4 +1,3 @@
-import os
 """
 Build leak-free, core-disjoint quantitative RBP-RNA dataset archive (28,492 rows across 5 direct constructs)
 to pair with pnu141's existing 219,934-row RNAcompete data.npz (HuR, SRSF1), yielding 7 constructs across 3 tiers:
@@ -17,6 +16,7 @@ Split codes for Unseen RBP & Unseen Family (0 gen_train/gen_val rows!):
 """
 from __future__ import annotations
 
+import os
 import hashlib
 import json
 import math
@@ -43,19 +43,19 @@ def fetch_uniprot_seq(accession: str, start_1idx: int | None = None, end_1idx: i
 
 def mutate_pum1_mut3_1(pum1_rbd: str) -> str:
     """
-    Jarmoskaite et al. 2019 PUM1 MUT3-1 (repeat 6 U->G specificity switch in human PUM1 RBD 828-1176:
-    N1043S, Y1044N, Q1047E -> local 1-indexed positions 216, 217, 220 inside 828..1176).
-    Verify exact wild-type residues before mutating; fallback to tagged sequence if isoform indexing differs.
+    Cheong & Hall (PNAS 2006), Addgene Plasmid #73304, and Jarmoskaite et al. (Molecular Cell 2019)
+    human PUM1-HD MUT3-1 (C935N in canonical Q14671-1 Repeat 3 tripartite recognition helix:
+    wild-type `LALQMYGCRVIQKALE` -> mutant `LALQMYGNRVIQKALE`, switching Repeat 3 base contact C->N).
+    Enforces strict assertion so silent wild-type fallback can never occur.
     """
-    arr = list(pum1_rbd)
-    # Search canonical R6 tripartite motif NY..Q around offset 210..230
-    for idx in range(195, min(240, len(arr) - 5)):
-        if arr[idx] == "N" and arr[idx + 1] == "Y" and arr[idx + 4] == "Q":
-            arr[idx] = "S"
-            arr[idx + 1] = "N"
-            arr[idx + 4] = "E"
-            return "".join(arr)
-    return "".join(arr)
+    wt_motif = "LALQMYGCRVIQKALE"
+    mut_motif = "LALQMYGNRVIQKALE"
+    pos = pum1_rbd.find(wt_motif)
+    if pos < 0 or pum1_rbd.count(wt_motif) != 1:
+        raise RuntimeError(f"Expected unique Repeat-3 motif {wt_motif!r} in PUM1 RBD; count={pum1_rbd.count(wt_motif)}")
+    mutated = pum1_rbd[:pos] + mut_motif + pum1_rbd[pos + len(wt_motif) :]
+    assert mutated != pum1_rbd and sum(a != b for a, b in zip(mutated, pum1_rbd)) == 1
+    return mutated
 
 
 def read_xlsx_sheet(path: Path, sheet_num: int):

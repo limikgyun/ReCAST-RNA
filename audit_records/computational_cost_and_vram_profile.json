@@ -6,33 +6,33 @@
     "rna_len_nt": 48,
     "prot_len_aa": 354,
     "rnatranslator_draft_M100_sec_mean_sd": [
-      1.163,
-      1.047
+      0.93,
+      0.524
     ],
     "rnatranslator_draft_M150_sec_mean_sd": [
-      1.354,
-      0.076
+      1.406,
+      0.078
     ],
     "ft_rnatranslator_M100_sec_mean_sd": [
-      0.49,
-      0.026
+      0.498,
+      0.018
     ],
     "protein_encode_cache_sec_mean_sd": [
-      0.061,
+      0.062,
       0.001
     ],
     "recast_6pass_trunk_M100_sec_mean_sd": [
-      7.576,
-      0.662
+      7.541,
+      0.364
     ],
     "ctraj_and_diversity_ranking_sec_mean_sd": [
-      0.003,
-      0.0002
+      0.0029,
+      0.0001
     ],
-    "recast_end_to_end_incl_draft_M100_sec": 8.802,
+    "recast_end_to_end_incl_draft_M100_sec": 8.536,
     "monotonic_modeB6_plus_modeA12_total_sec": [
-      20.658,
-      0.237
+      21.1,
+      0.356
     ],
     "peak_vram_draft_gib": 3.538,
     "peak_vram_recast_M100_gib": 9.56
@@ -41,33 +41,33 @@
     "rna_len_nt": 70,
     "prot_len_aa": 280,
     "rnatranslator_draft_M100_sec_mean_sd": [
-      0.82,
-      0.194
+      0.843,
+      0.117
     ],
     "rnatranslator_draft_M150_sec_mean_sd": [
-      1.481,
-      0.097
+      1.559,
+      0.098
     ],
     "ft_rnatranslator_M100_sec_mean_sd": [
-      0.697,
-      0.036
+      0.729,
+      0.009
     ],
     "protein_encode_cache_sec_mean_sd": [
-      0.058,
+      0.062,
       0.001
     ],
     "recast_6pass_trunk_M100_sec_mean_sd": [
-      7.99,
-      0.013
+      8.128,
+      0.008
     ],
     "ctraj_and_diversity_ranking_sec_mean_sd": [
-      0.0031,
+      0.0032,
       0.0001
     ],
-    "recast_end_to_end_incl_draft_M100_sec": 8.871,
+    "recast_end_to_end_incl_draft_M100_sec": 9.036,
     "monotonic_modeB6_plus_modeA12_total_sec": [
-      20.787,
-      0.147
+      20.885,
+      0.072
     ],
     "peak_vram_draft_gib": 3.425,
     "peak_vram_recast_M100_gib": 9.602
@@ -83,7 +83,7 @@
       "alloc_100x6_hit100_pct": 51.0,
       "alloc_100x6_ctraj_hit10_pct": 80.0,
       "alloc_150x4_ctraj_hit100_pct": 57.0,
-      "alloc_150x4_ctraj_hit10_pct": 50.0
+      "alloc_150x4_ctraj_hit10_pct": 70.0
     },
     "SRSF1": {
       "alloc_100x6_hit100_pct": 47.0,
@@ -101,19 +101,19 @@
       "alloc_100x6_hit100_pct": 24.0,
       "alloc_100x6_ctraj_hit10_pct": 30.0,
       "alloc_150x4_ctraj_hit100_pct": 12.0,
-      "alloc_150x4_ctraj_hit10_pct": 0.0
+      "alloc_150x4_ctraj_hit10_pct": 30.0
     },
     "PUM2_706_1059": {
       "alloc_100x6_hit100_pct": 55.0,
       "alloc_100x6_ctraj_hit10_pct": 90.0,
       "alloc_150x4_ctraj_hit100_pct": 50.0,
-      "alloc_150x4_ctraj_hit10_pct": 30.0
+      "alloc_150x4_ctraj_hit10_pct": 60.0
     },
     "PUM1_MUT3_1": {
-      "alloc_100x6_hit100_pct": 14.0,
-      "alloc_100x6_ctraj_hit10_pct": 60.0,
-      "alloc_150x4_ctraj_hit100_pct": 12.0,
-      "alloc_150x4_ctraj_hit10_pct": 10.0
+      "alloc_100x6_hit100_pct": 16.0,
+      "alloc_100x6_ctraj_hit10_pct": 80.0,
+      "alloc_150x4_ctraj_hit100_pct": 15.0,
+      "alloc_150x4_ctraj_hit10_pct": 50.0
     },
     "NELFE_70nt": {
       "alloc_100x6_hit100_pct": 7.0,

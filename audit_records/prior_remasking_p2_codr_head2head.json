@@ -1,11 +1,11 @@
 {
-  "timestamp": "2026-12-13T01:48:17.903070+00:00",
+  "timestamp": "2026-12-13T11:31:17.689767+00:00",
   "gpus_used": [
     0,
     1,
     2
   ],
-  "elapsed_sec": 660.69,
+  "elapsed_sec": 661.06,
   "primary_7targets": {
     "ELAVL1_HuR": {
       "p2_self_planning": {
@@ -361,19 +361,19 @@
       "p2_self_planning": {
         "raw_hit_at_10": 0.0,
         "valid_hit_at_10": 0.0,
-        "raw_hit_at_25": 4.0,
-        "valid_hit_at_25": 4.0,
-        "raw_hit_at_50": 4.0,
-        "valid_hit_at_50": 4.0,
-        "raw_hit_at_100": 4.0,
-        "valid_hit_at_100": 4.0,
+        "raw_hit_at_25": 12.0,
+        "valid_hit_at_25": 12.0,
+        "raw_hit_at_50": 8.0,
+        "valid_hit_at_50": 8.0,
+        "raw_hit_at_100": 5.0,
+        "valid_hit_at_100": 5.0,
         "homopolymer_collapsed_ge55": false,
-        "median_score": -8.31,
-        "g_base_frac": 0.2315,
-        "max_base_frac": 0.2883,
-        "median_vienna_mfe_kcal": -12.44,
-        "mean_vienna_mfe_kcal": -12.818,
-        "mean_vienna_paired_frac": 0.5196
+        "median_score": -8.331,
+        "g_base_frac": 0.2225,
+        "max_base_frac": 0.2948,
+        "median_vienna_mfe_kcal": -12.33,
+        "mean_vienna_mfe_kcal": -12.354,
+        "mean_vienna_paired_frac": 0.4992
       },
       "codr_scalar_drift": {
         "raw_hit_at_10": 0.0,
@@ -385,46 +385,46 @@
         "raw_hit_at_100": 1.0,
         "valid_hit_at_100": 1.0,
         "homopolymer_collapsed_ge55": false,
-        "median_score": -8.374,
-        "g_base_frac": 0.2206,
-        "max_base_frac": 0.315,
-        "median_vienna_mfe_kcal": -11.765,
-        "mean_vienna_mfe_kcal": -12.021,
-        "mean_vienna_paired_frac": 0.5083
+        "median_score": -8.44,
+        "g_base_frac": 0.2175,
+        "max_base_frac": 0.3198,
+        "median_vienna_mfe_kcal": -11.7,
+        "mean_vienna_mfe_kcal": -12.105,
+        "mean_vienna_paired_frac": 0.5237
       },
       "codr_kpartition": {
-        "raw_hit_at_10": 10.0,
-        "valid_hit_at_10": 10.0,
-        "raw_hit_at_25": 8.0,
-        "valid_hit_at_25": 8.0,
-        "raw_hit_at_50": 4.0,
-        "valid_hit_at_50": 4.0,
-        "raw_hit_at_100": 2.0,
-        "valid_hit_at_100": 2.0,
+        "raw_hit_at_10": 0.0,
+        "valid_hit_at_10": 0.0,
+        "raw_hit_at_25": 4.0,
+        "valid_hit_at_25": 4.0,
+        "raw_hit_at_50": 2.0,
+        "valid_hit_at_50": 2.0,
+        "raw_hit_at_100": 1.0,
+        "valid_hit_at_100": 1.0,
         "homopolymer_collapsed_ge55": false,
-        "median_score": -7.789,
-        "g_base_frac": 0.2754,
-        "max_base_frac": 0.2754,
-        "median_vienna_mfe_kcal": -13.745,
-        "mean_vienna_mfe_kcal": -13.872,
-        "mean_vienna_paired_frac": 0.5225
+        "median_score": -7.841,
+        "g_base_frac": 0.271,
+        "max_base_frac": 0.271,
+        "median_vienna_mfe_kcal": -12.825,
+        "mean_vienna_mfe_kcal": -13.162,
+        "mean_vienna_paired_frac": 0.5117
       },
       "recast_rna_usr": {
-        "raw_hit_at_10": 60.0,
-        "valid_hit_at_10": 60.0,
+        "raw_hit_at_10": 80.0,
+        "valid_hit_at_10": 80.0,
         "raw_hit_at_25": 48.0,
         "valid_hit_at_25": 48.0,
         "raw_hit_at_50": 26.0,
         "valid_hit_at_50": 26.0,
-        "raw_hit_at_100": 14.0,
-        "valid_hit_at_100": 14.0,
+        "raw_hit_at_100": 16.0,
+        "valid_hit_at_100": 16.0,
         "homopolymer_collapsed_ge55": false,
-        "median_score": -8.784,
-        "g_base_frac": 0.1923,
-        "max_base_frac": 0.3494,
-        "median_vienna_mfe_kcal": -9.085,
-        "mean_vienna_mfe_kcal": -9.471,
-        "mean_vienna_paired_frac": 0.485
+        "median_score": -8.833,
+        "g_base_frac": 0.1881,
+        "max_base_frac": 0.3542,
+        "median_vienna_mfe_kcal": -8.545,
+        "mean_vienna_mfe_kcal": -8.925,
+        "mean_vienna_paired_frac": 0.4929
       }
     },
     "NELFE_70nt": {
@@ -714,212 +714,424 @@
     "unseen_puf_hit10": {
       "p2_self_planning": {
         "primary": 3.33,
-        "mean_9run": 6.3,
-        "sd_9run": 3.89,
+        "mean_9run": 7.04,
+        "sd_9run": 4.23,
         "ci95_9run": [
-          4.07,
-          8.89
+          4.44,
+          9.63
         ],
         "raw_9run": [
           3.33,
           10.0,
+          6.67,
           3.33,
-          3.33,
-          10.0,
+          13.33,
           6.67,
           3.33,
           13.33,
           3.33
         ],
         "paired_diff_recast_minus_this_pp": {
-          "mean_pp": 50.74,
-          "sd_pp": 9.25,
+          "mean_pp": 50.37,
+          "sd_pp": 8.57,
           "ci95_pp": [
-            44.81,
-            56.3
+            45.19,
+            55.56
           ]
         }
       },
       "codr_scalar_drift": {
         "primary": 10.0,
         "mean_9run": 12.59,
-        "sd_9run": 7.03,
+        "sd_9run": 5.72,
         "ci95_9run": [
-          8.52,
-          17.41
+          9.26,
+          16.3
         ],
         "raw_9run": [
           10.0,
-          26.67,
-          6.67,
+          23.33,
+          10.0,
           13.33,
           16.67,
-          3.33,
-          13.33,
+          10.0,
+          10.0,
           16.67,
-          6.67
+          3.33
         ],
         "paired_diff_recast_minus_this_pp": {
-          "mean_pp": 44.44,
-          "sd_pp": 9.43,
+          "mean_pp": 44.81,
+          "sd_pp": 7.29,
           "ci95_pp": [
-            38.52,
-            50.37
+            40.37,
+            49.26
           ]
         }
       },
       "codr_kpartition": {
-        "primary": 10.0,
-        "mean_9run": 10.37,
-        "sd_9run": 4.55,
+        "primary": 6.67,
+        "mean_9run": 9.26,
+        "sd_9run": 4.94,
         "ci95_9run": [
-          7.41,
-          13.33
+          6.3,
+          12.59
         ],
         "raw_9run": [
-          10.0,
+          6.67,
           16.67,
           3.33,
-          10.0,
+          6.67,
           16.67,
           6.67,
-          10.0,
+          6.67,
           13.33,
           6.67
         ],
         "paired_diff_recast_minus_this_pp": {
-          "mean_pp": 46.67,
-          "sd_pp": 9.13,
+          "mean_pp": 48.15,
+          "sd_pp": 8.68,
           "ci95_pp": [
-            40.74,
-            52.22
+            42.96,
+            53.33
           ]
         }
       },
       "recast_rna_usr": {
-        "primary": 60.0,
-        "mean_9run": 57.04,
-        "sd_9run": 7.35,
+        "primary": 66.67,
+        "mean_9run": 57.41,
+        "sd_9run": 6.19,
         "ci95_9run": [
-          52.59,
-          61.48
+          53.7,
+          61.11
         ],
         "raw_9run": [
-          60.0,
           66.67,
+          63.33,
           60.0,
-          66.67,
-          46.67,
-          60.0,
-          53.33,
+          63.33,
           50.0,
+          56.67,
+          53.33,
+          53.33,
           50.0
         ]
       }
     },
     "unseen_puf_hit100": {
       "p2_self_planning": {
-        "primary": 13.0,
-        "mean_9run": 9.26,
-        "sd_9run": 2.6,
+        "primary": 13.33,
+        "mean_9run": 9.44,
+        "sd_9run": 2.68,
         "ci95_9run": [
-          7.63,
-          10.89
+          7.78,
+          11.15
         ],
         "raw_9run": [
-          13.0,
-          7.33,
-          6.0,
-          12.67,
-          8.33,
+          13.33,
+          7.0,
           6.33,
-          11.33,
-          9.67,
-          8.67
+          12.33,
+          8.67,
+          7.0,
+          12.67,
+          9.33,
+          8.33
         ],
         "paired_diff_recast_minus_this_pp": {
-          "mean_pp": 20.67,
-          "sd_pp": 2.62,
+          "mean_pp": 20.81,
+          "sd_pp": 2.49,
           "ci95_pp": [
-            19.11,
-            22.48
+            19.41,
+            22.59
           ]
         }
       },
       "codr_scalar_drift": {
         "primary": 10.67,
-        "mean_9run": 12.15,
-        "sd_9run": 1.72,
+        "mean_9run": 12.33,
+        "sd_9run": 1.96,
         "ci95_9run": [
-          11.11,
-          13.26
+          11.19,
+          13.63
         ],
         "raw_9run": [
           10.67,
           11.33,
-          13.33,
+          14.0,
           10.67,
           11.33,
-          14.67,
+          15.33,
           13.0,
           10.0,
-          14.33
+          14.67
         ],
         "paired_diff_recast_minus_this_pp": {
-          "mean_pp": 17.78,
-          "sd_pp": 2.73,
+          "mean_pp": 17.93,
+          "sd_pp": 3.33,
           "ci95_pp": [
-            16.07,
-            19.48
+            15.81,
+            19.93
           ]
         }
       },
       "codr_kpartition": {
-        "primary": 6.33,
-        "mean_9run": 6.7,
-        "sd_9run": 1.43,
+        "primary": 6.0,
+        "mean_9run": 6.59,
+        "sd_9run": 1.5,
         "ci95_9run": [
-          5.85,
-          7.63
+          5.7,
+          7.59
         ],
         "raw_9run": [
-          6.33,
+          6.0,
           5.33,
           9.0,
-          6.0,
+          5.67,
           5.67,
           8.33,
-          5.67,
+          5.33,
           5.67,
           8.33
         ],
         "paired_diff_recast_minus_this_pp": {
-          "mean_pp": 23.22,
-          "sd_pp": 2.51,
+          "mean_pp": 23.67,
+          "sd_pp": 3.06,
           "ci95_pp": [
-            21.67,
-            24.81
+            21.7,
+            25.48
           ]
         }
       },
       "recast_rna_usr": {
-        "primary": 31.0,
-        "mean_9run": 29.93,
-        "sd_9run": 1.42,
+        "primary": 31.67,
+        "mean_9run": 30.26,
+        "sd_9run": 1.75,
         "ci95_9run": [
-          29.15,
-          30.93
+          29.19,
+          31.37
         ],
         "raw_9run": [
-          31.0,
-          33.0,
-          29.0,
+          31.67,
+          33.33,
+          27.67,
+          31.67,
+          29.33,
+          29.33,
           30.67,
-          28.67,
-          29.0,
-          29.67,
-          29.67,
+          30.0,
           28.67
+        ]
+      }
+    },
+    "wt_puf_pum1_pum2_hit10": {
+      "p2_self_planning": {
+        "primary": 5.0,
+        "mean_9run": 8.89,
+        "sd_9run": 6.01,
+        "ci95_9run": [
+          5.0,
+          12.78
+        ],
+        "raw_9run": [
+          5.0,
+          15.0,
+          5.0,
+          5.0,
+          15.0,
+          5.0,
+          5.0,
+          20.0,
+          5.0
+        ],
+        "paired_diff_recast_minus_this_pp": {
+          "mean_pp": 57.78,
+          "sd_pp": 10.03,
+          "ci95_pp": [
+            51.67,
+            64.44
+          ]
+        }
+      },
+      "codr_scalar_drift": {
+        "primary": 15.0,
+        "mean_9run": 16.11,
+        "sd_9run": 10.54,
+        "ci95_9run": [
+          9.44,
+          22.78
+        ],
+        "raw_9run": [
+          15.0,
+          35.0,
+          5.0,
+          15.0,
+          25.0,
+          5.0,
+          15.0,
+          25.0,
+          5.0
+        ],
+        "paired_diff_recast_minus_this_pp": {
+          "mean_pp": 50.56,
+          "sd_pp": 12.86,
+          "ci95_pp": [
+            42.78,
+            58.89
+          ]
+        }
+      },
+      "codr_kpartition": {
+        "primary": 10.0,
+        "mean_9run": 13.89,
+        "sd_9run": 7.41,
+        "ci95_9run": [
+          9.44,
+          18.89
+        ],
+        "raw_9run": [
+          10.0,
+          25.0,
+          5.0,
+          10.0,
+          25.0,
+          10.0,
+          10.0,
+          20.0,
+          10.0
+        ],
+        "paired_diff_recast_minus_this_pp": {
+          "mean_pp": 52.78,
+          "sd_pp": 10.93,
+          "ci95_pp": [
+            46.11,
+            60.0
+          ]
+        }
+      },
+      "recast_rna_usr": {
+        "primary": 60.0,
+        "mean_9run": 66.67,
+        "sd_9run": 8.66,
+        "ci95_9run": [
+          61.67,
+          72.22
+        ],
+        "raw_9run": [
+          60.0,
+          80.0,
+          75.0,
+          70.0,
+          60.0,
+          75.0,
+          55.0,
+          65.0,
+          60.0
+        ]
+      }
+    },
+    "wt_puf_pum1_pum2_hit100": {
+      "p2_self_planning": {
+        "primary": 17.5,
+        "mean_9run": 12.0,
+        "sd_9run": 3.86,
+        "ci95_9run": [
+          9.55,
+          14.39
+        ],
+        "raw_9run": [
+          17.5,
+          10.5,
+          7.0,
+          16.0,
+          11.5,
+          7.0,
+          16.0,
+          12.5,
+          10.0
+        ],
+        "paired_diff_recast_minus_this_pp": {
+          "mean_pp": 25.94,
+          "sd_pp": 3.63,
+          "ci95_pp": [
+            23.72,
+            28.28
+          ]
+        }
+      },
+      "codr_scalar_drift": {
+        "primary": 15.5,
+        "mean_9run": 16.39,
+        "sd_9run": 1.98,
+        "ci95_9run": [
+          15.22,
+          17.67
+        ],
+        "raw_9run": [
+          15.5,
+          14.5,
+          17.5,
+          15.0,
+          15.0,
+          19.0,
+          18.0,
+          14.0,
+          19.0
+        ],
+        "paired_diff_recast_minus_this_pp": {
+          "mean_pp": 21.56,
+          "sd_pp": 2.87,
+          "ci95_pp": [
+            19.83,
+            23.33
+          ]
+        }
+      },
+      "codr_kpartition": {
+        "primary": 8.5,
+        "mean_9run": 9.61,
+        "sd_9run": 2.2,
+        "ci95_9run": [
+          8.33,
+          11.06
+        ],
+        "raw_9run": [
+          8.5,
+          8.0,
+          13.0,
+          8.0,
+          8.5,
+          12.5,
+          7.5,
+          8.5,
+          12.0
+        ],
+        "paired_diff_recast_minus_this_pp": {
+          "mean_pp": 28.33,
+          "sd_pp": 3.09,
+          "ci95_pp": [
+            26.33,
+            30.17
+          ]
+        }
+      },
+      "recast_rna_usr": {
+        "primary": 39.5,
+        "mean_9run": 37.94,
+        "sd_9run": 1.42,
+        "ci95_9run": [
+          37.11,
+          38.89
+        ],
+        "raw_9run": [
+          39.5,
+          40.5,
+          36.5,
+          38.5,
+          36.0,
+          38.0,
+          37.5,
+          38.0,
+          37.0
         ]
       }
     },
@@ -1244,211 +1456,211 @@
     "all7_hit10": {
       "p2_self_planning": {
         "primary": 1.43,
-        "mean_9run": 7.14,
-        "sd_9run": 6.89,
+        "mean_9run": 7.46,
+        "sd_9run": 6.69,
         "ci95_9run": [
-          3.33,
-          11.59
+          3.65,
+          11.75
         ],
         "raw_9run": [
           1.43,
           4.29,
+          2.86,
           1.43,
-          1.43,
-          4.29,
+          5.71,
           2.86,
           15.71,
           17.14,
           15.71
         ],
         "paired_diff_recast_minus_this_pp": {
-          "mean_pp": 33.49,
-          "sd_pp": 14.43,
+          "mean_pp": 33.33,
+          "sd_pp": 13.98,
           "ci95_pp": [
-            24.13,
-            41.75
+            24.44,
+            41.27
           ]
         }
       },
       "codr_scalar_drift": {
         "primary": 4.29,
         "mean_9run": 8.73,
-        "sd_9run": 5.27,
+        "sd_9run": 4.31,
         "ci95_9run": [
-          5.56,
-          12.06
+          6.19,
+          11.59
         ],
         "raw_9run": [
           4.29,
-          11.43,
-          2.86,
+          10.0,
+          4.29,
           5.71,
           7.14,
-          2.86,
+          5.71,
+          14.29,
           15.71,
-          15.71,
-          12.86
+          11.43
         ],
         "paired_diff_recast_minus_this_pp": {
-          "mean_pp": 31.9,
-          "sd_pp": 12.08,
+          "mean_pp": 32.06,
+          "sd_pp": 11.3,
           "ci95_pp": [
-            24.13,
-            38.89
+            24.76,
+            38.41
           ]
         }
       },
       "codr_kpartition": {
-        "primary": 21.43,
-        "mean_9run": 21.75,
-        "sd_9run": 3.63,
+        "primary": 20.0,
+        "mean_9run": 21.27,
+        "sd_9run": 3.46,
         "ci95_9run": [
-          19.68,
-          23.97
+          19.37,
+          23.49
         ],
         "raw_9run": [
-          21.43,
+          20.0,
           20.0,
           18.57,
-          24.29,
+          22.86,
           18.57,
           17.14,
-          24.29,
+          22.86,
           22.86,
           28.57
         ],
         "paired_diff_recast_minus_this_pp": {
-          "mean_pp": 18.89,
-          "sd_pp": 10.22,
+          "mean_pp": 19.52,
+          "sd_pp": 10.08,
           "ci95_pp": [
-            12.38,
-            24.76
+            13.02,
+            25.08
           ]
         }
       },
       "recast_rna_usr": {
-        "primary": 44.29,
-        "mean_9run": 40.63,
-        "sd_9run": 7.83,
+        "primary": 47.14,
+        "mean_9run": 40.79,
+        "sd_9run": 7.6,
         "ci95_9run": [
-          35.71,
-          45.24
+          36.03,
+          45.4
         ],
         "raw_9run": [
-          44.29,
+          47.14,
+          47.14,
+          45.71,
           48.57,
           45.71,
-          50.0,
-          44.29,
-          40.0,
+          38.57,
           32.86,
-          30.0,
+          31.43,
           30.0
         ]
       }
     },
     "all7_hit100": {
       "p2_self_planning": {
-        "primary": 5.71,
-        "mean_9run": 8.52,
-        "sd_9run": 6.24,
+        "primary": 5.86,
+        "mean_9run": 8.6,
+        "sd_9run": 6.27,
         "ci95_9run": [
-          4.95,
-          12.6
+          4.98,
+          12.7
         ],
         "raw_9run": [
-          5.71,
-          4.0,
-          3.29,
-          5.57,
-          4.29,
-          3.57,
-          17.71,
-          16.29,
-          16.29
+          5.86,
+          3.86,
+          3.43,
+          5.43,
+          4.43,
+          3.86,
+          18.29,
+          16.14,
+          16.14
         ],
         "paired_diff_recast_minus_this_pp": {
-          "mean_pp": 17.25,
-          "sd_pp": 10.29,
+          "mean_pp": 17.32,
+          "sd_pp": 10.28,
           "ci95_pp": [
-            10.4,
-            22.86
+            10.49,
+            23.08
           ]
         }
       },
       "codr_scalar_drift": {
         "primary": 5.43,
-        "mean_9run": 9.05,
-        "sd_9run": 4.96,
+        "mean_9run": 9.13,
+        "sd_9run": 4.95,
         "ci95_9run": [
-          6.27,
-          12.24
+          6.32,
+          12.3
         ],
         "raw_9run": [
           5.43,
           5.29,
-          6.29,
+          6.57,
           5.43,
           5.29,
-          7.14,
+          7.43,
           16.29,
           13.71,
-          16.57
+          16.71
         ],
         "paired_diff_recast_minus_this_pp": {
-          "mean_pp": 16.73,
-          "sd_pp": 9.13,
+          "mean_pp": 16.79,
+          "sd_pp": 9.14,
           "ci95_pp": [
-            10.84,
-            21.92
+            10.97,
+            21.94
           ]
         }
       },
       "codr_kpartition": {
-        "primary": 11.43,
-        "mean_9run": 12.68,
-        "sd_9run": 1.05,
+        "primary": 11.29,
+        "mean_9run": 12.63,
+        "sd_9run": 1.08,
         "ci95_9run": [
-          12.1,
-          13.35
+          12.03,
+          13.32
         ],
         "raw_9run": [
-          11.43,
+          11.29,
           12.0,
           12.0,
-          12.14,
+          12.0,
           12.57,
           12.43,
-          12.86,
+          12.71,
           14.0,
           14.71
         ],
         "paired_diff_recast_minus_this_pp": {
-          "mean_pp": 13.1,
-          "sd_pp": 5.26,
+          "mean_pp": 13.29,
+          "sd_pp": 5.32,
           "ci95_pp": [
-            9.71,
-            16.06
+            9.9,
+            16.3
           ]
         }
       },
       "recast_rna_usr": {
-        "primary": 30.29,
-        "mean_9run": 25.78,
-        "sd_9run": 4.29,
+        "primary": 30.57,
+        "mean_9run": 25.92,
+        "sd_9run": 4.33,
         "ci95_9run": [
-          23.03,
-          28.21
+          23.17,
+          28.43
         ],
         "raw_9run": [
-          30.29,
-          29.71,
-          26.71,
-          29.57,
-          27.57,
-          27.14,
-          21.57,
-          19.71,
+          30.57,
+          29.86,
+          26.14,
+          30.0,
+          27.86,
+          27.29,
+          22.0,
+          19.86,
           19.71
         ]
       }
@@ -1670,211 +1882,211 @@
     "unseen_puf_hit10": {
       "p2_self_planning": {
         "primary": 3.33,
-        "mean_9run": 6.3,
-        "sd_9run": 3.89,
+        "mean_9run": 7.04,
+        "sd_9run": 4.23,
         "ci95_9run": [
-          4.07,
-          8.89
+          4.44,
+          9.63
         ],
         "raw_9run": [
           3.33,
           10.0,
+          6.67,
           3.33,
-          3.33,
-          10.0,
+          13.33,
           6.67,
           3.33,
           13.33,
           3.33
         ],
         "paired_diff_recast_minus_this_pp": {
-          "mean_pp": 50.74,
-          "sd_pp": 9.25,
+          "mean_pp": 50.37,
+          "sd_pp": 8.57,
           "ci95_pp": [
-            44.81,
-            56.3
+            45.19,
+            55.56
           ]
         }
       },
       "codr_scalar_drift": {
         "primary": 10.0,
         "mean_9run": 12.59,
-        "sd_9run": 7.03,
+        "sd_9run": 5.72,
         "ci95_9run": [
-          8.52,
-          17.41
+          9.26,
+          16.3
         ],
         "raw_9run": [
           10.0,
-          26.67,
-          6.67,
+          23.33,
+          10.0,
           13.33,
           16.67,
-          3.33,
-          13.33,
+          10.0,
+          10.0,
           16.67,
-          6.67
+          3.33
         ],
         "paired_diff_recast_minus_this_pp": {
-          "mean_pp": 44.44,
-          "sd_pp": 9.43,
+          "mean_pp": 44.81,
+          "sd_pp": 7.29,
           "ci95_pp": [
-            38.52,
-            50.37
+            40.37,
+            49.26
           ]
         }
       },
       "codr_kpartition": {
-        "primary": 10.0,
-        "mean_9run": 10.37,
-        "sd_9run": 4.55,
+        "primary": 6.67,
+        "mean_9run": 9.26,
+        "sd_9run": 4.94,
         "ci95_9run": [
-          7.41,
-          13.33
+          6.3,
+          12.59
         ],
         "raw_9run": [
-          10.0,
+          6.67,
           16.67,
           3.33,
-          10.0,
+          6.67,
           16.67,
           6.67,
-          10.0,
+          6.67,
           13.33,
           6.67
         ],
         "paired_diff_recast_minus_this_pp": {
-          "mean_pp": 46.67,
-          "sd_pp": 9.13,
+          "mean_pp": 48.15,
+          "sd_pp": 8.68,
           "ci95_pp": [
-            40.74,
-            52.22
+            42.96,
+            53.33
           ]
         }
       },
       "recast_rna_usr": {
-        "primary": 60.0,
-        "mean_9run": 57.04,
-        "sd_9run": 7.35,
+        "primary": 66.67,
+        "mean_9run": 57.41,
+        "sd_9run": 6.19,
         "ci95_9run": [
-          52.59,
-          61.48
+          53.7,
+          61.11
         ],
         "raw_9run": [
-          60.0,
           66.67,
+          63.33,
           60.0,
-          66.67,
-          46.67,
-          60.0,
-          53.33,
+          63.33,
           50.0,
+          56.67,
+          53.33,
+          53.33,
           50.0
         ]
       }
     },
     "unseen_puf_hit100": {
       "p2_self_planning": {
-        "primary": 13.0,
-        "mean_9run": 9.26,
-        "sd_9run": 2.6,
+        "primary": 13.33,
+        "mean_9run": 9.44,
+        "sd_9run": 2.68,
         "ci95_9run": [
-          7.63,
-          10.89
+          7.78,
+          11.15
         ],
         "raw_9run": [
-          13.0,
-          7.33,
-          6.0,
-          12.67,
-          8.33,
+          13.33,
+          7.0,
           6.33,
-          11.33,
-          9.67,
-          8.67
+          12.33,
+          8.67,
+          7.0,
+          12.67,
+          9.33,
+          8.33
         ],
         "paired_diff_recast_minus_this_pp": {
-          "mean_pp": 20.67,
-          "sd_pp": 2.62,
+          "mean_pp": 20.81,
+          "sd_pp": 2.49,
           "ci95_pp": [
-            19.11,
-            22.48
+            19.41,
+            22.59
           ]
         }
       },
       "codr_scalar_drift": {
         "primary": 10.67,
-        "mean_9run": 12.15,
-        "sd_9run": 1.72,
+        "mean_9run": 12.33,
+        "sd_9run": 1.96,
         "ci95_9run": [
-          11.11,
-          13.26
+          11.19,
+          13.63
         ],
         "raw_9run": [
           10.67,
           11.33,
-          13.33,
+          14.0,
           10.67,
           11.33,
-          14.67,
+          15.33,
           13.0,
           10.0,
-          14.33
+          14.67
         ],
         "paired_diff_recast_minus_this_pp": {
-          "mean_pp": 17.78,
-          "sd_pp": 2.73,
+          "mean_pp": 17.93,
+          "sd_pp": 3.33,
           "ci95_pp": [
-            16.07,
-            19.48
+            15.81,
+            19.93
           ]
         }
       },
       "codr_kpartition": {
-        "primary": 6.33,
-        "mean_9run": 6.7,
-        "sd_9run": 1.43,
+        "primary": 6.0,
+        "mean_9run": 6.59,
+        "sd_9run": 1.5,
         "ci95_9run": [
-          5.85,
-          7.63
+          5.7,
+          7.59
         ],
         "raw_9run": [
-          6.33,
+          6.0,
           5.33,
           9.0,
-          6.0,
+          5.67,
           5.67,
           8.33,
-          5.67,
+          5.33,
           5.67,
           8.33
         ],
         "paired_diff_recast_minus_this_pp": {
-          "mean_pp": 23.22,
-          "sd_pp": 2.51,
+          "mean_pp": 23.67,
+          "sd_pp": 3.06,
           "ci95_pp": [
-            21.67,
-            24.81
+            21.7,
+            25.48
           ]
         }
       },
       "recast_rna_usr": {
-        "primary": 31.0,
-        "mean_9run": 29.93,
-        "sd_9run": 1.42,
+        "primary": 31.67,
+        "mean_9run": 30.26,
+        "sd_9run": 1.75,
         "ci95_9run": [
-          29.15,
-          30.93
+          29.19,
+          31.37
         ],
         "raw_9run": [
-          31.0,
-          33.0,
-          29.0,
+          31.67,
+          33.33,
+          27.67,
+          31.67,
+          29.33,
+          29.33,
           30.67,
-          28.67,
-          29.0,
-          29.67,
-          29.67,
+          30.0,
           28.67
         ]
       }
@@ -2200,211 +2412,211 @@
     "all7_hit10": {
       "p2_self_planning": {
         "primary": 20.0,
-        "mean_9run": 23.65,
-        "sd_9run": 5.67,
+        "mean_9run": 23.97,
+        "sd_9run": 5.38,
         "ci95_9run": [
-          20.48,
+          21.11,
           27.3
         ],
         "raw_9run": [
           20.0,
           20.0,
-          18.57,
+          20.0,
           22.86,
-          18.57,
+          20.0,
           20.0,
           30.0,
           32.86,
           30.0
         ],
         "paired_diff_recast_minus_this_pp": {
-          "mean_pp": 20.48,
-          "sd_pp": 7.92,
+          "mean_pp": 20.32,
+          "sd_pp": 7.55,
           "ci95_pp": [
             15.56,
-            25.08
+            24.76
           ]
         }
       },
       "codr_scalar_drift": {
         "primary": 22.86,
         "mean_9run": 25.4,
-        "sd_9run": 4.73,
+        "sd_9run": 3.83,
         "ci95_9run": [
-          22.54,
-          28.25
+          23.17,
+          27.94
         ],
         "raw_9run": [
           22.86,
-          27.14,
-          18.57,
+          25.71,
+          20.0,
           25.71,
           22.86,
-          20.0,
-          30.0,
+          22.86,
+          28.57,
           32.86,
-          28.57
+          27.14
         ],
         "paired_diff_recast_minus_this_pp": {
-          "mean_pp": 18.73,
-          "sd_pp": 6.2,
+          "mean_pp": 18.89,
+          "sd_pp": 5.61,
           "ci95_pp": [
-            14.92,
-            22.38
+            15.4,
+            22.22
           ]
         }
       },
       "codr_kpartition": {
-        "primary": 21.43,
-        "mean_9run": 21.9,
-        "sd_9run": 3.78,
+        "primary": 20.0,
+        "mean_9run": 21.43,
+        "sd_9run": 3.57,
         "ci95_9run": [
-          19.68,
-          24.29
+          19.37,
+          23.65
         ],
         "raw_9run": [
-          21.43,
+          20.0,
           20.0,
           18.57,
-          24.29,
+          22.86,
           18.57,
           17.14,
-          25.71,
+          24.29,
           22.86,
           28.57
         ],
         "paired_diff_recast_minus_this_pp": {
-          "mean_pp": 22.22,
-          "sd_pp": 5.94,
+          "mean_pp": 22.86,
+          "sd_pp": 5.93,
           "ci95_pp": [
-            18.41,
-            25.56
+            18.89,
+            26.03
           ]
         }
       },
       "recast_rna_usr": {
-        "primary": 44.29,
-        "mean_9run": 44.13,
-        "sd_9run": 3.74,
+        "primary": 47.14,
+        "mean_9run": 44.29,
+        "sd_9run": 3.78,
         "ci95_9run": [
-          41.9,
+          41.75,
           46.51
         ],
         "raw_9run": [
-          44.29,
+          47.14,
+          47.14,
+          45.71,
           48.57,
           45.71,
-          50.0,
-          44.29,
-          40.0,
+          38.57,
           41.43,
-          44.29,
+          45.71,
           38.57
         ]
       }
     },
     "all7_hit100": {
       "p2_self_planning": {
-        "primary": 30.43,
-        "mean_9run": 28.89,
-        "sd_9run": 2.16,
+        "primary": 30.57,
+        "mean_9run": 28.97,
+        "sd_9run": 2.21,
         "ci95_9run": [
-          27.54,
-          30.24
+          27.6,
+          30.37
         ],
         "raw_9run": [
-          30.43,
+          30.57,
+          26.43,
+          28.0,
+          28.71,
+          26.71,
           26.57,
-          27.86,
-          28.86,
-          26.57,
-          26.29,
-          32.0,
-          30.86,
-          30.57
+          32.57,
+          30.71,
+          30.43
         ],
         "paired_diff_recast_minus_this_pp": {
-          "mean_pp": -0.02,
-          "sd_pp": 1.66,
+          "mean_pp": 0.05,
+          "sd_pp": 1.84,
           "ci95_pp": [
-            -1.0,
-            1.08
+            -1.06,
+            1.24
           ]
         }
       },
       "codr_scalar_drift": {
         "primary": 25.43,
-        "mean_9run": 26.29,
-        "sd_9run": 2.66,
+        "mean_9run": 26.37,
+        "sd_9run": 2.67,
         "ci95_9run": [
-          24.75,
-          27.98
+          24.79,
+          28.06
         ],
         "raw_9run": [
           25.43,
           24.0,
-          25.43,
+          25.71,
           23.29,
           24.29,
-          25.57,
+          25.86,
           30.29,
           27.71,
-          30.57
+          30.71
         ],
         "paired_diff_recast_minus_this_pp": {
-          "mean_pp": 2.59,
-          "sd_pp": 2.75,
+          "mean_pp": 2.65,
+          "sd_pp": 2.92,
           "ci95_pp": [
-            0.9,
-            4.3
+            0.87,
+            4.46
           ]
         }
       },
       "codr_kpartition": {
-        "primary": 11.43,
-        "mean_9run": 13.1,
-        "sd_9run": 1.54,
+        "primary": 11.29,
+        "mean_9run": 13.05,
+        "sd_9run": 1.55,
         "ci95_9run": [
-          12.22,
-          14.1
+          12.16,
+          14.03
         ],
         "raw_9run": [
-          11.43,
+          11.29,
           12.0,
           12.0,
-          12.14,
+          12.0,
           12.57,
           12.43,
-          15.0,
+          14.86,
           15.0,
           15.29
         ],
         "paired_diff_recast_minus_this_pp": {
-          "mean_pp": 15.78,
-          "sd_pp": 1.77,
+          "mean_pp": 15.97,
+          "sd_pp": 1.94,
           "ci95_pp": [
-            14.75,
-            16.94
+            14.83,
+            17.21
           ]
         }
       },
       "recast_rna_usr": {
-        "primary": 30.29,
-        "mean_9run": 28.87,
-        "sd_9run": 1.38,
+        "primary": 30.57,
+        "mean_9run": 29.02,
+        "sd_9run": 1.58,
         "ci95_9run": [
-          27.97,
-          29.7
+          27.95,
+          29.94
         ],
         "raw_9run": [
-          30.29,
-          29.71,
-          26.71,
-          29.57,
-          27.57,
-          27.14,
-          29.71,
-          30.29,
+          30.57,
+          29.86,
+          26.14,
+          30.0,
+          27.86,
+          27.29,
+          30.14,
+          30.43,
           28.86
         ]
       }

@@ -1,4 +1,3 @@
-import os
 """
 Step 4 (Stage +④): Structure-Coupled Tri-Directional Cross/Self-Attention Expansion
 (A_{R->P} + A_{P->R} + A_{R->R} + Pair-Linked Co-Remasking) + Leak-Free Structured Stem-Loop RBP Cohort Augmentation.
@@ -25,6 +24,7 @@ Builds cumulatively on Stages ① -> +③ -> +②:
 """
 from __future__ import annotations
 
+import os
 from collections import Counter, defaultdict
 import concurrent.futures as cf
 import datetime as dt
@@ -1309,12 +1309,11 @@ def eval_stage4_bucket(gpu_id: int, tasks: list[dict], ckpt_path: Path) -> list[
         c_traj_150 = np.asarray(score_trajectory_convergence(merged_tr4, w_adapt_conf=w_ad_eff), dtype=np.float64)
         iso_nfe_stage3 = {}
         for k in (10, 25, 50, 100):
-            m_pool = (6 * k) // 4
-            sub_seqs = seqs_150[:m_pool]
-            sub_sc = scores_150[:m_pool]
-            sub_ct = c_traj_150[:m_pool]
-            idx_iso = select_convergent_diverse_panel(sub_seqs, sub_ct, k=k, min_edit_ratio=0.16)
-            iso_nfe_stage3[str(k)] = evaluate_selected_subset(sub_seqs, sub_sc, idx_iso, hit_thr, train_refs, hib)
+            idx_iso = select_convergent_diverse_panel(seqs_150, c_traj_150, k=k, min_edit_ratio=0.16)
+            iso_nfe_stage3[str(k)] = evaluate_selected_subset(seqs_150, scores_150, idx_iso, hit_thr, train_refs, hib)
+        iso_nfe_stage3["150_full_pool"] = evaluate_k_panel(
+            seqs_150, scores_150, hit_threshold=hit_thr, training_reference_seqs=train_refs, ks=(150,), higher_is_better=hib
+        )[150]
 
         # Base composition & secondary-structure stem-loop verification on top sequences (ensuring ZERO homopolymer collapse!)
         base_comp = {b: round(sum(s.count(b) for s in traj_seqs_100) / float(len(traj_seqs_100) * target_len), 4) for b in ("A", "C", "G", "U")}

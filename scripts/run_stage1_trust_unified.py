@@ -1,4 +1,3 @@
-import os
 """
 Stage ① Unified Pocket-Conditioned, Conflict-Localized, Deficit-Weighted Trust-Region Residual Training & 7-Construct Evaluation.
 
@@ -20,6 +19,7 @@ Key Mathematical & Architectural Advances over Phase 2 Legacy v2/v3:
 """
 from __future__ import annotations
 
+import os
 from collections import Counter, defaultdict
 import concurrent.futures as cf
 import datetime as dt

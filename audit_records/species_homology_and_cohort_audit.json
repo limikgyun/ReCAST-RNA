@@ -48,7 +48,7 @@
     "PUM1_828_1176": {
       "protein_name": "Pumilio homolog 1 (PUM1)",
       "species": "Homo sapiens",
-      "uniprot_id": "Q14671-2",
+      "uniprot_id": "Q14671",
       "construct_boundaries": "828-1176 (335 aa PUF HD construct)",
       "domain_architecture": "8x PUF tandem repeats",
       "generalization_tier_revised": "Within-Family Homolog Transfer (Held-out human PUF)",
@@ -76,25 +76,25 @@
       "in_prorb_pri30k": true
     },
     "PUM1_MUT3_1": {
-      "protein_name": "Engineered PUM1 repeat-3 specificity mutant (MUT3-1)",
+      "protein_name": "Engineered PUM1 repeat-3 C935N specificity mutant (MUT3-1)",
       "species": "Homo sapiens (engineered mutant)",
-      "uniprot_id": "Q14671-mutR3",
-      "construct_boundaries": "828-1176 with repeat-3 base-contact substitution",
-      "domain_architecture": "8x PUF tandem repeats (single-repeat mutant of PUM1)",
-      "generalization_tier_revised": "Within-Family Repeat-3 Specificity Mutant Transfer (Held-out human PUF derivative)",
+      "uniprot_id": "Q14671 (C935N)",
+      "construct_boundaries": "828-1176 with repeat-3 C935N base-contact substitution (Cheong & Hall, 2006)",
+      "domain_architecture": "8x PUF tandem repeats (single-residue C935N mutant of PUM1)",
+      "generalization_tier_revised": "Within-Family Repeat-3 Specificity Mutant Transfer (Held-out human PUF C935N derivative)",
       "parent_protein_group": "Human_PUM1",
       "assay_source": "Jarmoskaite et al. (2019) quantitative RNA-MaP (25 C)",
       "endpoint_rule": "Kd <= 100 nM (DeltaG_bind <= -9.5497 kcal/mol at 25 C / 298.15 K)",
       "aa_length": 335,
       "aa_head_30": "MEFSQDQHGSRFIQLKLERATPAERQLVFN",
-      "aa_sha256": "06415faee3b84927",
+      "aa_sha256": "583d86f9b9f6a523",
       "in_prorb_pri30k": true
     },
     "NELFE_70nt": {
       "protein_name": "Negative elongation factor E (NELF-E)",
       "species": "Drosophila melanogaster",
       "uniprot_id": "P92204",
-      "construct_boundaries": "1-280 (280 aa full-length Drosophila NELF-E)",
+      "construct_boundaries": "1-280 (280 aa full-length Drosophila NELF-E, NELFE_DROME)",
       "domain_architecture": "Specialized RRM + C-terminal basic/RD region recognizing stem-loop NELFapt",
       "generalization_tier_revised": "Held-Out Ortholog Lineage & 70-nt Stem-Loop Aptamer Case Study",
       "parent_protein_group": "Drosophila_NELFE",
@@ -144,15 +144,15 @@
         "nearest_seen_construct": "PUF4_537_888",
         "family_group": "PUF",
         "intersection_4mers": 10,
-        "union_4mers": 658,
-        "jaccard_4mer": 0.0152
+        "union_4mers": 661,
+        "jaccard_4mer": 0.01513
       },
       "max_across_82_non_puf4_seen": {
         "nearest_seen_construct": "RBM5_RNCMPT00055",
         "family_group": "SAM_RanBP",
-        "intersection_4mers": 4,
-        "union_4mers": 851,
-        "jaccard_4mer": 0.0047
+        "intersection_4mers": 5,
+        "union_4mers": 853,
+        "jaccard_4mer": 0.00586
       }
     },
     "NELFE_70nt": {
@@ -173,9 +173,12 @@
     }
   },
   "parent_protein_grouped_unseen_puf_summary": {
-    "construct_equal_weight_hit10_pct": 60.0,
-    "parent_protein_grouped_hit10_pct": 67.5,
+    "construct_equal_weight_hit10_pct": 66.67,
+    "wt_paralog_only_pum1_pum2_hit10_pct": 60.0,
+    "parent_protein_grouped_hit10_pct": 72.5,
+    "ft_rt83_wt_paralog_only_hit10_pct": 15.0,
     "ft_rt83_parent_grouped_hit10_pct": 12.5,
+    "mono_prorb83_wt_paralog_only_hit10_pct": 20.0,
     "mono_prorb83_parent_grouped_hit10_pct": 22.5
   },
   "structured_34_constructs_thermodynamic_evidence": [
@@ -505,4 +508,3 @@
     ]
   }
 }
-

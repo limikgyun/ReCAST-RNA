@@ -9,7 +9,7 @@ authors:
     affiliation: "Pusan National University"
 license: Apache-2.0
 repository-code: "https://github.com/limikgyun/ReCAST-RNA"
-version: "1.0.2"
+version: "1.0.3"
 date-released: "2026-12-13"
 keywords:
   - RNA sequence design

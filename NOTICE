@@ -2,32 +2,41 @@ ReCAST-RNA: Non-Monotonic Remasking via Cross-Attention and Structural Trajector
 for Protein-Conditioned RNA Sequence Design
 Copyright 2026 Ik-Gyun Lim (Pusan National University)
 
-This repository's original source code (`src/recast_rna/`, `scripts/`, `tests/`),
-lightweight adapter weights (`checkpoints/recast_rna_panstruct83.pt`), and benchmark
-audit manifests (`configs/`, `audit_records/`) are distributed under the
-Apache License, Version 2.0 (see LICENSE).
+Original software source code in this repository (`src/recast_rna/`, `scripts/`,
+`tests/`, `pyproject.toml`) is licensed under the Apache License, Version 2.0
+(see `LICENSE`).
 
 ================================================================================
-THIRD-PARTY UPSTREAM MODELS, SOFTWARE, AND EXPERIMENTAL DATASETS (NOT BUNDLED)
+UPSTREAM MODEL WEIGHTS, OUTPUTS, AND EXPERIMENTAL DATASETS (THIRD-PARTY TERMS)
 ================================================================================
 ReCAST-RNA interfaces with external pretrained foundation models and public
-experimental datasets that are NOT redistributed inside this Git repository and
-remain governed by their respective upstream authors' licenses and terms:
+experimental datasets that are NOT redistributed inside this Git repository.
+When combining ReCAST-RNA with those upstream models, or using adapter weights
+(`checkpoints/recast_rna_panstruct83.pt`) and generated RNA outputs produced
+through upstream backbones, the upstream non-commercial and attribution terms
+below apply to the combined system and model outputs:
 
-1. ProRB-Pretrain (`pretrained_model.pt`, SHA-256 verified via `scripts/setup_assets.py`):
-   Upstream authors & license apply as specified in the official ProRB repository
-   (Xue et al., Nucleic Acids Research, 2026; https://doi.org/10.1093/nar/gkag870).
-2. RNAtranslator (`model.safetensors`, SHA-256 verified via `scripts/setup_assets.py`):
-   Upstream authors & license apply as specified in the official RNAtranslator release
-   (Tabrizi et al., PLOS Computational Biology, 2025; https://doi.org/10.1371/journal.pcbi.1013541).
-3. Evolutionary Scale Modeling (ESMC) & RNA-FM:
-   Governed by the EvolutionaryScale Cambrian Open License Agreement (Hayes et al.,
-   Science, 2025) and the RNA-FM upstream academic/open-source license (Chen et al., 2022).
-4. ViennaRNA Package (`viennarna` Python bindings, Lorenz et al., 2011):
-   Used strictly as an independent external thermodynamic evaluation tool under
-   the ViennaRNA license.
+1. RNAtranslator (`SobhanShukueian/rnatranslator`, Tabrizi et al., PLOS Comput.
+   Biol., 2025; https://doi.org/10.1371/journal.pcbi.1013541):
+   Upstream weights are distributed under Creative Commons Attribution-
+   NonCommercial-ShareAlike 2.0 (`CC BY-NC-SA 2.0`, academic and non-commercial
+   research use only).
+2. EvolutionaryScale ESM Cambrian (`ESMC 300M`, Hayes et al., Science, 2025):
+   Embedded protein encoder architecture/weights inside ProRB-Pretrain are
+   governed by the EvolutionaryScale Cambrian Open License Agreement (including
+   its attribution and acceptable-use provisions for model outputs/derivatives).
+3. ProRB-Pretrain (Xue et al., Nucleic Acids Research, 2026;
+   https://doi.org/10.1093/nar/gkag870) and RNA-FM (Shen et al. / Chen et al.,
+   2022–2024):
+   Governed by their respective upstream authors' academic/open-source licenses.
+4. ViennaRNA Package (`viennarna` 2.8.0, Lorenz et al., 2011):
+   Used strictly as an external thermodynamic evaluation tool under the
+   ViennaRNA license.
 5. Public Experimental Binding Datasets:
    - RNAcompete Compendium (Ray et al., 2009; Ray et al., 2013)
-   - Quantitative PUF RNA-MaP (Jarmoskaite et al., 2019)
+   - Yeast PUF4 Quantitative RNA-MaP (Sadée et al., Nature Communications, 2022)
+   - Human PUM1, PUM2, & PUM1 MUT3-1 (C935N) RNA-MaP (Jarmoskaite et al., 2019;
+     Cheong & Hall, PNAS, 2006; Addgene #73304)
    - Drosophila NELF-E HiTS-RAP (Tome et al., 2014; Pagano et al., 2014)
-   - RNAffinityDB Quantitative Kd Compendium (Lin et al., Nucleic Acids Research, 2026)
+   - RNAffinityDB Quantitative Kd Compendium (Lin et al., Nucleic Acids Research,
+     2026; https://doi.org/10.1093/nar/gkag984)

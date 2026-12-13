@@ -52,9 +52,9 @@
         "nw_identity_pct": 30.19,
         "nw_matches": 112,
         "nw_aln_len": 371,
-        "jaccard_4mer": 0.0152,
+        "jaccard_4mer": 0.01513,
         "shared_4mers": 10,
-        "union_4mers": 658
+        "union_4mers": 661
       },
       "max_nw_identity_82_non_puf4": {
         "seen_construct": "AFF_RO_59nt_12",
@@ -64,7 +64,7 @@
         "nw_aln_len": 540,
         "jaccard_4mer": 0.00234,
         "shared_4mers": 2,
-        "union_4mers": 853
+        "union_4mers": 856
       },
       "max_jaccard_all_83": {
         "seen_construct": "PUF4_537_888",
@@ -72,19 +72,19 @@
         "nw_identity_pct": 30.19,
         "nw_matches": 112,
         "nw_aln_len": 371,
-        "jaccard_4mer": 0.0152,
+        "jaccard_4mer": 0.01513,
         "shared_4mers": 10,
-        "union_4mers": 658
+        "union_4mers": 661
       },
       "max_jaccard_82_non_puf4": {
         "seen_construct": "RBM5_RNCMPT00055",
         "family_group": "SAM_RanBP",
-        "nw_identity_pct": 19.78,
-        "nw_matches": 108,
+        "nw_identity_pct": 19.96,
+        "nw_matches": 109,
         "nw_aln_len": 546,
-        "jaccard_4mer": 0.0047,
-        "shared_4mers": 4,
-        "union_4mers": 851
+        "jaccard_4mer": 0.00586,
+        "shared_4mers": 5,
+        "union_4mers": 853
       }
     },
     "PUM2_706_1059": {

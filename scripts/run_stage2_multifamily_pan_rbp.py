@@ -1,4 +1,3 @@
-import os
 """
 Stage +②: Multi-Family Pan-RBP Scaling (45+ Diverse Seen RBP Constructs Across 6 Structural Domain Families)
 on top of Stage ① (Unified Deficit-Weighted TrustResidualAdapter) + Stage +③ (Oracle-Free Trajectory Convergence).
@@ -16,6 +15,7 @@ STRICT SCIENTIFIC INTEGRITY & ZERO-LEAKAGE INVARIANTS:
 """
 from __future__ import annotations
 
+import os
 from collections import Counter
 import concurrent.futures as cf
 import datetime as dt
@@ -896,27 +896,26 @@ def evaluate_panrbp_full_bucket(gpu_id: int, tasks: list[dict], ckpt_path: Path)
         scores_150 = oracle.score_sequences(seqs_150)
         cau_a, ent_a, g_a, ad_a, tc_a = [torch.cat(x, dim=0) for x in (cau_l, ent_l, g_l, ad_l, tc_l)]
         iso_6k = {}
+        full_t_150 = GenerationTrace(
+            condition="trajectory_review",
+            mode="mode_b",
+            tokens=torch.empty((0, 0), dtype=torch.long),
+            nfe=4,
+            total_remasked_tokens=0,
+            changed_after_review_tokens=0,
+            remasked_site_d_js=[],
+            kept_site_d_js=[],
+            elapsed_sec=0.0,
+            terminal_cauchy_d_js=cau_a,
+            terminal_attn_entropy=ent_a,
+            terminal_gate_conflict=g_a,
+            terminal_adapted_conf=ad_a,
+            terminal_token_conf=tc_a,
+        )
+        ct_150 = score_trajectory_convergence(full_t_150).tolist()
         for k in (10, 25, 50, 100):
-            mpool = (6 * k) // 4
-            sub_t = GenerationTrace(
-                condition="trajectory_review",
-                mode="mode_b",
-                tokens=torch.empty((0, 0), dtype=torch.long),
-                nfe=4,
-                total_remasked_tokens=0,
-                changed_after_review_tokens=0,
-                remasked_site_d_js=[],
-                kept_site_d_js=[],
-                elapsed_sec=0.0,
-                terminal_cauchy_d_js=cau_a[:mpool],
-                terminal_attn_entropy=ent_a[:mpool],
-                terminal_gate_conflict=g_a[:mpool],
-                terminal_adapted_conf=ad_a[:mpool],
-                terminal_token_conf=tc_a[:mpool],
-            )
-            ct_m = score_trajectory_convergence(sub_t).tolist()
-            idx_m = select_convergent_diverse_panel(seqs_150[:mpool], ct_m, k=k, min_edit_ratio=0.16)
-            iso_6k[str(k)] = evaluate_selected_subset(seqs_150[:mpool], scores_150[:mpool], idx_m, hit_thr, train_refs, hib)
+            idx_m = select_convergent_diverse_panel(seqs_150, ct_150, k=k, min_edit_ratio=0.16)
+            iso_6k[str(k)] = evaluate_selected_subset(seqs_150, scores_150, idx_m, hit_thr, train_refs, hib)
 
         results.append({
             "construct_id": cid,

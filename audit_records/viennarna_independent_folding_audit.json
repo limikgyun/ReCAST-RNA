@@ -8,6 +8,20 @@
         "mean_apical_loop_unpaired_prob": 0.8857,
         "open_apical_loop_ge4_fraction": 0.88
       },
+      "ft_rnatranslator_panstruct83": {
+        "mean_vienna_mfe_kcal": -12.298,
+        "median_vienna_mfe_kcal": -11.44,
+        "mean_vienna_paired_frac": 0.5351,
+        "mean_apical_loop_unpaired_prob": 0.8776,
+        "open_apical_loop_ge4_fraction": 0.87
+      },
+      "monotonic_ft_prorb_panstruct83": {
+        "mean_vienna_mfe_kcal": -6.075,
+        "median_vienna_mfe_kcal": -6.22,
+        "mean_vienna_paired_frac": 0.4273,
+        "mean_apical_loop_unpaired_prob": 0.8631,
+        "open_apical_loop_ge4_fraction": 0.83
+      },
       "memoryless_control": {
         "mean_vienna_mfe_kcal": -4.67,
         "median_vienna_mfe_kcal": -4.185,
@@ -43,6 +57,9 @@
       "immediate_wc_conversion_count": 0,
       "terminal_persisted_wc_count": 0,
       "distinct_candidates_with_persistent_wc": 0,
+      "terminal_vienna_mfe_paired_event_count": 0,
+      "distinct_candidates_with_vienna_mfe_paired_repair": 0,
+      "terminal_vienna_bpp_ge50_event_count": 0,
       "recurrent_pair_revisions": 0,
       "total_repulsive_unfold_events": 1,
       "distinct_candidates_with_repulsive_event": 1,
@@ -84,6 +101,20 @@
         "mean_apical_loop_unpaired_prob": 0.8953,
         "open_apical_loop_ge4_fraction": 0.87
       },
+      "ft_rnatranslator_panstruct83": {
+        "mean_vienna_mfe_kcal": -14.774,
+        "median_vienna_mfe_kcal": -14.225,
+        "mean_vienna_paired_frac": 0.5546,
+        "mean_apical_loop_unpaired_prob": 0.8866,
+        "open_apical_loop_ge4_fraction": 0.88
+      },
+      "monotonic_ft_prorb_panstruct83": {
+        "mean_vienna_mfe_kcal": -10.12,
+        "median_vienna_mfe_kcal": -9.14,
+        "mean_vienna_paired_frac": 0.4937,
+        "mean_apical_loop_unpaired_prob": 0.8894,
+        "open_apical_loop_ge4_fraction": 0.88
+      },
       "memoryless_control": {
         "mean_vienna_mfe_kcal": -8.754,
         "median_vienna_mfe_kcal": -7.395,
@@ -119,6 +150,9 @@
       "immediate_wc_conversion_count": 0,
       "terminal_persisted_wc_count": 0,
       "distinct_candidates_with_persistent_wc": 0,
+      "terminal_vienna_mfe_paired_event_count": 0,
+      "distinct_candidates_with_vienna_mfe_paired_repair": 0,
+      "terminal_vienna_bpp_ge50_event_count": 0,
       "recurrent_pair_revisions": 0,
       "total_repulsive_unfold_events": 1,
       "distinct_candidates_with_repulsive_event": 1,
@@ -160,6 +194,20 @@
         "mean_apical_loop_unpaired_prob": 0.9163,
         "open_apical_loop_ge4_fraction": 0.9
       },
+      "ft_rnatranslator_panstruct83": {
+        "mean_vienna_mfe_kcal": -12.922,
+        "median_vienna_mfe_kcal": -13.84,
+        "mean_vienna_paired_frac": 0.4796,
+        "mean_apical_loop_unpaired_prob": 0.8584,
+        "open_apical_loop_ge4_fraction": 0.84
+      },
+      "monotonic_ft_prorb_panstruct83": {
+        "mean_vienna_mfe_kcal": -10.793,
+        "median_vienna_mfe_kcal": -10.345,
+        "mean_vienna_paired_frac": 0.4908,
+        "mean_apical_loop_unpaired_prob": 0.9111,
+        "open_apical_loop_ge4_fraction": 0.92
+      },
       "memoryless_control": {
         "mean_vienna_mfe_kcal": -9.554,
         "median_vienna_mfe_kcal": -8.8,
@@ -195,6 +243,9 @@
       "immediate_wc_conversion_count": 0,
       "terminal_persisted_wc_count": 0,
       "distinct_candidates_with_persistent_wc": 0,
+      "terminal_vienna_mfe_paired_event_count": 0,
+      "distinct_candidates_with_vienna_mfe_paired_repair": 0,
+      "terminal_vienna_bpp_ge50_event_count": 0,
       "recurrent_pair_revisions": 0,
       "total_repulsive_unfold_events": 0,
       "distinct_candidates_with_repulsive_event": 0,
@@ -217,6 +268,20 @@
         "mean_vienna_paired_frac": 0.5338,
         "mean_apical_loop_unpaired_prob": 0.898,
         "open_apical_loop_ge4_fraction": 0.91
+      },
+      "ft_rnatranslator_panstruct83": {
+        "mean_vienna_mfe_kcal": -15.177,
+        "median_vienna_mfe_kcal": -16.295,
+        "mean_vienna_paired_frac": 0.5,
+        "mean_apical_loop_unpaired_prob": 0.8717,
+        "open_apical_loop_ge4_fraction": 0.89
+      },
+      "monotonic_ft_prorb_panstruct83": {
+        "mean_vienna_mfe_kcal": -11.379,
+        "median_vienna_mfe_kcal": -10.765,
+        "mean_vienna_paired_frac": 0.4913,
+        "mean_apical_loop_unpaired_prob": 0.9121,
+        "open_apical_loop_ge4_fraction": 0.92
       },
       "memoryless_control": {
         "mean_vienna_mfe_kcal": -9.693,
@@ -253,6 +318,9 @@
       "immediate_wc_conversion_count": 0,
       "terminal_persisted_wc_count": 0,
       "distinct_candidates_with_persistent_wc": 0,
+      "terminal_vienna_mfe_paired_event_count": 0,
+      "distinct_candidates_with_vienna_mfe_paired_repair": 0,
+      "terminal_vienna_bpp_ge50_event_count": 0,
       "recurrent_pair_revisions": 0,
       "total_repulsive_unfold_events": 0,
       "distinct_candidates_with_repulsive_event": 0,
@@ -275,6 +343,20 @@
         "mean_vienna_paired_frac": 0.5321,
         "mean_apical_loop_unpaired_prob": 0.9039,
         "open_apical_loop_ge4_fraction": 0.88
+      },
+      "ft_rnatranslator_panstruct83": {
+        "mean_vienna_mfe_kcal": -15.03,
+        "median_vienna_mfe_kcal": -15.635,
+        "mean_vienna_paired_frac": 0.5025,
+        "mean_apical_loop_unpaired_prob": 0.8659,
+        "open_apical_loop_ge4_fraction": 0.89
+      },
+      "monotonic_ft_prorb_panstruct83": {
+        "mean_vienna_mfe_kcal": -10.847,
+        "median_vienna_mfe_kcal": -9.815,
+        "mean_vienna_paired_frac": 0.4892,
+        "mean_apical_loop_unpaired_prob": 0.9117,
+        "open_apical_loop_ge4_fraction": 0.89
       },
       "memoryless_control": {
         "mean_vienna_mfe_kcal": -9.493,
@@ -311,6 +393,9 @@
       "immediate_wc_conversion_count": 0,
       "terminal_persisted_wc_count": 0,
       "distinct_candidates_with_persistent_wc": 0,
+      "terminal_vienna_mfe_paired_event_count": 0,
+      "distinct_candidates_with_vienna_mfe_paired_repair": 0,
+      "terminal_vienna_bpp_ge50_event_count": 0,
       "recurrent_pair_revisions": 0,
       "total_repulsive_unfold_events": 0,
       "distinct_candidates_with_repulsive_event": 0,
@@ -328,55 +413,72 @@
   "PUM1_MUT3_1": {
     "vienna_thermodynamic_summary": {
       "initial_rnatranslator_draft": {
-        "mean_vienna_mfe_kcal": -14.655,
-        "median_vienna_mfe_kcal": -14.115,
-        "mean_vienna_paired_frac": 0.5338,
-        "mean_apical_loop_unpaired_prob": 0.898,
+        "mean_vienna_mfe_kcal": -14.411,
+        "median_vienna_mfe_kcal": -13.79,
+        "mean_vienna_paired_frac": 0.5329,
+        "mean_apical_loop_unpaired_prob": 0.9044,
         "open_apical_loop_ge4_fraction": 0.91
       },
+      "ft_rnatranslator_panstruct83": {
+        "mean_vienna_mfe_kcal": -15.336,
+        "median_vienna_mfe_kcal": -16.09,
+        "mean_vienna_paired_frac": 0.505,
+        "mean_apical_loop_unpaired_prob": 0.8635,
+        "open_apical_loop_ge4_fraction": 0.89
+      },
+      "monotonic_ft_prorb_panstruct83": {
+        "mean_vienna_mfe_kcal": -11.181,
+        "median_vienna_mfe_kcal": -10.88,
+        "mean_vienna_paired_frac": 0.5004,
+        "mean_apical_loop_unpaired_prob": 0.9109,
+        "open_apical_loop_ge4_fraction": 0.85
+      },
       "memoryless_control": {
-        "mean_vienna_mfe_kcal": -9.693,
-        "median_vienna_mfe_kcal": -9.015,
-        "mean_vienna_paired_frac": 0.5292,
-        "mean_apical_loop_unpaired_prob": 0.9004,
-        "open_apical_loop_ge4_fraction": 0.92
+        "mean_vienna_mfe_kcal": -9.172,
+        "median_vienna_mfe_kcal": -8.45,
+        "mean_vienna_paired_frac": 0.5275,
+        "mean_apical_loop_unpaired_prob": 0.8865,
+        "open_apical_loop_ge4_fraction": 0.94
       },
       "tridir_single_site": {
-        "mean_vienna_mfe_kcal": -9.471,
-        "median_vienna_mfe_kcal": -9.085,
-        "mean_vienna_paired_frac": 0.485,
-        "mean_apical_loop_unpaired_prob": 0.8917,
-        "open_apical_loop_ge4_fraction": 0.87
+        "mean_vienna_mfe_kcal": -8.925,
+        "median_vienna_mfe_kcal": -8.545,
+        "mean_vienna_paired_frac": 0.4929,
+        "mean_apical_loop_unpaired_prob": 0.8772,
+        "open_apical_loop_ge4_fraction": 0.89
       },
       "recast_rna_full_usr": {
-        "mean_vienna_mfe_kcal": -9.471,
-        "median_vienna_mfe_kcal": -9.085,
-        "mean_vienna_paired_frac": 0.485,
-        "mean_apical_loop_unpaired_prob": 0.8917,
-        "open_apical_loop_ge4_fraction": 0.87
+        "mean_vienna_mfe_kcal": -8.925,
+        "median_vienna_mfe_kcal": -8.545,
+        "mean_vienna_paired_frac": 0.4929,
+        "mean_apical_loop_unpaired_prob": 0.8772,
+        "open_apical_loop_ge4_fraction": 0.89
       }
     },
     "usr_decoder_event_and_persistence_audit": {
       "construct_id": "PUM1_MUT3_1",
-      "batch_rho_usr": 0.0166,
+      "batch_rho_usr": 0.0154,
       "per_candidate_rho_usr_min_median_max": [
-        0.0005,
+        0.0002,
         0.0032,
-        0.8222
+        0.8135
       ],
       "total_attractive_stem_events": 0,
       "distinct_candidates_with_attractive_event": 0,
       "immediate_wc_conversion_count": 0,
       "terminal_persisted_wc_count": 0,
       "distinct_candidates_with_persistent_wc": 0,
+      "terminal_vienna_mfe_paired_event_count": 0,
+      "distinct_candidates_with_vienna_mfe_paired_repair": 0,
+      "terminal_vienna_bpp_ge50_event_count": 0,
       "recurrent_pair_revisions": 0,
       "total_repulsive_unfold_events": 0,
       "distinct_candidates_with_repulsive_event": 0,
       "persistent_repair_vs_hit_2x2": {
         "repaired_and_hit": 0,
         "repaired_and_nonhit": 0,
-        "unrepaired_and_hit": 14,
-        "unrepaired_and_nonhit": 86,
+        "unrepaired_and_hit": 16,
+        "unrepaired_and_nonhit": 84,
         "fisher_odds_ratio": "inf",
         "fisher_two_sided_p": 1.0
       },
@@ -391,6 +493,20 @@
         "mean_vienna_paired_frac": 0.5711,
         "mean_apical_loop_unpaired_prob": 0.8723,
         "open_apical_loop_ge4_fraction": 0.96
+      },
+      "ft_rnatranslator_panstruct83": {
+        "mean_vienna_mfe_kcal": -27.49,
+        "median_vienna_mfe_kcal": -29.53,
+        "mean_vienna_paired_frac": 0.5486,
+        "mean_apical_loop_unpaired_prob": 0.8923,
+        "open_apical_loop_ge4_fraction": 0.97
+      },
+      "monotonic_ft_prorb_panstruct83": {
+        "mean_vienna_mfe_kcal": -20.896,
+        "median_vienna_mfe_kcal": -20.385,
+        "mean_vienna_paired_frac": 0.5529,
+        "mean_apical_loop_unpaired_prob": 0.9017,
+        "open_apical_loop_ge4_fraction": 0.88
       },
       "memoryless_control": {
         "mean_vienna_mfe_kcal": -16.368,
@@ -427,6 +543,9 @@
       "immediate_wc_conversion_count": 143,
       "terminal_persisted_wc_count": 118,
       "distinct_candidates_with_persistent_wc": 72,
+      "terminal_vienna_mfe_paired_event_count": 3,
+      "distinct_candidates_with_vienna_mfe_paired_repair": 3,
+      "terminal_vienna_bpp_ge50_event_count": 2,
       "recurrent_pair_revisions": 0,
       "total_repulsive_unfold_events": 0,
       "distinct_candidates_with_repulsive_event": 0,
@@ -446,37 +565,48 @@
           "final_pred_dg": -9.6172,
           "draft_vienna_mfe": -36.12,
           "final_vienna_mfe": -15.7,
+          "final_dot_bracket": "......(((...(.((((.(.((....)).).)))).)..)))...........................",
           "events": [
             {
               "review_pass": 4,
-              "site_i": 3,
-              "partner_j": 12,
+              "site_i_0idx": 3,
+              "partner_j_0idx": 12,
               "before": "C-C",
-              "after": "G-C"
+              "after": "G-C",
+              "terminal_pair": "G-C",
+              "in_terminal_vienna_mfe_fold": false,
+              "terminal_mccaskill_bpp": 0.0
             }
           ]
         },
         {
           "trace_type": "repaired_non_hit_example",
-          "anonymized_candidate_id": "NELFE_70nt_cand_000",
-          "draft_pred_dg": -8.7454,
-          "final_pred_dg": -7.8537,
-          "draft_vienna_mfe": -19.44,
-          "final_vienna_mfe": -23.0,
+          "anonymized_candidate_id": "NELFE_70nt_cand_026",
+          "draft_pred_dg": -6.961,
+          "final_pred_dg": -8.1946,
+          "draft_vienna_mfe": -21.02,
+          "final_vienna_mfe": -21.17,
+          "final_dot_bracket": "((((.((((......))))))))...(.(((((((.((..(((........))))).)).))))))....",
           "events": [
             {
-              "review_pass": 4,
-              "site_i": 27,
-              "partner_j": 12,
-              "before": "G-A",
-              "after": "G-C"
+              "review_pass": 2,
+              "site_i_0idx": 61,
+              "partner_j_0idx": 31,
+              "before": "C-U",
+              "after": "G-C",
+              "terminal_pair": "G-C",
+              "in_terminal_vienna_mfe_fold": true,
+              "terminal_mccaskill_bpp": 0.4081
             },
             {
-              "review_pass": 5,
-              "site_i": 2,
-              "partner_j": 13,
-              "before": "A-A",
-              "after": "G-C"
+              "review_pass": 3,
+              "site_i_0idx": 1,
+              "partner_j_0idx": 64,
+              "before": "C-U",
+              "after": "G-G",
+              "terminal_pair": "G-C",
+              "in_terminal_vienna_mfe_fold": false,
+              "terminal_mccaskill_bpp": 0.0
             }
           ]
         }

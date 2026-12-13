@@ -1,8 +1,10 @@
 """Unit tests for ReCAST-RNA zero-initialized trust-region residual adapter invariants, terminal trajectory-stability reranking, and HitRate@K / Precision@K evaluation."""
 from __future__ import annotations
 
+import argparse
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 import torch
 import torch.nn as nn
@@ -88,6 +90,20 @@ class TestTrajectoryAndTrustRegion(unittest.TestCase):
         panel_rep = evaluate_k_panel(seqs, c_scores.tolist(), hit_threshold=0.0, ks=(5, 10))
         self.assertIn("precision_at_k", panel_rep[10])
         self.assertEqual(panel_rep[10]["precision_at_k"], panel_rep[10]["hit_rate_at_k"])
+
+    def test_verify_audit_rejects_empty_or_incomplete_csv(self) -> None:
+        from recast_rna.cli import _cmd_verify_audit
+
+        with tempfile.TemporaryDirectory() as td:
+            empty_csv = Path(td) / "empty.csv"
+            empty_csv.write_text(
+                "construct_id,species,uniprot_id,method,rna_sequence,oracle_seed11,oracle_seed22,oracle_seed33,"
+                "oracle_ensemble_mean,hit_threshold,raw_threshold_pass,homopolymer_collapse_flag_ge55pct,"
+                "in_panel_K10,in_panel_K25,in_panel_K50,in_panel_K100\n",
+                encoding="utf-8",
+            )
+            rc = _cmd_verify_audit(argparse.Namespace(csv=str(empty_csv)))
+            self.assertEqual(rc, 1)
 
 
 if __name__ == "__main__":

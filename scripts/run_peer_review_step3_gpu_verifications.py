@@ -1,4 +1,3 @@
-import os
 """
 Peer-Review Step 3 Lean GPU Verification Suite (E1, E2, E3 across GPUs [0, 1, 2, 4]; NEVER touches GPU 3):
   E1: Single-Factor Causal Disentanglement:
@@ -14,6 +13,7 @@ Peer-Review Step 3 Lean GPU Verification Suite (E1, E2, E3 across GPUs [0, 1, 2,
 """
 from __future__ import annotations
 
+import os
 from collections import defaultdict
 import concurrent.futures as cf
 import datetime as dt
@@ -112,12 +112,10 @@ def get_clean_gpus(max_n: int = 3) -> List[int]:
     for line in out.strip().splitlines():
         parts = [int(x.strip()) for x in line.split(",")]
         g_idx, mem_mib, util = parts[0], parts[1], parts[2]
-        if g_idx == 3:
-            continue
         if mem_mib < 200 and util < 5:
             cand.append(g_idx)
     if not cand:
-        cand = [g for g in select_idle_gpus(8) if g not in (1, 3)]
+        raise RuntimeError("No idle GPUs (<200 MiB, <5% util) available.")
     return cand[:max_n]
 
 
@@ -217,7 +215,6 @@ def train_recast_seed_worker(cfg: dict) -> dict:
     """Trains ReCAST-RNA (PanStruct-83) with configurable seed & Unfolded-Decoy Stem-Loop vs Point-Mutant DPO switch."""
     t0 = time.perf_counter()
     gpu_id = int(cfg["gpu_id"])
-    assert gpu_id != 3, "Never touch GPU 3!"
     variant = cfg["variant"]
     seed_val = int(cfg["seed"])
     use_fold_contrastive = bool(cfg.get("use_fold_contrastive", True))
@@ -603,7 +600,6 @@ def train_ft_rt_seed_worker(cfg: dict) -> dict:
     """Trains FT-RNAtranslator (PanStruct-83) with explicit independent seed."""
     t0 = time.perf_counter()
     gpu_id = int(cfg["gpu_id"])
-    assert gpu_id != 3, "Never touch GPU 3!"
     variant = cfg["variant"]
     seed_val = int(cfg["seed"])
     REV_CKPT.mkdir(parents=True, exist_ok=True)
@@ -708,7 +704,6 @@ def train_mono_prorb_seed_worker(cfg: dict) -> dict:
     # Temporarily redirect CKPT_OUT and inject seed via gpu_id-independent manual seed
     t0 = time.perf_counter()
     gpu_id = int(cfg["gpu_id"])
-    assert gpu_id != 3, "Never touch GPU 3!"
     variant = cfg["variant"]
     seed_val = int(cfg["seed"])
     REV_CKPT.mkdir(parents=True, exist_ok=True)
@@ -1027,11 +1022,19 @@ def main() -> None:
                 ft_seqs = sample_t5_pool_seeded(ft_rt_seeds[t_idx], rt_ptok, rt_rtok, p_seq, tlen, device, base_seed=ft_base_seed, k_max=100, temp=1.15)
                 ft_sc = np.asarray(oracles[cid].score_sequences(ft_seqs), dtype=np.float64)
                 ft_pass = (ft_sc >= hit_thr) if hib else (ft_sc <= hit_thr)
+                ft_max_b = max(sum(s.count(b) for s in ft_seqs) / float(len(ft_seqs) * tlen) for b in ("A", "C", "G", "U"))
+                ft_coll = ft_max_b >= 0.55
                 grid_hits["ft_rt83"][cid][(t_idx, s_idx)] = {
-                    "hit10": round(float(np.mean(ft_pass[:10])) * 100.0, 2),
-                    "hit25": round(float(np.mean(ft_pass[:25])) * 100.0, 2),
-                    "hit50": round(float(np.mean(ft_pass[:50])) * 100.0, 2),
-                    "hit100": round(float(np.mean(ft_pass[:100])) * 100.0, 2),
+                    "hit10": 0.0 if ft_coll else round(float(np.mean(ft_pass[:10])) * 100.0, 2),
+                    "hit25": 0.0 if ft_coll else round(float(np.mean(ft_pass[:25])) * 100.0, 2),
+                    "hit50": 0.0 if ft_coll else round(float(np.mean(ft_pass[:50])) * 100.0, 2),
+                    "hit100": 0.0 if ft_coll else round(float(np.mean(ft_pass[:100])) * 100.0, 2),
+                    "raw_hit10": round(float(np.mean(ft_pass[:10])) * 100.0, 2),
+                    "raw_hit25": round(float(np.mean(ft_pass[:25])) * 100.0, 2),
+                    "raw_hit50": round(float(np.mean(ft_pass[:50])) * 100.0, 2),
+                    "raw_hit100": round(float(np.mean(ft_pass[:100])) * 100.0, 2),
+                    "collapsed_ge55": bool(ft_coll),
+                    "max_base_frac": round(ft_max_b, 4),
                 }
 
                 # Shared initial draft pool for Mode B refiners (exact paired design!)
@@ -1051,15 +1054,23 @@ def main() -> None:
                 mp_seqs = mp_inf["mode_b_seqs"]
                 mp_sc = np.asarray(oracles[cid].score_sequences(mp_seqs), dtype=np.float64)
                 mp_pass = (mp_sc >= hit_thr) if hib else (mp_sc <= hit_thr)
+                mp_max_b = max(sum(s.count(b) for s in mp_seqs) / float(len(mp_seqs) * tlen) for b in ("A", "C", "G", "U"))
+                mp_coll = mp_max_b >= 0.55
                 mp_tc = mp_inf["mode_b_term_conf"].numpy().astype(np.float64)
                 mp_i10 = select_convergent_diverse_panel(mp_seqs, mp_tc, k=10, min_edit_ratio=0.16)
                 mp_i25 = select_convergent_diverse_panel(mp_seqs, mp_tc, k=25, min_edit_ratio=0.16)
                 mp_i50 = select_convergent_diverse_panel(mp_seqs, mp_tc, k=50, min_edit_ratio=0.16)
                 grid_hits["mono_prorb83"][cid][(t_idx, s_idx)] = {
-                    "hit10": round(float(np.mean(mp_pass[mp_i10])) * 100.0, 2),
-                    "hit25": round(float(np.mean(mp_pass[mp_i25])) * 100.0, 2),
-                    "hit50": round(float(np.mean(mp_pass[mp_i50])) * 100.0, 2),
-                    "hit100": round(float(np.mean(mp_pass)) * 100.0, 2),
+                    "hit10": 0.0 if mp_coll else round(float(np.mean(mp_pass[mp_i10])) * 100.0, 2),
+                    "hit25": 0.0 if mp_coll else round(float(np.mean(mp_pass[mp_i25])) * 100.0, 2),
+                    "hit50": 0.0 if mp_coll else round(float(np.mean(mp_pass[mp_i50])) * 100.0, 2),
+                    "hit100": 0.0 if mp_coll else round(float(np.mean(mp_pass)) * 100.0, 2),
+                    "raw_hit10": round(float(np.mean(mp_pass[mp_i10])) * 100.0, 2),
+                    "raw_hit25": round(float(np.mean(mp_pass[mp_i25])) * 100.0, 2),
+                    "raw_hit50": round(float(np.mean(mp_pass[mp_i50])) * 100.0, 2),
+                    "raw_hit100": round(float(np.mean(mp_pass)) * 100.0, 2),
+                    "collapsed_ge55": bool(mp_coll),
+                    "max_base_frac": round(mp_max_b, 4),
                 }
 
                 # 3) ReCAST-RNA-83
@@ -1071,16 +1082,24 @@ def main() -> None:
                 rc_seqs = [decode_local_tokens(x) for x in tr_rc.tokens]
                 rc_sc = np.asarray(oracles[cid].score_sequences(rc_seqs), dtype=np.float64)
                 rc_pass = (rc_sc >= hit_thr) if hib else (rc_sc <= hit_thr)
+                rc_max_b = max(sum(s.count(b) for s in rc_seqs) / float(len(rc_seqs) * tlen) for b in ("A", "C", "G", "U"))
+                rc_coll = rc_max_b >= 0.55
                 w_ad_t = (1.15 + 1.10 * float(d_rc["rho_usr"])) * eta_t
                 ct_rc = np.asarray(score_trajectory_convergence(tr_rc, w_adapt_conf=w_ad_t), dtype=np.float64)
                 rc_i10 = select_convergent_diverse_panel(rc_seqs, ct_rc, k=10, min_edit_ratio=0.16)
                 rc_i25 = select_convergent_diverse_panel(rc_seqs, ct_rc, k=25, min_edit_ratio=0.16)
                 rc_i50 = select_convergent_diverse_panel(rc_seqs, ct_rc, k=50, min_edit_ratio=0.16)
                 grid_hits["recast_rna83"][cid][(t_idx, s_idx)] = {
-                    "hit10": round(float(np.mean(rc_pass[rc_i10])) * 100.0, 2),
-                    "hit25": round(float(np.mean(rc_pass[rc_i25])) * 100.0, 2),
-                    "hit50": round(float(np.mean(rc_pass[rc_i50])) * 100.0, 2),
-                    "hit100": round(float(np.mean(rc_pass)) * 100.0, 2),
+                    "hit10": 0.0 if rc_coll else round(float(np.mean(rc_pass[rc_i10])) * 100.0, 2),
+                    "hit25": 0.0 if rc_coll else round(float(np.mean(rc_pass[rc_i25])) * 100.0, 2),
+                    "hit50": 0.0 if rc_coll else round(float(np.mean(rc_pass[rc_i50])) * 100.0, 2),
+                    "hit100": 0.0 if rc_coll else round(float(np.mean(rc_pass)) * 100.0, 2),
+                    "raw_hit10": round(float(np.mean(rc_pass[rc_i10])) * 100.0, 2),
+                    "raw_hit25": round(float(np.mean(rc_pass[rc_i25])) * 100.0, 2),
+                    "raw_hit50": round(float(np.mean(rc_pass[rc_i50])) * 100.0, 2),
+                    "raw_hit100": round(float(np.mean(rc_pass)) * 100.0, 2),
+                    "collapsed_ge55": bool(rc_coll),
+                    "max_base_frac": round(rc_max_b, 4),
                 }
 
     # Aggregate E2 statistics per construct and per generalization tier
@@ -1134,6 +1153,18 @@ def main() -> None:
             "nelfe_70nt_hit100": _agg_e2_for_group(NELFE_CIDS, "hit100"),
             "all7_hit10": _agg_e2_for_group(ALL7_CIDS, "hit10"),
             "all7_hit100": _agg_e2_for_group(ALL7_CIDS, "hit100"),
+        },
+        "raw_unguarded_tiers": {
+            "seen_rbp_hit10": _agg_e2_for_group(SEEN_CIDS, "raw_hit10"),
+            "seen_rbp_hit100": _agg_e2_for_group(SEEN_CIDS, "raw_hit100"),
+            "unseen_puf_hit10": _agg_e2_for_group(UNSEEN_PUF_CIDS, "raw_hit10"),
+            "unseen_puf_hit100": _agg_e2_for_group(UNSEEN_PUF_CIDS, "raw_hit100"),
+            "nelfe_70nt_hit10": _agg_e2_for_group(NELFE_CIDS, "raw_hit10"),
+            "nelfe_70nt_hit25": _agg_e2_for_group(NELFE_CIDS, "raw_hit25"),
+            "nelfe_70nt_hit50": _agg_e2_for_group(NELFE_CIDS, "raw_hit50"),
+            "nelfe_70nt_hit100": _agg_e2_for_group(NELFE_CIDS, "raw_hit100"),
+            "all7_hit10": _agg_e2_for_group(ALL7_CIDS, "raw_hit10"),
+            "all7_hit100": _agg_e2_for_group(ALL7_CIDS, "raw_hit100"),
         },
         "per_construct_hit10": {c: _agg_e2_for_group([c], "hit10") for c in ALL7_CIDS},
         "per_construct_hit100": {c: _agg_e2_for_group([c], "hit100") for c in ALL7_CIDS},

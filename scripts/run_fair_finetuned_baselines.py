@@ -1,4 +1,3 @@
-import os
 """
 Step 2: Fair Same-Data Fine-Tuned Baselines (2 Types, Strict Equal-NFE across Seen / Unseen RBP / Unseen Family)
 
@@ -30,6 +29,7 @@ STRICT ZERO-LEAKAGE GUARANTEE:
 """
 from __future__ import annotations
 
+import os
 import concurrent.futures as cf
 import copy
 import csv

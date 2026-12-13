@@ -252,51 +252,51 @@
   "PUM1_MUT3_1": {
     "row1_gate_memless_res_off": {
       "hit_at_10": 10.0,
-      "hit_at_25": 20.0,
+      "hit_at_25": 24.0,
       "hit_at_50": 20.0,
-      "hit_at_100": 22.0,
-      "median_score": -8.802,
-      "g_base_frac": 0.2125
+      "hit_at_100": 21.0,
+      "median_score": -8.839,
+      "g_base_frac": 0.2054
     },
     "row2_gate_memless_res_active": {
-      "hit_at_10": 0.0,
-      "hit_at_25": 12.0,
-      "hit_at_50": 10.0,
-      "hit_at_100": 19.0,
-      "median_score": -8.775,
-      "g_base_frac": 0.2227
+      "hit_at_10": 10.0,
+      "hit_at_25": 20.0,
+      "hit_at_50": 18.0,
+      "hit_at_100": 22.0,
+      "median_score": -8.82,
+      "g_base_frac": 0.2181
     },
     "row3_gate_tridir_res_active_singlesite": {
       "hit_at_10": 10.0,
       "hit_at_25": 20.0,
-      "hit_at_50": 20.0,
-      "hit_at_100": 14.0,
-      "median_score": -8.784,
-      "g_base_frac": 0.1923
+      "hit_at_50": 16.0,
+      "hit_at_100": 16.0,
+      "median_score": -8.833,
+      "g_base_frac": 0.1881
     },
     "row4_full_usr_unranked": {
       "hit_at_10": 10.0,
       "hit_at_25": 20.0,
-      "hit_at_50": 20.0,
-      "hit_at_100": 14.0,
-      "median_score": -8.784,
-      "g_base_frac": 0.1923
+      "hit_at_50": 16.0,
+      "hit_at_100": 16.0,
+      "median_score": -8.833,
+      "g_base_frac": 0.1881
     },
     "row5_full_usr_plus_ctraj": {
-      "hit_at_10": 60.0,
+      "hit_at_10": 80.0,
       "hit_at_25": 48.0,
       "hit_at_50": 26.0,
-      "hit_at_100": 14.0,
-      "median_score": -8.784,
-      "g_base_frac": 0.1923
+      "hit_at_100": 16.0,
+      "median_score": -8.833,
+      "g_base_frac": 0.1881
     },
     "ablation_point_mutant_dpo_usr_plus_ctraj": {
-      "hit_at_10": 60.0,
+      "hit_at_10": 80.0,
       "hit_at_25": 32.0,
-      "hit_at_50": 22.0,
-      "hit_at_100": 11.0,
-      "median_score": -8.566,
-      "g_base_frac": 0.1915
+      "hit_at_50": 26.0,
+      "hit_at_100": 14.0,
+      "median_score": -8.718,
+      "g_base_frac": 0.1867
     }
   },
   "NELFE_70nt": {

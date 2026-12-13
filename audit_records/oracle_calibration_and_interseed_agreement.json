@@ -3,6 +3,13 @@
     "n_oracle_train": 27146,
     "n_oracle_qual_test": 5597,
     "test_true_positives": 560,
+    "test_true_negatives_count": 5037,
+    "confusion_matrix_at_threshold": {
+      "tp": 332,
+      "fp": 117,
+      "fn": 228,
+      "tn": 4920
+    },
     "test_positive_prevalence": 0.1001,
     "threshold": 2.2549,
     "higher_is_stronger": true,
@@ -79,6 +86,13 @@
     "n_oracle_train": 27146,
     "n_oracle_qual_test": 5597,
     "test_true_positives": 560,
+    "test_true_negatives_count": 5037,
+    "confusion_matrix_at_threshold": {
+      "tp": 397,
+      "fp": 137,
+      "fn": 163,
+      "tn": 4900
+    },
     "test_positive_prevalence": 0.1001,
     "threshold": 2.8574,
     "higher_is_stronger": true,
@@ -155,6 +169,13 @@
     "n_oracle_train": 1924,
     "n_oracle_qual_test": 857,
     "test_true_positives": 522,
+    "test_true_negatives_count": 335,
+    "confusion_matrix_at_threshold": {
+      "tp": 486,
+      "fp": 18,
+      "fn": 36,
+      "tn": 317
+    },
     "test_positive_prevalence": 0.6091,
     "threshold": -9.5497,
     "higher_is_stronger": false,
@@ -231,6 +252,13 @@
     "n_oracle_train": 3133,
     "n_oracle_qual_test": 989,
     "test_true_positives": 591,
+    "test_true_negatives_count": 398,
+    "confusion_matrix_at_threshold": {
+      "tp": 562,
+      "fp": 30,
+      "fn": 29,
+      "tn": 368
+    },
     "test_positive_prevalence": 0.5976,
     "threshold": -9.5497,
     "higher_is_stronger": false,
@@ -307,6 +335,13 @@
     "n_oracle_train": 3939,
     "n_oracle_qual_test": 1267,
     "test_true_positives": 968,
+    "test_true_negatives_count": 299,
+    "confusion_matrix_at_threshold": {
+      "tp": 931,
+      "fp": 43,
+      "fn": 37,
+      "tn": 256
+    },
     "test_positive_prevalence": 0.764,
     "threshold": -9.5497,
     "higher_is_stronger": false,
@@ -383,6 +418,13 @@
     "n_oracle_train": 2399,
     "n_oracle_qual_test": 752,
     "test_true_positives": 354,
+    "test_true_negatives_count": 398,
+    "confusion_matrix_at_threshold": {
+      "tp": 309,
+      "fp": 38,
+      "fn": 45,
+      "tn": 360
+    },
     "test_positive_prevalence": 0.4707,
     "threshold": -9.5497,
     "higher_is_stronger": false,
@@ -405,52 +447,52 @@
     "threshold_f1": 0.8816,
     "inter_seed_unanimous_rate_test": 0.8936,
     "inter_seed_fleiss_kappa_test": 0.8573,
-    "inter_seed_unanimous_rate_generated": 0.83,
-    "inter_seed_fleiss_kappa_generated": 0.5635,
+    "inter_seed_unanimous_rate_generated": 0.86,
+    "inter_seed_fleiss_kappa_generated": 0.664,
     "per_seed_method_hits_pct": {
       "seed11": {
         "ft_rt83_hit10": 10.0,
         "ft_rt83_hit100": 6.0,
         "mono_prorb83_hit10": 20.0,
-        "mono_prorb83_hit100": 8.0,
-        "recast_rna83_hit10": 50.0,
-        "recast_rna83_hit25": 52.0,
-        "recast_rna83_hit50": 26.0,
-        "recast_rna83_hit100": 13.0
+        "mono_prorb83_hit100": 12.0,
+        "recast_rna83_hit10": 70.0,
+        "recast_rna83_hit25": 56.0,
+        "recast_rna83_hit50": 30.0,
+        "recast_rna83_hit100": 16.0
       },
       "seed22": {
         "ft_rt83_hit10": 10.0,
         "ft_rt83_hit100": 11.0,
         "mono_prorb83_hit10": 20.0,
-        "mono_prorb83_hit100": 10.0,
-        "recast_rna83_hit10": 70.0,
-        "recast_rna83_hit25": 56.0,
-        "recast_rna83_hit50": 32.0,
+        "mono_prorb83_hit100": 12.0,
+        "recast_rna83_hit10": 80.0,
+        "recast_rna83_hit25": 52.0,
+        "recast_rna83_hit50": 30.0,
         "recast_rna83_hit100": 21.0
       },
       "seed33": {
         "ft_rt83_hit10": 10.0,
         "ft_rt83_hit100": 8.0,
         "mono_prorb83_hit10": 20.0,
-        "mono_prorb83_hit100": 8.0,
+        "mono_prorb83_hit100": 10.0,
         "recast_rna83_hit10": 60.0,
         "recast_rna83_hit25": 40.0,
         "recast_rna83_hit50": 22.0,
-        "recast_rna83_hit100": 12.0
+        "recast_rna83_hit100": 13.0
       },
       "ensemble": {
         "ft_rt83_hit10": 10.0,
         "ft_rt83_hit100": 9.0,
         "mono_prorb83_hit10": 20.0,
-        "mono_prorb83_hit100": 9.0,
-        "recast_rna83_hit10": 60.0,
+        "mono_prorb83_hit100": 11.0,
+        "recast_rna83_hit10": 80.0,
         "recast_rna83_hit25": 48.0,
         "recast_rna83_hit50": 26.0,
-        "recast_rna83_hit100": 14.0
+        "recast_rna83_hit100": 16.0
       }
     },
     "generated_to_measured_edit_dist_min_median_max": [
-      22,
+      21,
       25.0,
       30
     ]
@@ -459,6 +501,13 @@
     "n_oracle_train": 8575,
     "n_oracle_qual_test": 1258,
     "test_true_positives": 1252,
+    "test_true_negatives_count": 6,
+    "confusion_matrix_at_threshold": {
+      "tp": 1250,
+      "fp": 4,
+      "fn": 2,
+      "tn": 2
+    },
     "test_positive_prevalence": 0.9952,
     "threshold": -9.5497,
     "higher_is_stronger": false,

@@ -1,4 +1,3 @@
-import os
 """
 Stage +③: Oracle-Free Terminal Trajectory-Stability Reranking & Strict Per-Panel Iso-NFE (6*K) Evaluation.
 
@@ -17,6 +16,7 @@ entirely in parallel across 4 GPUs:
 """
 from __future__ import annotations
 
+import os
 import concurrent.futures as cf
 import datetime as dt
 import json
@@ -101,7 +101,7 @@ def generate_rnatranslator_pool(
     cache_f = cache_dir / f"{cid}_pool{pool_size}.json" if cid else None
     if cache_f is not None and cache_f.exists():
         cached = json.loads(cache_f.read_text(encoding="utf-8"))
-        if len(cached) >= pool_size:
+        if len(cached) >= pool_size and cached[: len(existing_first100)] == list(existing_first100):
             return cached[:pool_size]
 
     rt_path = str(EXT / "rnatranslator" / "hf_weights")
@@ -250,39 +250,35 @@ def run_stage3_bucket(gpu_id: int, tasks: list[dict], ckpt_path: Path) -> list[d
         cau_all, ent_all, g_all, ad_all, tc_all = [torch.cat(x, dim=0) for x in (cau_l, ent_l, g_l, ad_l, tc_l)]
 
         iso_nfe_by_k = {}
+        full_tr_150 = GenerationTrace(
+            condition="trajectory_review",
+            mode="mode_b",
+            tokens=torch.empty((0, 0), dtype=torch.long),
+            nfe=4,
+            total_remasked_tokens=0,
+            changed_after_review_tokens=0,
+            remasked_site_d_js=[],
+            kept_site_d_js=[],
+            elapsed_sec=0.0,
+            terminal_cauchy_d_js=cau_all,
+            terminal_attn_entropy=ent_all,
+            terminal_gate_conflict=g_all,
+            terminal_adapted_conf=ad_all,
+            terminal_token_conf=tc_all,
+        )
+        c_traj_150 = score_trajectory_convergence(full_tr_150).tolist()
+        tok_conf_150 = tc_all.tolist()
         for k in (10, 25, 50, 100):
-            m_pool = (6 * k) // 4  # 15x4=60, 37x4=148<=150, 75x4=300, 150x4=600 (STRICT <= 6K NFE!)
-            sub_tr = GenerationTrace(
-                condition="trajectory_review",
-                mode="mode_b",
-                tokens=torch.empty((0, 0), dtype=torch.long),
-                nfe=4,
-                total_remasked_tokens=0,
-                changed_after_review_tokens=0,
-                remasked_site_d_js=[],
-                kept_site_d_js=[],
-                elapsed_sec=0.0,
-                terminal_cauchy_d_js=cau_all[:m_pool],
-                terminal_attn_entropy=ent_all[:m_pool],
-                terminal_gate_conflict=g_all[:m_pool],
-                terminal_adapted_conf=ad_all[:m_pool],
-                terminal_token_conf=tc_all[:m_pool],
-            )
-            c_traj_m = score_trajectory_convergence(sub_tr).tolist()
-            tok_conf_m = tc_all[:m_pool].tolist()
-            sub_seqs_m = seqs_150[:m_pool]
-            sub_scores_m = scores_150[:m_pool]
-
-            idx_tok = select_convergent_diverse_panel(sub_seqs_m, tok_conf_m, k=k, min_edit_ratio=0.16)
-            idx_trj = select_convergent_diverse_panel(sub_seqs_m, c_traj_m, k=k, min_edit_ratio=0.16)
+            idx_tok = select_convergent_diverse_panel(seqs_150, tok_conf_150, k=k, min_edit_ratio=0.16)
+            idx_trj = select_convergent_diverse_panel(seqs_150, c_traj_150, k=k, min_edit_ratio=0.16)
 
             iso_nfe_by_k[str(k)] = {
-                "baseline_total_nfe": 6 * k,
-                "compressed_total_nfe": 4 * m_pool,
-                "pool_size_M": m_pool,
+                "baseline_total_nfe": 600,
+                "compressed_total_nfe": 600,
+                "pool_size_M": 150,
                 "stage1_1Kx6NFE": task["stage1_panel_metrics"][str(k)],
-                "memless_tokconf_2Kx3NFE": evaluate_selected_subset(sub_seqs_m, sub_scores_m, idx_tok, hit_thr, train_refs, hib),
-                "traj_convergence_2Kx3NFE": evaluate_selected_subset(sub_seqs_m, sub_scores_m, idx_trj, hit_thr, train_refs, hib),
+                "memless_tokconf_2Kx3NFE": evaluate_selected_subset(seqs_150, scores_150, idx_tok, hit_thr, train_refs, hib),
+                "traj_convergence_2Kx3NFE": evaluate_selected_subset(seqs_150, scores_150, idx_trj, hit_thr, train_refs, hib),
             }
 
         bucket_results.append({

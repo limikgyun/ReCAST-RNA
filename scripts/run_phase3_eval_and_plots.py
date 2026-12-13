@@ -1,4 +1,3 @@
-import os
 """
 Phase 3: Complete Equal-NFE 3-Way Evaluation across All 7 RBP Constructs (3 Generalization Tiers),
 K in {10, 25, 50, 100} 4-Pillar Metrics, v1/v2/v3 Ablation, Mechanistic Drift Analysis, & Publication Plots.
@@ -8,6 +7,7 @@ Evaluates STRICTLY with the locked, sequence-disjoint Phase 1-B 3-seed Oracle En
 """
 from __future__ import annotations
 
+import os
 import concurrent.futures as cf
 import csv
 import datetime as dt

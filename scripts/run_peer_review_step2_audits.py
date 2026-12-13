@@ -1,4 +1,3 @@
-import os
 """
 Peer-Review Step 2 Comprehensive Audit Suite (A1-A5, Zero Retraining):
   A1: Locked 3-Seed Conv1D-BiGRU Oracle Calibration, Threshold Precision/Sensitivity/Specificity/F1,
@@ -15,6 +14,7 @@ Peer-Review Step 2 Comprehensive Audit Suite (A1-A5, Zero Retraining):
 """
 from __future__ import annotations
 
+import os
 import csv
 import datetime as dt
 import hashlib
@@ -146,12 +146,12 @@ BENCHMARK_7_TARGETS_META = {
         "endpoint_rule": "Kd <= 100 nM (DeltaG_bind <= -9.5497 kcal/mol at 25 C / 298.15 K)",
     },
     "PUM1_MUT3_1": {
-        "protein_name": "Engineered PUM1 repeat-3 specificity mutant (MUT3-1)",
+        "protein_name": "Engineered PUM1 repeat-3 C935N specificity mutant (MUT3-1)",
         "species": "Homo sapiens (engineered mutant)",
-        "uniprot_id": "Q14671-mutR3",
-        "construct_boundaries": "828-1176 with repeat-3 base-contact substitution",
-        "domain_architecture": "8x PUF tandem repeats (single-repeat mutant of PUM1)",
-        "generalization_tier_revised": "Within-Family Repeat-3 Specificity Mutant Transfer (Held-out human PUF derivative)",
+        "uniprot_id": "Q14671 (C935N)",
+        "construct_boundaries": "828-1176 with repeat-3 C935N base-contact substitution (Cheong & Hall, 2006)",
+        "domain_architecture": "8x PUF tandem repeats (single-residue C935N mutant of PUM1)",
+        "generalization_tier_revised": "Within-Family Repeat-3 Specificity Mutant Transfer (Held-out human PUF C935N derivative)",
         "parent_protein_group": "Human_PUM1",
         "assay_source": "Jarmoskaite et al. (2019) quantitative RNA-MaP (25 C)",
         "endpoint_rule": "Kd <= 100 nM (DeltaG_bind <= -9.5497 kcal/mol at 25 C / 298.15 K)",
@@ -159,8 +159,8 @@ BENCHMARK_7_TARGETS_META = {
     "NELFE_70nt": {
         "protein_name": "Negative elongation factor E (NELF-E)",
         "species": "Drosophila melanogaster",
-        "uniprot_id": "Q9VZE6",
-        "construct_boundaries": "1-280 (280 aa full-length Drosophila NELF-E)",
+        "uniprot_id": "P92204",
+        "construct_boundaries": "1-280 (280 aa full-length Drosophila NELF-E, NELFE_DROME)",
         "domain_architecture": "Specialized RRM + C-terminal basic/RD region recognizing stem-loop NELFapt",
         "generalization_tier_revised": "Held-Out Ortholog Lineage & 70-nt Stem-Loop Aptamer Case Study",
         "parent_protein_group": "Drosophila_NELFE",
@@ -229,6 +229,31 @@ def is_homopolymer_collapsed(seq: str, max_single_base_frac: float = 0.55) -> bo
         return True
     l = float(len(seq))
     return max(seq.count(b) / l for b in ("A", "C", "G", "U")) >= max_single_base_frac
+
+
+def _parse_dot_bracket_pairs(ss: str) -> Dict[int, int]:
+    stack: List[int] = []
+    pairs: Dict[int, int] = {}
+    for idx, ch in enumerate(ss):
+        if ch == "(":
+            stack.append(idx)
+        elif ch == ")" and stack:
+            open_i = stack.pop()
+            pairs[open_i] = idx
+            pairs[idx] = open_i
+    return pairs
+
+
+def vienna_fold_with_bpp(seq: str, temp_c: float = 25.0) -> Tuple[Dict[str, Any], Dict[int, int], np.ndarray]:
+    md = RNA.md()
+    md.temperature = float(temp_c)
+    fc = RNA.fold_compound(seq.upper().replace("T", "U"), md)
+    ss, mfe = fc.mfe()
+    fc.exp_params_rescale(mfe)
+    _, _ = fc.pf()
+    bpp = np.asarray(fc.bpp(), dtype=np.float64)
+    metrics = vienna_fold_metrics(seq, temp_c=temp_c)
+    return metrics, _parse_dot_bracket_pairs(ss), bpp
 
 
 def vienna_fold_metrics(seq: str, temp_c: float = 25.0) -> Dict[str, Any]:
@@ -394,12 +419,20 @@ def trace_detailed_usr_events_on_construct(
     total_pos = sum(len(evs) for evs in per_cand_pos_events)
     total_neg = sum(len(evs) for evs in per_cand_neg_events)
 
-    # Check persistence & recurrence of positive stem-repair events
+    # Check persistence, recurrence, and true terminal ViennaRNA MFE/McCaskill base-pairing of positive stem-repair events
     converted_to_wc = 0
     persisted_wc_at_terminal = 0
+    vienna_mfe_paired_at_terminal = 0
+    vienna_bpp_ge50_at_terminal = 0
     recurrent_pairs = 0
     cands_with_persistent_wc = set()
+    cands_with_vienna_mfe_paired = set()
+    per_cand_vienna_fin = {}
     for b_i, evs in enumerate(per_cand_pos_events):
+        if not evs:
+            continue
+        vf_b, mfe_pairs_b, bpp_b = vienna_fold_with_bpp(final_seqs[b_i])
+        per_cand_vienna_fin[b_i] = (vf_b, mfe_pairs_b, bpp_b)
         seen_pairs = set()
         for r_st, ip, jp, bef, aft in evs:
             pair_key = (min(ip, jp), max(ip, jp))
@@ -412,6 +445,12 @@ def trace_detailed_usr_events_on_construct(
             if term_pair in wc_set:
                 persisted_wc_at_terminal += 1
                 cands_with_persistent_wc.add(b_i)
+            p_ij = float(bpp_b[pair_key[0] + 1, pair_key[1] + 1])
+            if mfe_pairs_b.get(ip, -1) == jp:
+                vienna_mfe_paired_at_terminal += 1
+                cands_with_vienna_mfe_paired.add(b_i)
+            if p_ij >= 0.50:
+                vienna_bpp_ge50_at_terminal += 1
 
     # 2x2 contingency table: persistent stem repair vs predicted hit
     is_hit = [(sc >= hit_thr if hib else sc <= hit_thr) for sc in final_scores]
@@ -421,16 +460,32 @@ def trace_detailed_usr_events_on_construct(
     a_00 = sum(1 for b_i in range(bsz) if (b_i not in cands_with_persistent_wc) and (not is_hit[b_i]))
     odds_r, fish_p = fisher_exact([[a_11, a_10], [a_01, a_00]]) if (a_11 + a_01) > 0 else (0.0, 1.0)
 
-    # Extract 1 successful hit trace and 1 unsuccessful/non-hit repaired trace for NELF-E (or unfolding trace for HuR/SRSF1)
+    # Extract 1 successful hit trace (prioritizing genuine terminal ViennaRNA MFE base-paired repair!) and 1 non-hit repaired trace
     example_traces = []
     if cid == "NELFE_70nt":
-        hit_repaired = [b_i for b_i in range(bsz) if (b_i in cands_with_persistent_wc) and is_hit[b_i]]
-        nonhit_repaired = [b_i for b_i in range(bsz) if len(per_cand_pos_events[b_i]) > 0 and (not is_hit[b_i])]
+        hit_mfe_paired = [b_i for b_i in range(bsz) if (b_i in cands_with_vienna_mfe_paired) and is_hit[b_i]]
+        hit_repaired = hit_mfe_paired if hit_mfe_paired else [b_i for b_i in range(bsz) if (b_i in cands_with_persistent_wc) and is_hit[b_i]]
+        nonhit_repaired = [b_i for b_i in range(bsz) if (b_i in cands_with_vienna_mfe_paired) and (not is_hit[b_i])] or [
+            b_i for b_i in range(bsz) if len(per_cand_pos_events[b_i]) > 0 and (not is_hit[b_i])
+        ]
         for label, pool_idx in (("successful_repaired_hit", hit_repaired), ("repaired_non_hit_example", nonhit_repaired)):
             if pool_idx:
                 bi = pool_idx[0]
                 vf_init = vienna_fold_metrics(raw_100[bi])
-                vf_fin = vienna_fold_metrics(final_seqs[bi])
+                vf_fin, mfe_pairs_fin, bpp_fin = per_cand_vienna_fin[bi]
+                ev_list = []
+                for (r_s, ip, jp, bf, af) in per_cand_pos_events[bi]:
+                    lo_i, hi_j = min(ip, jp), max(ip, jp)
+                    ev_list.append({
+                        "review_pass": r_s,
+                        "site_i_0idx": ip,
+                        "partner_j_0idx": jp,
+                        "before": bf,
+                        "after": af,
+                        "terminal_pair": f"{final_seqs[bi][ip]}-{final_seqs[bi][jp]}",
+                        "in_terminal_vienna_mfe_fold": bool(mfe_pairs_fin.get(ip, -1) == jp),
+                        "terminal_mccaskill_bpp": round(float(bpp_fin[lo_i + 1, hi_j + 1]), 4),
+                    })
                 example_traces.append({
                     "trace_type": label,
                     "anonymized_candidate_id": f"{cid}_cand_{bi:03d}",
@@ -438,10 +493,8 @@ def trace_detailed_usr_events_on_construct(
                     "final_pred_dg": round(float(final_scores[bi]), 4),
                     "draft_vienna_mfe": vf_init["mfe_kcal"],
                     "final_vienna_mfe": vf_fin["mfe_kcal"],
-                    "events": [
-                        {"review_pass": r_s, "site_i": ip, "partner_j": jp, "before": bf, "after": af}
-                        for (r_s, ip, jp, bf, af) in per_cand_pos_events[bi]
-                    ],
+                    "final_dot_bracket": vf_fin["dot_bracket"],
+                    "events": ev_list,
                 })
     elif total_neg > 0:
         neg_cands = [b_i for b_i in range(bsz) if len(per_cand_neg_events[b_i]) > 0]
@@ -475,6 +528,9 @@ def trace_detailed_usr_events_on_construct(
         "immediate_wc_conversion_count": converted_to_wc,
         "terminal_persisted_wc_count": persisted_wc_at_terminal,
         "distinct_candidates_with_persistent_wc": len(cands_with_persistent_wc),
+        "terminal_vienna_mfe_paired_event_count": vienna_mfe_paired_at_terminal,
+        "distinct_candidates_with_vienna_mfe_paired_repair": len(cands_with_vienna_mfe_paired),
+        "terminal_vienna_bpp_ge50_event_count": vienna_bpp_ge50_at_terminal,
         "recurrent_pair_revisions": recurrent_pairs,
         "total_repulsive_unfold_events": total_neg,
         "distinct_candidates_with_repulsive_event": n_cands_with_neg,
@@ -711,6 +767,8 @@ def main() -> None:
             "n_oracle_train": len(tr_strs),
             "n_oracle_qual_test": len(te_strs),
             "test_true_positives": int(np.sum(true_pos)),
+            "test_true_negatives_count": int(np.sum(~true_pos)),
+            "confusion_matrix_at_threshold": {"tp": tp, "fp": fp, "fn": fn, "tn": tn},
             "test_positive_prevalence": round(float(np.mean(true_pos)), 4),
             "threshold": hit_thr,
             "higher_is_stronger": hib,
@@ -795,6 +853,8 @@ def main() -> None:
         vienna_conds = {}
         cond_seq_map = {
             "initial_rnatranslator_draft": raw_100,
+            "ft_rnatranslator_panstruct83": ft83_seqs,
+            "monotonic_ft_prorb_panstruct83": mp83_seqs,
             "memoryless_control": c4["stage4_nfe6"]["memoryless_review"]["seqs_k100"],
             "tridir_single_site": c4["stage4_nfe6"]["tridir_single_site_review"]["seqs_k100"],
             "recast_rna_full_usr": usr_seqs,
@@ -922,15 +982,24 @@ def main() -> None:
                 "mean_vienna_mfe_kcal": round(float(np.mean([x["mfe_kcal"] for x in vfs])), 3) if vfs else None,
             })
 
-    # Parent-protein-grouped summary on held-out PUF tier (PUM1 + PUM1_MUT3_1 grouped under Human_PUM1 vs Human_PUM2)
+    # Parent-protein-grouped summary on held-out PUF tier (PUM1 + PUM1_MUT3_1 grouped under Human_PUM1 vs Human_PUM2, plus WT-only PUM1+PUM2)
     pum1_h10 = a1_oracle_audit["PUM1_828_1176"]["per_seed_method_hits_pct"]["ensemble"]["recast_rna83_hit10"]
     mut_h10 = a1_oracle_audit["PUM1_MUT3_1"]["per_seed_method_hits_pct"]["ensemble"]["recast_rna83_hit10"]
     pum2_h10 = a1_oracle_audit["PUM2_706_1059"]["per_seed_method_hits_pct"]["ensemble"]["recast_rna83_hit10"]
+    ft_pum1_h10 = a1_oracle_audit["PUM1_828_1176"]["per_seed_method_hits_pct"]["ensemble"]["ft_rt83_hit10"]
+    ft_mut_h10 = a1_oracle_audit["PUM1_MUT3_1"]["per_seed_method_hits_pct"]["ensemble"]["ft_rt83_hit10"]
+    ft_pum2_h10 = a1_oracle_audit["PUM2_706_1059"]["per_seed_method_hits_pct"]["ensemble"]["ft_rt83_hit10"]
+    mp_pum1_h10 = a1_oracle_audit["PUM1_828_1176"]["per_seed_method_hits_pct"]["ensemble"]["mono_prorb83_hit10"]
+    mp_mut_h10 = a1_oracle_audit["PUM1_MUT3_1"]["per_seed_method_hits_pct"]["ensemble"]["mono_prorb83_hit10"]
+    mp_pum2_h10 = a1_oracle_audit["PUM2_706_1059"]["per_seed_method_hits_pct"]["ensemble"]["mono_prorb83_hit10"]
     parent_grouped_puf = {
         "construct_equal_weight_hit10_pct": round((pum1_h10 + mut_h10 + pum2_h10) / 3.0, 2),
+        "wt_paralog_only_pum1_pum2_hit10_pct": round((pum1_h10 + pum2_h10) / 2.0, 2),
         "parent_protein_grouped_hit10_pct": round((0.5 * (pum1_h10 + mut_h10) + pum2_h10) / 2.0, 2),
-        "ft_rt83_parent_grouped_hit10_pct": round((0.5 * (20.0 + 10.0) + 10.0) / 2.0, 2),
-        "mono_prorb83_parent_grouped_hit10_pct": round((0.5 * (10.0 + 20.0) + 30.0) / 2.0, 2),
+        "ft_rt83_wt_paralog_only_hit10_pct": round((ft_pum1_h10 + ft_pum2_h10) / 2.0, 2),
+        "ft_rt83_parent_grouped_hit10_pct": round((0.5 * (ft_pum1_h10 + ft_mut_h10) + ft_pum2_h10) / 2.0, 2),
+        "mono_prorb83_wt_paralog_only_hit10_pct": round((mp_pum1_h10 + mp_pum2_h10) / 2.0, 2),
+        "mono_prorb83_parent_grouped_hit10_pct": round((0.5 * (mp_pum1_h10 + mp_mut_h10) + mp_pum2_h10) / 2.0, 2),
     }
 
     setb_json = json.loads((STAGE2_DIR / "heldout_multifamily_setb_audit.json").read_text(encoding="utf-8"))
