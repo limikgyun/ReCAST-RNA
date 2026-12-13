@@ -10,7 +10,13 @@ jobs:
   unit-and-audit-tests:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository (SHA-256 Git compatible)
+        run: |
+          git clone --depth 1 "https://github.com/${{ github.repository }}.git" .
+          if [ "$(git rev-parse HEAD)" != "${{ github.sha }}" ]; then
+            git fetch --depth 1 origin "${{ github.sha }}"
+            git checkout "${{ github.sha }}"
+          fi
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
         with:
