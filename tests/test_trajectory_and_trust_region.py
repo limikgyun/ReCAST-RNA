@@ -105,6 +105,47 @@ class TestTrajectoryAndTrustRegion(unittest.TestCase):
             rc = _cmd_verify_audit(argparse.Namespace(csv=str(empty_csv)))
             self.assertEqual(rc, 1)
 
+    def test_verify_audit_rejects_tampered_values(self) -> None:
+        import csv
+        from recast_rna.cli import _cmd_verify_audit
+
+        orig_csv = ROOT / "audit_records" / "candidate_level_predictions_7targets.csv"
+        with orig_csv.open("r", encoding="utf-8-sig", newline="") as f:
+            reader = csv.DictReader(f)
+            fieldnames = list(reader.fieldnames or [])
+            orig_rows = list(reader)
+
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+
+            # Untouched copy must pass (rc == 0)
+            clean_csv = td_path / "clean.csv"
+            with clean_csv.open("w", encoding="utf-8", newline="") as f:
+                w = csv.DictWriter(f, fieldnames=fieldnames)
+                w.writeheader()
+                w.writerows(orig_rows)
+            self.assertEqual(_cmd_verify_audit(argparse.Namespace(csv=str(clean_csv))), 0)
+
+            # Tampered oracle_ensemble_mean (+0.5) must fail (rc == 1)
+            bad_mean_rows = [dict(r) for r in orig_rows]
+            bad_mean_rows[0]["oracle_ensemble_mean"] = f"{float(bad_mean_rows[0]['oracle_ensemble_mean']) + 0.5:.4f}"
+            bad_mean_csv = td_path / "tampered_mean.csv"
+            with bad_mean_csv.open("w", encoding="utf-8", newline="") as f:
+                w = csv.DictWriter(f, fieldnames=fieldnames)
+                w.writeheader()
+                w.writerows(bad_mean_rows)
+            self.assertEqual(_cmd_verify_audit(argparse.Namespace(csv=str(bad_mean_csv))), 1)
+
+            # Tampered raw_threshold_pass flag (0 <-> 1) must fail (rc == 1)
+            bad_flag_rows = [dict(r) for r in orig_rows]
+            bad_flag_rows[0]["raw_threshold_pass"] = "0" if int(bad_flag_rows[0]["raw_threshold_pass"]) == 1 else "1"
+            bad_flag_csv = td_path / "tampered_flag.csv"
+            with bad_flag_csv.open("w", encoding="utf-8", newline="") as f:
+                w = csv.DictWriter(f, fieldnames=fieldnames)
+                w.writeheader()
+                w.writerows(bad_flag_rows)
+            self.assertEqual(_cmd_verify_audit(argparse.Namespace(csv=str(bad_flag_csv))), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

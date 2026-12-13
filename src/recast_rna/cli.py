@@ -1,7 +1,8 @@
 """
 Command-Line Interface for ReCAST-RNA (`recast-rna`):
-  - `recast-rna verify-audit`: Recomputes every headline HitRate@K (Precision@K) numerator/denominator in
-    Tables 1-3 directly from `audit_records/candidate_level_predictions_7targets.csv` (runs on CPU in <1s).
+  - `recast-rna verify-audit`: Verifies the 3 primary PanStruct-83 methods across all 7 benchmark
+    targets (2,100 rows) in `audit_records/candidate_level_predictions_7targets.csv` under the
+    pool-level <55% compositional collapse filter (runs on CPU in <1s).
   - `recast-rna setup`: Verifies SHA-256 checksums in `configs/weights_manifest.json` and adapter weights.
   - `recast-rna design`: Runs end-to-end Mode B draft generation + 6-pass ReCAST-RNA regime-adaptive
     structural remasking + terminal trajectory-stability top-K panel selection from a target protein FASTA.
@@ -232,7 +233,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(prog="recast-rna", description="ReCAST-RNA: Protein-Conditioned RNA Sequence Design & Audit CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    p_ver = sub.add_parser("verify-audit", help="Recompute manuscript Tables 1-3 directly from candidate-level audit CSV")
+    p_ver = sub.add_parser("verify-audit", help="Verify the 3 primary PanStruct-83 methods across 7 targets (2,100 rows) from candidate CSV under pool-level <55% filter")
     p_ver.add_argument("--csv", type=str, default=None, help="Optional path to candidate-level CSV")
     p_ver.set_defaults(func=_cmd_verify_audit)
 

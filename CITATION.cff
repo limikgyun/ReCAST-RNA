@@ -6,11 +6,11 @@ authors:
   - family-names: "Lim"
     given-names: "Ik-Gyun"
     email: "limikgyun@pusan.ac.kr"
-    affiliation: "Pusan National University"
+    affiliation: "Department of Information Convergence Engineering, Pusan National University"
 license: Apache-2.0
 repository-code: "https://github.com/limikgyun/ReCAST-RNA"
-version: "1.0.3"
-date-released: "2026-12-13"
+version: "1.0.4"
+date-released: "2026-12-14"
 keywords:
   - RNA sequence design
   - RNA-binding proteins

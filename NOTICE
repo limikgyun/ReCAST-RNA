@@ -11,20 +11,21 @@ UPSTREAM MODEL WEIGHTS, OUTPUTS, AND EXPERIMENTAL DATASETS (THIRD-PARTY TERMS)
 ================================================================================
 ReCAST-RNA interfaces with external pretrained foundation models and public
 experimental datasets that are NOT redistributed inside this Git repository.
-When combining ReCAST-RNA with those upstream models, or using adapter weights
-(`checkpoints/recast_rna_panstruct83.pt`) and generated RNA outputs produced
-through upstream backbones, the upstream non-commercial and attribution terms
-below apply to the combined system and model outputs:
+Combined use of ReCAST-RNA with those upstream models (including adapter
+weights `checkpoints/recast_rna_panstruct83.pt` operating over frozen backbones)
+remains governed by the upstream license terms accompanying the specific
+downloaded model releases:
 
 1. RNAtranslator (`SobhanShukueian/rnatranslator`, Tabrizi et al., PLOS Comput.
    Biol., 2025; https://doi.org/10.1371/journal.pcbi.1013541):
    Upstream weights are distributed under Creative Commons Attribution-
    NonCommercial-ShareAlike 2.0 (`CC BY-NC-SA 2.0`, academic and non-commercial
    research use only).
-2. EvolutionaryScale ESM Cambrian (`ESMC 300M`, Hayes et al., Science, 2025):
-   Embedded protein encoder architecture/weights inside ProRB-Pretrain are
-   governed by the EvolutionaryScale Cambrian Open License Agreement (including
-   its attribution and acceptable-use provisions for model outputs/derivatives).
+2. EvolutionaryScale / Biohub ESM Cambrian (`ESMC 300M`, Hayes et al., Science,
+   2025; Candido et al., bioRxiv, 2026, https://doi.org/10.64898/2026.06.03.729735):
+   Protein encoder weights embedded inside `ProRB-Pretrain` are governed by the
+   EvolutionaryScale/Biohub `ESMC` (Cambrian Open License) release terms
+   accompanying the downloaded distribution.
 3. ProRB-Pretrain (Xue et al., Nucleic Acids Research, 2026;
    https://doi.org/10.1093/nar/gkag870) and RNA-FM (Shen et al. / Chen et al.,
    2022–2024):

@@ -4,7 +4,7 @@
       "protein_name": "ELAV-like protein 1 (HuR)",
       "species": "Homo sapiens",
       "uniprot_id": "Q15717",
-      "construct_boundaries": "1-326 (full-length)",
+      "construct_boundaries": "1-325 (325 aa RNAcompete construct; omits C-terminal K326 of canonical Q15717)",
       "domain_architecture": "3x RRM (RRM1-RRM2-hinge-RRM3)",
       "generalization_tier_revised": "Seen RBP (Linear motif)",
       "parent_protein_group": "ELAVL1",
@@ -12,7 +12,7 @@
       "endpoint_rule": "Assay-relative top-10% normalized intensity (>= 2.2549)",
       "aa_length": 325,
       "aa_head_30": "MSNGYEDHMAEDCRGDIGRTNLIVNYLPQN",
-      "aa_sha256": "54f154e9df2ca382",
+      "aa_sha256": "54f154e9df2ca382fdbc30ff2db538ab781c376cd13be2cc0f11b5d9765a2e09",
       "in_prorb_pri30k": true
     },
     "SRSF1": {
@@ -27,7 +27,7 @@
       "endpoint_rule": "Assay-relative top-10% normalized intensity (>= 2.8574)",
       "aa_length": 202,
       "aa_head_30": "MSGGGVIRGPAGNNDCRIYVGNLPPDIRTK",
-      "aa_sha256": "f16b28910c3249b2",
+      "aa_sha256": "f16b28910c3249b29fab55c03cd5cbe9aaeb61798df78a847d7d15fdedc6e2eb",
       "in_prorb_pri30k": true
     },
     "PUF4_537_888": {
@@ -42,14 +42,14 @@
       "endpoint_rule": "Kd <= 100 nM (DeltaG_bind <= -9.5497 kcal/mol at 25 C / 298.15 K)",
       "aa_length": 352,
       "aa_head_30": "NATNSNSAEKQRKIEESSRFADAVLDQYIG",
-      "aa_sha256": "691e8f648341bdda",
+      "aa_sha256": "691e8f648341bddabe3db95f15a9d7258d1d55747cadad0ade3ca669ff8fced4",
       "in_prorb_pri30k": true
     },
     "PUM1_828_1176": {
       "protein_name": "Pumilio homolog 1 (PUM1)",
       "species": "Homo sapiens",
-      "uniprot_id": "Q14671",
-      "construct_boundaries": "828-1176 (335 aa PUF HD construct)",
+      "uniprot_id": "Q14671-2",
+      "construct_boundaries": "828-1162 in isoform Q14671-2 (335 aa PUF HD construct; assay label PUM1_828_1176 in Jarmoskaite et al., 2019)",
       "domain_architecture": "8x PUF tandem repeats",
       "generalization_tier_revised": "Within-Family Homolog Transfer (Held-out human PUF)",
       "parent_protein_group": "Human_PUM1",
@@ -57,7 +57,7 @@
       "endpoint_rule": "Kd <= 100 nM (DeltaG_bind <= -9.5497 kcal/mol at 25 C / 298.15 K)",
       "aa_length": 335,
       "aa_head_30": "MEFSQDQHGSRFIQLKLERATPAERQLVFN",
-      "aa_sha256": "06415faee3b84927",
+      "aa_sha256": "06415faee3b8492781dd53713130491e85e659be4536cd0da8f1d6237fe36b68",
       "in_prorb_pri30k": true
     },
     "PUM2_706_1059": {
@@ -72,7 +72,7 @@
       "endpoint_rule": "Kd <= 100 nM (DeltaG_bind <= -9.5497 kcal/mol at 25 C / 298.15 K)",
       "aa_length": 354,
       "aa_head_30": "GRSRLLEDFRNNRFPNLQLRDLIGHIVEFS",
-      "aa_sha256": "b119b8f563c2461e",
+      "aa_sha256": "b119b8f563c2461eaebc913e2351971bef84222abb9dd604a97df9dbdf992c39",
       "in_prorb_pri30k": true
     },
     "PUM1_MUT3_1": {
@@ -87,7 +87,7 @@
       "endpoint_rule": "Kd <= 100 nM (DeltaG_bind <= -9.5497 kcal/mol at 25 C / 298.15 K)",
       "aa_length": 335,
       "aa_head_30": "MEFSQDQHGSRFIQLKLERATPAERQLVFN",
-      "aa_sha256": "583d86f9b9f6a523",
+      "aa_sha256": "583d86f9b9f6a523362874bde29d63c3aab8fa991c27503eed09191db9b7b31b",
       "in_prorb_pri30k": true
     },
     "NELFE_70nt": {
@@ -102,7 +102,7 @@
       "endpoint_rule": "Kd <= 100 nM (DeltaG_bind <= -9.5497 kcal/mol at 25 C / 298.15 K)",
       "aa_length": 280,
       "aa_head_30": "MVYIHFPNNLTEEEQMLQAKYQKLKKKKKA",
-      "aa_sha256": "5ab5a4f27985941e",
+      "aa_sha256": "5ab5a4f27985941ee19d0bf11abf15ae0ee49ad5df179dbf532fde8206c211ed",
       "in_prorb_pri30k": false
     }
   },

@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
+from matplotlib.lines import Line2D
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -112,66 +113,79 @@ def render_standardized_figures() -> None:
     w = 0.20
 
     methods_cfg = [
-        ("ft_rt83", "FT-RNAtranslator (Same 83-RBP, AR LoRA+DPO)", "#6c757d"),
-        ("mono_prorb83", "Monotonic FT-ProRB + TokConf (83-RBP, 6-pass)", "#2a9d8f"),
-        ("codr_kpart83", "CoDR k-Partition (Wu 2026, Same 83-RBP, 6-pass)", "#e76f51"),
-        ("recast_rna83", "ReCAST-RNA (Ours, 83-RBP, 6-pass)", "#003049"),
+        ("ft_rt83", "FT-RNAtranslator (PanStruct-83, AR LoRA+DPO)", "#6c757d"),
+        ("mono_prorb83", "Monotonic FT-ProRB + TokConf (PanStruct-83, 6-pass)", "#2a9d8f"),
+        ("codr_kpart83", "CoDR k-Partition (Wu 2026, PanStruct-83, 6-pass)", "#e76f51"),
+        ("recast_rna83", "ReCAST-RNA (Ours, PanStruct-83, 6-pass)", "#003049"),
     ]
 
-    def _get_fig1_val_sd(mk: str, tk: str):
+    def _get_fig1_mean_sd_primary(mk: str, tk: str):
         if mk == "codr_kpart83":
             if tk == "nelfe_70nt_hit10":
-                return 0.0, 0.0
+                return 0.0, 0.0, 0.0
             ent = e4["multiseed_9run_valid_guarded"][tk]["codr_kpartition"]
-            return float(ent["primary"]), float(ent["sd_9run"])
+            return float(ent["mean_9run"]), float(ent["sd_9run"]), float(ent["primary"])
         ent = e2["tiers"][tk][mk]
-        return float(ent["primary_t0_s0"]), float(ent["combined_9run_sd"])
+        return float(ent["combined_9run_mean"]), float(ent["combined_9run_sd"]), float(ent["primary_t0_s0"])
 
     tier_keys_100 = ["seen_rbp_hit100", "unseen_puf_hit100", "nelfe_70nt_hit100", "all7_hit100"]
     ax = axes[0]
     for m_i, (mk, mlabel, mcol) in enumerate(methods_cfg):
-        pairs = [_get_fig1_val_sd(mk, tk) for tk in tier_keys_100]
-        vals = [p[0] for p in pairs]
-        sds = [p[1] for p in pairs]
+        triples = [_get_fig1_mean_sd_primary(mk, tk) for tk in tier_keys_100]
+        means = [p[0] for p in triples]
+        sds = [p[1] for p in triples]
+        primaries = [p[2] for p in triples]
+        lower = [min(m, sd) for m, sd in zip(means, sds)]
         offs = x + (m_i - 1.5) * w
-        bars = ax.bar(offs, vals, width=w, yerr=sds, capsize=2.4, color=mcol, edgecolor="#1b263b", linewidth=0.6,
-                      error_kw={"elinewidth": 0.85, "ecolor": "#222222"}, label=mlabel, alpha=0.93)
-        for bx, v, sd in zip(bars, vals, sds):
-            y_txt = v + sd + 1.0
-            ax.text(bx.get_x() + bx.get_width() / 2.0, y_txt, f"{v:.1f}", ha="center", va="bottom",
-                    fontsize=6.7, fontweight="bold" if mk == "recast_rna83" else "normal")
+        bars = ax.bar(offs, means, width=w, yerr=[lower, sds], capsize=2.4, color=mcol, edgecolor="#1b263b", linewidth=0.6,
+                      error_kw={"elinewidth": 0.85, "ecolor": "#222222"}, label=mlabel, alpha=0.93, zorder=2)
+        ax.scatter(offs, primaries, s=26, facecolors="white", edgecolors="#111111", linewidths=1.1, zorder=5)
+        for bx, m, sd, p in zip(bars, means, sds, primaries):
+            y_txt = max(m + sd, p) + 1.3
+            ax.text(bx.get_x() + bx.get_width() / 2.0, y_txt, f"{m:.1f}", ha="center", va="bottom",
+                    fontsize=6.5, fontweight="bold" if mk == "recast_rna83" else "normal")
     ax.set_xticks(x)
     ax.set_xticklabels(tiers_labels)
     ax.set_ylabel("HitRate@100 / Precision@100 (%)")
-    ax.set_ylim(0, 54)
+    ax.set_ylim(0, 56)
     ax.grid(axis="y", linestyle="--", alpha=0.35)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
     ax.set_title("(A) Full Generated Pool Quality (M = 100 Candidates)")
-    ax.legend(loc="upper right", fontsize=7.1, frameon=True, facecolor="white", framealpha=0.92)
+    handles, labels = ax.get_legend_handles_labels()
+    handles.append(Line2D([], [], marker="o", linestyle="None", markerfacecolor="white",
+                          markeredgecolor="#111111", markeredgewidth=1.1, markersize=5.0,
+                          label="Primary locked run ($T_0, S_0$)"))
+    labels.append("Primary locked run ($T_0, S_0$)")
+    ax.legend(handles, labels, loc="upper right", fontsize=6.9, frameon=True, facecolor="white", framealpha=0.92)
 
     tier_keys_10 = ["seen_rbp_hit10", "unseen_puf_hit10", "nelfe_70nt_hit10", "all7_hit10"]
     ax = axes[1]
+    non_nelfe_idx = [0, 1, 3]
     for m_i, (mk, mlabel, mcol) in enumerate(methods_cfg):
-        pairs = [_get_fig1_val_sd(mk, tk) for tk in tier_keys_10]
-        vals = [p[0] for p in pairs]
-        sds = [p[1] for p in pairs]
+        triples = [_get_fig1_mean_sd_primary(mk, tk) for tk in tier_keys_10]
+        means = [p[0] for p in triples]
+        sds = [p[1] for p in triples]
+        primaries = [p[2] for p in triples]
+        lower = [min(m, sd) for m, sd in zip(means, sds)]
         offs = x + (m_i - 1.5) * w
-        bars = ax.bar(offs, vals, width=w, yerr=sds, capsize=2.4, color=mcol, edgecolor="#1b263b", linewidth=0.6,
-                      error_kw={"elinewidth": 0.85, "ecolor": "#222222"}, label=mlabel, alpha=0.93)
-        for t_idx_b, (bx, v, sd) in enumerate(zip(bars, vals, sds)):
-            if t_idx_b == 2 and v == 0.0 and sd == 0.0:
+        bars = ax.bar(offs, means, width=w, yerr=[lower, sds], capsize=2.4, color=mcol, edgecolor="#1b263b", linewidth=0.6,
+                      error_kw={"elinewidth": 0.85, "ecolor": "#222222"}, label=mlabel, alpha=0.93, zorder=2)
+        ax.scatter(offs[non_nelfe_idx], [primaries[i] for i in non_nelfe_idx], s=26, facecolors="white",
+                   edgecolors="#111111", linewidths=1.1, zorder=5)
+        for t_idx_b, (bx, m, sd, p) in enumerate(zip(bars, means, sds, primaries)):
+            if t_idx_b == 2 and m == 0.0 and sd == 0.0:
                 continue
-            y_txt = v + sd + 1.2
-            ax.text(bx.get_x() + bx.get_width() / 2.0, y_txt, f"{v:.1f}", ha="center", va="bottom",
-                    fontsize=6.7, fontweight="bold" if mk == "recast_rna83" else "normal")
+            y_txt = max(m + sd, p) + 1.3
+            ax.text(bx.get_x() + bx.get_width() / 2.0, y_txt, f"{m:.1f}", ha="center", va="bottom",
+                    fontsize=6.5, fontweight="bold" if mk == "recast_rna83" else "normal")
     ax.text(x[2], 3.0, "0/10 (0.0%)\nfor all 4 at K=10\n(see Fig. 2A for K=25..100)", ha="center", va="bottom",
             fontsize=7.0, color="#495057",
             bbox={"boxstyle": "round,pad=0.22", "facecolor": "#f8f9fa", "edgecolor": "#ced4da", "lw": 0.6})
     ax.set_xticks(x)
     ax.set_xticklabels(tiers_labels)
     ax.set_ylabel("HitRate@10 / Precision@10 (%)")
-    ax.set_ylim(0, 78)
+    ax.set_ylim(0, 82)
     ax.grid(axis="y", linestyle="--", alpha=0.35)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
@@ -203,7 +217,7 @@ def render_standardized_figures() -> None:
     ax_a.plot(x_k, zero_ctrl_y, "s--", color="#adb5bd", lw=1.5, ms=5.2,
               label="Zero Controls (0/K): FT-RT, Mono-ProRB, P² (79.4%G coll.), CoDR-Drift")
     ax_a.plot(x_k, codr_kpart_y, "v:", color="#e76f51", lw=1.8, ms=5.8,
-              label="CoDR k-Partition (Wu 2026, Same 83-RBP Weights)")
+              label="CoDR k-Partition (Wu 2026, Same PanStruct-83 Weights)")
     ax_a.plot(x_k, res_only_y, "d-.", color="#e9c46a", lw=1.8, ms=5.8,
               label="Memoryless Gate(φ=0) + FiLM Adapter Active")
     ax_a.plot(x_k, single_y, "^-", color="#2a9d8f", lw=1.9, ms=6.0,
@@ -316,7 +330,7 @@ def render_standardized_figures() -> None:
         ("12_Stage1_Unified_TrustResidual_NFE6", "Stage I\nPrior-Gated\n(3-RBP)"),
         ("13_Stage1_plus_3_CauchyConv_SamePool", "Stage II\n+Rerank\n(3-RBP)"),
         ("16_Stage1_plus_3_plus_2_PanRBP_SamePool", "Stage III\n+FiLM\n(49-RBP)"),
-        ("22_Stage4_USR_plus_3_CauchyConv_SamePool", "Stage IV\nReCAST-RNA\n(83-RBP)"),
+        ("22_Stage4_USR_plus_3_CauchyConv_SamePool", "Stage IV\nReCAST-RNA\n(PanStruct-83)"),
     ]
     sx = np.arange(len(stages_keys))
     mt = master["tier_macro_summary"]

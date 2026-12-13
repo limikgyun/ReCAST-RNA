@@ -17,13 +17,13 @@
 
 ## 1. Repository Layout & Licensing (`Apache-2.0` Source + Upstream Third-Party Terms)
 
-Original software source code (`src/recast_rna/`, `scripts/`, `tests/`, `pyproject.toml`) is licensed under the **Apache License 2.0** (full official text in [`LICENSE`](LICENSE)). Upstream foundation model weights (`RNAtranslator` under `CC BY-NC-SA 2.0`, `ESMC` under the `EvolutionaryScale Cambrian Open License Agreement`, `ProRB-Pretrain`, `RNA-FM`), combined model/adapter execution outputs, and public experimental binding datasets remain governed by their respective upstream non-commercial and attribution terms detailed in [`NOTICE`](NOTICE) and verified via SHA-256 checksums (`configs/weights_manifest.json`).
+Original software source code (`src/recast_rna/`, `scripts/`, `tests/`, `pyproject.toml`) is licensed under the **Apache License 2.0** (full official text in [`LICENSE`](LICENSE)). Combined use with upstream foundation model weights (`RNAtranslator` under `CC BY-NC-SA 2.0`, `ESMC` weights embedded in `ProRB-Pretrain` under EvolutionaryScale/Biohub `ESMC` Cambrian release terms, `ProRB-Pretrain`, `RNA-FM`) and public experimental binding datasets remains governed by the upstream terms accompanying the specific downloaded releases detailed in [`NOTICE`](NOTICE) and verified via SHA-256 checksums (`configs/weights_manifest.json`).
 
 ```text
 ReCAST-RNA/
 ├── LICENSE                              # Official verbatim Apache License 2.0 text
-├── NOTICE                               # Upstream model (CC BY-NC-SA 2.0, Cambrian) & dataset notices
-├── CITATION.cff                         # BibTeX / GitHub citation metadata (v1.0.3)
+├── NOTICE                               # Upstream model (CC BY-NC-SA 2.0, ESMC/Cambrian) & dataset notices
+├── CITATION.cff                         # BibTeX / GitHub citation metadata (v1.0.4)
 ├── pyproject.toml                       # Python package & `recast-rna` CLI definition
 ├── environment.yml                      # Reproducible Conda / pip environment lock
 ├── .github/workflows/ci.yml             # Automated CPU unit tests & strict audit table verification
@@ -69,7 +69,7 @@ ReCAST-RNA/
 
 ## 2. Instant CPU Verification (Zero External Backbone Download Required)
 
-Reviewers and readers can run the full unit test suite (including negative tamper/incomplete-CSV checks) and independently recompute every numerator, denominator, 3-seed predictor mean, strict subset nesting relation, and `HitRate@K` (`Precision@K`) entry in Manuscript Tables 1–3 directly from the anonymized candidate-level audit sheet (`2,100` candidate rows across all 7 benchmark targets) on any CPU laptop in under 10 seconds:
+Reviewers and readers can run the full unit test suite (including negative tampered-value and incomplete-CSV checks) and independently recompute all numerators, denominators, 3-seed predictor means, strict subset nesting relations, and primary `HitRate@K` (`Precision@K`) cells for the **3 primary `PanStruct-83` methods** (`FT-RNAtranslator`, `Monotonic FT-ProRB`, `ReCAST-RNA`) across all 7 benchmark targets directly from `audit_records/candidate_level_predictions_7targets.csv` (`2,100` candidate rows) on any CPU laptop in under 10 seconds. Note the distinction between the CSV column `valid_predicted_hit` (row-level: `raw_threshold_pass == 1` and single-candidate max base fraction `< 55%`) and the manuscript's unified **pool-level** compositional collapse filter (max aggregate base fraction across all `M = 100` candidates `< 55%`) recomputed by `recast-rna verify-audit`; repeated-run (`9`-run multi-seed), `P²`/`CoDR` head-to-head, modal-length (`25/63 nt`), and ablation tables are archived and verified separately in `audit_records/*.json`.
 
 ```bash
 pip install -e .
@@ -103,10 +103,10 @@ Across all 82 non-`PUF4` training datasets in `PanStruct-83` (83 construct/assay
 
 | Construct ID | Species | UniProt Accession (Boundaries) | Generalization Tier | Primary Assay Source |
 |---|---|---|---|---|
-| `ELAVL1_HuR` | *Homo sapiens* | `Q15717` (`1–326`, 325 aa) | Seen RBP | Ray *et al.* (2013) RNAcompete |
+| `ELAVL1_HuR` | *Homo sapiens* | `Q15717` (`1–325`, 325 aa; excl. C-term. K326) | Seen RBP | Ray *et al.* (2013) RNAcompete |
 | `SRSF1` | *Homo sapiens* | `Q07955` (`1–202` RRM1+RRM2, 202 aa) | Seen RBP | Ray *et al.* (2013) RNAcompete |
 | `PUF4_537_888` | *Saccharomyces cerevisiae* | `P25339` (`537–888`, 352 aa) | Seen RBP (sole training PUF) | Sadée *et al.* (2022) / Jarmoskaite *et al.* (2019) RNA-MaP |
-| `PUM1_828_1176` | *Homo sapiens* | `Q14671-2` (`828–1162`, 335 aa) | Within-Family PUF Homolog Transfer | Jarmoskaite *et al.* (2019) RNA-MaP |
+| `PUM1_828_1176` | *Homo sapiens* | `Q14671-2` (`828–1162`, 335 aa; assay label `PUM1_828_1176`) | Within-Family PUF Homolog Transfer | Jarmoskaite *et al.* (2019) RNA-MaP |
 | `PUM2_706_1059` | *Homo sapiens* | `Q8TB72` (`706–1059`, 354 aa) | Within-Family PUF Homolog Transfer | Jarmoskaite *et al.* (2019) RNA-MaP |
 | `PUM1_MUT3_1` | *Homo sapiens* (C935N) | `Q14671 (C935N)` (Repeat-3 C935N mutant, 335 aa) | Within-Family Specificity-Mutant Transfer | Cheong & Hall (2006) / Jarmoskaite *et al.* (2019) RNA-MaP |
 | `NELFE_70nt` | *Drosophila melanogaster* | `P92204` (`1–280`, 280 aa) | Held-Out Stem-Loop Case Study | Tome *et al.* (2014) HiTS-RAP (70 nt) |
