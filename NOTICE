@@ -1,0 +1,33 @@
+ReCAST-RNA: Non-Monotonic Remasking via Cross-Attention and Structural Trajectories
+for Protein-Conditioned RNA Sequence Design
+Copyright 2026 Ik-Gyun Lim (Pusan National University)
+
+This repository's original source code (`src/recast_rna/`, `scripts/`, `tests/`),
+lightweight adapter weights (`checkpoints/recast_rna_panstruct83.pt`), and benchmark
+audit manifests (`configs/`, `audit_records/`) are distributed under the
+Apache License, Version 2.0 (see LICENSE).
+
+================================================================================
+THIRD-PARTY UPSTREAM MODELS, SOFTWARE, AND EXPERIMENTAL DATASETS (NOT BUNDLED)
+================================================================================
+ReCAST-RNA interfaces with external pretrained foundation models and public
+experimental datasets that are NOT redistributed inside this Git repository and
+remain governed by their respective upstream authors' licenses and terms:
+
+1. ProRB-Pretrain (`pretrained_model.pt`, SHA-256 verified via `scripts/setup_assets.py`):
+   Upstream authors & license apply as specified in the official ProRB repository
+   (Xue et al., Nucleic Acids Research, 2026; https://doi.org/10.1093/nar/gkag870).
+2. RNAtranslator (`model.safetensors`, SHA-256 verified via `scripts/setup_assets.py`):
+   Upstream authors & license apply as specified in the official RNAtranslator release
+   (Tabrizi et al., PLOS Computational Biology, 2025; https://doi.org/10.1371/journal.pcbi.1013541).
+3. Evolutionary Scale Modeling (ESMC) & RNA-FM:
+   Governed by the EvolutionaryScale Cambrian Open License Agreement (Hayes et al.,
+   Science, 2025) and the RNA-FM upstream academic/open-source license (Chen et al., 2022).
+4. ViennaRNA Package (`viennarna` Python bindings, Lorenz et al., 2011):
+   Used strictly as an independent external thermodynamic evaluation tool under
+   the ViennaRNA license.
+5. Public Experimental Binding Datasets:
+   - RNAcompete Compendium (Ray et al., 2009; Ray et al., 2013)
+   - Quantitative PUF RNA-MaP (Jarmoskaite et al., 2019)
+   - Drosophila NELF-E HiTS-RAP (Tome et al., 2014; Pagano et al., 2014)
+   - RNAffinityDB Quantitative Kd Compendium (Lin et al., Nucleic Acids Research, 2026)

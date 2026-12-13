@@ -1,0 +1,486 @@
+{
+  "ELAVL1_HuR": {
+    "vienna_thermodynamic_summary": {
+      "initial_rnatranslator_draft": {
+        "mean_vienna_mfe_kcal": -8.871,
+        "median_vienna_mfe_kcal": -7.81,
+        "mean_vienna_paired_frac": 0.5088,
+        "mean_apical_loop_unpaired_prob": 0.8857,
+        "open_apical_loop_ge4_fraction": 0.88
+      },
+      "memoryless_control": {
+        "mean_vienna_mfe_kcal": -4.67,
+        "median_vienna_mfe_kcal": -4.185,
+        "mean_vienna_paired_frac": 0.4312,
+        "mean_apical_loop_unpaired_prob": 0.772,
+        "open_apical_loop_ge4_fraction": 0.78
+      },
+      "tridir_single_site": {
+        "mean_vienna_mfe_kcal": -6.298,
+        "median_vienna_mfe_kcal": -5.665,
+        "mean_vienna_paired_frac": 0.4737,
+        "mean_apical_loop_unpaired_prob": 0.8232,
+        "open_apical_loop_ge4_fraction": 0.87
+      },
+      "recast_rna_full_usr": {
+        "mean_vienna_mfe_kcal": -6.351,
+        "median_vienna_mfe_kcal": -5.665,
+        "mean_vienna_paired_frac": 0.4727,
+        "mean_apical_loop_unpaired_prob": 0.8232,
+        "open_apical_loop_ge4_fraction": 0.87
+      }
+    },
+    "usr_decoder_event_and_persistence_audit": {
+      "construct_id": "ELAVL1_HuR",
+      "batch_rho_usr": 0.003,
+      "per_candidate_rho_usr_min_median_max": [
+        0.0002,
+        0.0013,
+        0.0638
+      ],
+      "total_attractive_stem_events": 0,
+      "distinct_candidates_with_attractive_event": 0,
+      "immediate_wc_conversion_count": 0,
+      "terminal_persisted_wc_count": 0,
+      "distinct_candidates_with_persistent_wc": 0,
+      "recurrent_pair_revisions": 0,
+      "total_repulsive_unfold_events": 1,
+      "distinct_candidates_with_repulsive_event": 1,
+      "persistent_repair_vs_hit_2x2": {
+        "repaired_and_hit": 0,
+        "repaired_and_nonhit": 0,
+        "unrepaired_and_hit": 51,
+        "unrepaired_and_nonhit": 49,
+        "fisher_odds_ratio": "inf",
+        "fisher_two_sided_p": 1.0
+      },
+      "example_traces": [
+        {
+          "trace_type": "repulsive_motif_unfolding_trace",
+          "anonymized_candidate_id": "ELAVL1_HuR_cand_010",
+          "draft_pred_score": 0.3869,
+          "final_pred_score": 0.0211,
+          "draft_vienna_mfe": -8.03,
+          "final_vienna_mfe": -11.53,
+          "events": [
+            {
+              "review_pass": 4,
+              "protected_motif_i": 20,
+              "unfolded_flank_j": 32,
+              "before": "C-G",
+              "after": "C-U"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "SRSF1": {
+    "vienna_thermodynamic_summary": {
+      "initial_rnatranslator_draft": {
+        "mean_vienna_mfe_kcal": -12.262,
+        "median_vienna_mfe_kcal": -11.67,
+        "mean_vienna_paired_frac": 0.5102,
+        "mean_apical_loop_unpaired_prob": 0.8953,
+        "open_apical_loop_ge4_fraction": 0.87
+      },
+      "memoryless_control": {
+        "mean_vienna_mfe_kcal": -8.754,
+        "median_vienna_mfe_kcal": -7.395,
+        "mean_vienna_paired_frac": 0.5117,
+        "mean_apical_loop_unpaired_prob": 0.8686,
+        "open_apical_loop_ge4_fraction": 0.85
+      },
+      "tridir_single_site": {
+        "mean_vienna_mfe_kcal": -10.693,
+        "median_vienna_mfe_kcal": -10.65,
+        "mean_vienna_paired_frac": 0.4819,
+        "mean_apical_loop_unpaired_prob": 0.8654,
+        "open_apical_loop_ge4_fraction": 0.88
+      },
+      "recast_rna_full_usr": {
+        "mean_vienna_mfe_kcal": -10.703,
+        "median_vienna_mfe_kcal": -10.65,
+        "mean_vienna_paired_frac": 0.4824,
+        "mean_apical_loop_unpaired_prob": 0.8653,
+        "open_apical_loop_ge4_fraction": 0.88
+      }
+    },
+    "usr_decoder_event_and_persistence_audit": {
+      "construct_id": "SRSF1",
+      "batch_rho_usr": 0.0047,
+      "per_candidate_rho_usr_min_median_max": [
+        0.0001,
+        0.0012,
+        0.6037
+      ],
+      "total_attractive_stem_events": 0,
+      "distinct_candidates_with_attractive_event": 0,
+      "immediate_wc_conversion_count": 0,
+      "terminal_persisted_wc_count": 0,
+      "distinct_candidates_with_persistent_wc": 0,
+      "recurrent_pair_revisions": 0,
+      "total_repulsive_unfold_events": 1,
+      "distinct_candidates_with_repulsive_event": 1,
+      "persistent_repair_vs_hit_2x2": {
+        "repaired_and_hit": 0,
+        "repaired_and_nonhit": 0,
+        "unrepaired_and_hit": 47,
+        "unrepaired_and_nonhit": 53,
+        "fisher_odds_ratio": "inf",
+        "fisher_two_sided_p": 1.0
+      },
+      "example_traces": [
+        {
+          "trace_type": "repulsive_motif_unfolding_trace",
+          "anonymized_candidate_id": "SRSF1_cand_066",
+          "draft_pred_score": 2.4035,
+          "final_pred_score": 8.0325,
+          "draft_vienna_mfe": -19.99,
+          "final_vienna_mfe": -24.08,
+          "events": [
+            {
+              "review_pass": 2,
+              "protected_motif_i": 4,
+              "unfolded_flank_j": 16,
+              "before": "C-G",
+              "after": "C-G"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "PUF4_537_888": {
+    "vienna_thermodynamic_summary": {
+      "initial_rnatranslator_draft": {
+        "mean_vienna_mfe_kcal": -13.833,
+        "median_vienna_mfe_kcal": -13.41,
+        "mean_vienna_paired_frac": 0.5171,
+        "mean_apical_loop_unpaired_prob": 0.9163,
+        "open_apical_loop_ge4_fraction": 0.9
+      },
+      "memoryless_control": {
+        "mean_vienna_mfe_kcal": -9.554,
+        "median_vienna_mfe_kcal": -8.8,
+        "mean_vienna_paired_frac": 0.5233,
+        "mean_apical_loop_unpaired_prob": 0.9146,
+        "open_apical_loop_ge4_fraction": 0.91
+      },
+      "tridir_single_site": {
+        "mean_vienna_mfe_kcal": -9.131,
+        "median_vienna_mfe_kcal": -8.545,
+        "mean_vienna_paired_frac": 0.4917,
+        "mean_apical_loop_unpaired_prob": 0.8939,
+        "open_apical_loop_ge4_fraction": 0.92
+      },
+      "recast_rna_full_usr": {
+        "mean_vienna_mfe_kcal": -9.131,
+        "median_vienna_mfe_kcal": -8.545,
+        "mean_vienna_paired_frac": 0.4917,
+        "mean_apical_loop_unpaired_prob": 0.8939,
+        "open_apical_loop_ge4_fraction": 0.92
+      }
+    },
+    "usr_decoder_event_and_persistence_audit": {
+      "construct_id": "PUF4_537_888",
+      "batch_rho_usr": 0.0125,
+      "per_candidate_rho_usr_min_median_max": [
+        0.0003,
+        0.0028,
+        0.8416
+      ],
+      "total_attractive_stem_events": 0,
+      "distinct_candidates_with_attractive_event": 0,
+      "immediate_wc_conversion_count": 0,
+      "terminal_persisted_wc_count": 0,
+      "distinct_candidates_with_persistent_wc": 0,
+      "recurrent_pair_revisions": 0,
+      "total_repulsive_unfold_events": 0,
+      "distinct_candidates_with_repulsive_event": 0,
+      "persistent_repair_vs_hit_2x2": {
+        "repaired_and_hit": 0,
+        "repaired_and_nonhit": 0,
+        "unrepaired_and_hit": 14,
+        "unrepaired_and_nonhit": 86,
+        "fisher_odds_ratio": "inf",
+        "fisher_two_sided_p": 1.0
+      },
+      "example_traces": []
+    }
+  },
+  "PUM1_828_1176": {
+    "vienna_thermodynamic_summary": {
+      "initial_rnatranslator_draft": {
+        "mean_vienna_mfe_kcal": -14.655,
+        "median_vienna_mfe_kcal": -14.115,
+        "mean_vienna_paired_frac": 0.5338,
+        "mean_apical_loop_unpaired_prob": 0.898,
+        "open_apical_loop_ge4_fraction": 0.91
+      },
+      "memoryless_control": {
+        "mean_vienna_mfe_kcal": -9.693,
+        "median_vienna_mfe_kcal": -9.015,
+        "mean_vienna_paired_frac": 0.5292,
+        "mean_apical_loop_unpaired_prob": 0.9004,
+        "open_apical_loop_ge4_fraction": 0.92
+      },
+      "tridir_single_site": {
+        "mean_vienna_mfe_kcal": -9.471,
+        "median_vienna_mfe_kcal": -9.085,
+        "mean_vienna_paired_frac": 0.485,
+        "mean_apical_loop_unpaired_prob": 0.8917,
+        "open_apical_loop_ge4_fraction": 0.87
+      },
+      "recast_rna_full_usr": {
+        "mean_vienna_mfe_kcal": -9.471,
+        "median_vienna_mfe_kcal": -9.085,
+        "mean_vienna_paired_frac": 0.485,
+        "mean_apical_loop_unpaired_prob": 0.8917,
+        "open_apical_loop_ge4_fraction": 0.87
+      }
+    },
+    "usr_decoder_event_and_persistence_audit": {
+      "construct_id": "PUM1_828_1176",
+      "batch_rho_usr": 0.0166,
+      "per_candidate_rho_usr_min_median_max": [
+        0.0005,
+        0.0032,
+        0.8222
+      ],
+      "total_attractive_stem_events": 0,
+      "distinct_candidates_with_attractive_event": 0,
+      "immediate_wc_conversion_count": 0,
+      "terminal_persisted_wc_count": 0,
+      "distinct_candidates_with_persistent_wc": 0,
+      "recurrent_pair_revisions": 0,
+      "total_repulsive_unfold_events": 0,
+      "distinct_candidates_with_repulsive_event": 0,
+      "persistent_repair_vs_hit_2x2": {
+        "repaired_and_hit": 0,
+        "repaired_and_nonhit": 0,
+        "unrepaired_and_hit": 24,
+        "unrepaired_and_nonhit": 76,
+        "fisher_odds_ratio": "inf",
+        "fisher_two_sided_p": 1.0
+      },
+      "example_traces": []
+    }
+  },
+  "PUM2_706_1059": {
+    "vienna_thermodynamic_summary": {
+      "initial_rnatranslator_draft": {
+        "mean_vienna_mfe_kcal": -14.031,
+        "median_vienna_mfe_kcal": -13.075,
+        "mean_vienna_paired_frac": 0.5321,
+        "mean_apical_loop_unpaired_prob": 0.9039,
+        "open_apical_loop_ge4_fraction": 0.88
+      },
+      "memoryless_control": {
+        "mean_vienna_mfe_kcal": -9.493,
+        "median_vienna_mfe_kcal": -8.02,
+        "mean_vienna_paired_frac": 0.5104,
+        "mean_apical_loop_unpaired_prob": 0.896,
+        "open_apical_loop_ge4_fraction": 0.94
+      },
+      "tridir_single_site": {
+        "mean_vienna_mfe_kcal": -8.788,
+        "median_vienna_mfe_kcal": -7.765,
+        "mean_vienna_paired_frac": 0.4812,
+        "mean_apical_loop_unpaired_prob": 0.855,
+        "open_apical_loop_ge4_fraction": 0.91
+      },
+      "recast_rna_full_usr": {
+        "mean_vienna_mfe_kcal": -8.788,
+        "median_vienna_mfe_kcal": -7.765,
+        "mean_vienna_paired_frac": 0.4812,
+        "mean_apical_loop_unpaired_prob": 0.855,
+        "open_apical_loop_ge4_fraction": 0.91
+      }
+    },
+    "usr_decoder_event_and_persistence_audit": {
+      "construct_id": "PUM2_706_1059",
+      "batch_rho_usr": 0.021,
+      "per_candidate_rho_usr_min_median_max": [
+        0.0003,
+        0.0023,
+        0.8939
+      ],
+      "total_attractive_stem_events": 0,
+      "distinct_candidates_with_attractive_event": 0,
+      "immediate_wc_conversion_count": 0,
+      "terminal_persisted_wc_count": 0,
+      "distinct_candidates_with_persistent_wc": 0,
+      "recurrent_pair_revisions": 0,
+      "total_repulsive_unfold_events": 0,
+      "distinct_candidates_with_repulsive_event": 0,
+      "persistent_repair_vs_hit_2x2": {
+        "repaired_and_hit": 0,
+        "repaired_and_nonhit": 0,
+        "unrepaired_and_hit": 55,
+        "unrepaired_and_nonhit": 45,
+        "fisher_odds_ratio": "inf",
+        "fisher_two_sided_p": 1.0
+      },
+      "example_traces": []
+    }
+  },
+  "PUM1_MUT3_1": {
+    "vienna_thermodynamic_summary": {
+      "initial_rnatranslator_draft": {
+        "mean_vienna_mfe_kcal": -14.655,
+        "median_vienna_mfe_kcal": -14.115,
+        "mean_vienna_paired_frac": 0.5338,
+        "mean_apical_loop_unpaired_prob": 0.898,
+        "open_apical_loop_ge4_fraction": 0.91
+      },
+      "memoryless_control": {
+        "mean_vienna_mfe_kcal": -9.693,
+        "median_vienna_mfe_kcal": -9.015,
+        "mean_vienna_paired_frac": 0.5292,
+        "mean_apical_loop_unpaired_prob": 0.9004,
+        "open_apical_loop_ge4_fraction": 0.92
+      },
+      "tridir_single_site": {
+        "mean_vienna_mfe_kcal": -9.471,
+        "median_vienna_mfe_kcal": -9.085,
+        "mean_vienna_paired_frac": 0.485,
+        "mean_apical_loop_unpaired_prob": 0.8917,
+        "open_apical_loop_ge4_fraction": 0.87
+      },
+      "recast_rna_full_usr": {
+        "mean_vienna_mfe_kcal": -9.471,
+        "median_vienna_mfe_kcal": -9.085,
+        "mean_vienna_paired_frac": 0.485,
+        "mean_apical_loop_unpaired_prob": 0.8917,
+        "open_apical_loop_ge4_fraction": 0.87
+      }
+    },
+    "usr_decoder_event_and_persistence_audit": {
+      "construct_id": "PUM1_MUT3_1",
+      "batch_rho_usr": 0.0166,
+      "per_candidate_rho_usr_min_median_max": [
+        0.0005,
+        0.0032,
+        0.8222
+      ],
+      "total_attractive_stem_events": 0,
+      "distinct_candidates_with_attractive_event": 0,
+      "immediate_wc_conversion_count": 0,
+      "terminal_persisted_wc_count": 0,
+      "distinct_candidates_with_persistent_wc": 0,
+      "recurrent_pair_revisions": 0,
+      "total_repulsive_unfold_events": 0,
+      "distinct_candidates_with_repulsive_event": 0,
+      "persistent_repair_vs_hit_2x2": {
+        "repaired_and_hit": 0,
+        "repaired_and_nonhit": 0,
+        "unrepaired_and_hit": 14,
+        "unrepaired_and_nonhit": 86,
+        "fisher_odds_ratio": "inf",
+        "fisher_two_sided_p": 1.0
+      },
+      "example_traces": []
+    }
+  },
+  "NELFE_70nt": {
+    "vienna_thermodynamic_summary": {
+      "initial_rnatranslator_draft": {
+        "mean_vienna_mfe_kcal": -22.763,
+        "median_vienna_mfe_kcal": -21.32,
+        "mean_vienna_paired_frac": 0.5711,
+        "mean_apical_loop_unpaired_prob": 0.8723,
+        "open_apical_loop_ge4_fraction": 0.96
+      },
+      "memoryless_control": {
+        "mean_vienna_mfe_kcal": -16.368,
+        "median_vienna_mfe_kcal": -15.51,
+        "mean_vienna_paired_frac": 0.5663,
+        "mean_apical_loop_unpaired_prob": 0.8548,
+        "open_apical_loop_ge4_fraction": 0.97
+      },
+      "tridir_single_site": {
+        "mean_vienna_mfe_kcal": -24.609,
+        "median_vienna_mfe_kcal": -24.78,
+        "mean_vienna_paired_frac": 0.576,
+        "mean_apical_loop_unpaired_prob": 0.8647,
+        "open_apical_loop_ge4_fraction": 0.93
+      },
+      "recast_rna_full_usr": {
+        "mean_vienna_mfe_kcal": -24.851,
+        "median_vienna_mfe_kcal": -25.495,
+        "mean_vienna_paired_frac": 0.5694,
+        "mean_apical_loop_unpaired_prob": 0.8934,
+        "open_apical_loop_ge4_fraction": 0.92
+      }
+    },
+    "usr_decoder_event_and_persistence_audit": {
+      "construct_id": "NELFE_70nt",
+      "batch_rho_usr": 0.9606,
+      "per_candidate_rho_usr_min_median_max": [
+        0.0026,
+        0.1123,
+        0.9999
+      ],
+      "total_attractive_stem_events": 223,
+      "distinct_candidates_with_attractive_event": 94,
+      "immediate_wc_conversion_count": 143,
+      "terminal_persisted_wc_count": 118,
+      "distinct_candidates_with_persistent_wc": 72,
+      "recurrent_pair_revisions": 0,
+      "total_repulsive_unfold_events": 0,
+      "distinct_candidates_with_repulsive_event": 0,
+      "persistent_repair_vs_hit_2x2": {
+        "repaired_and_hit": 5,
+        "repaired_and_nonhit": 67,
+        "unrepaired_and_hit": 2,
+        "unrepaired_and_nonhit": 26,
+        "fisher_odds_ratio": 0.9701,
+        "fisher_two_sided_p": 1.0
+      },
+      "example_traces": [
+        {
+          "trace_type": "successful_repaired_hit",
+          "anonymized_candidate_id": "NELFE_70nt_cand_019",
+          "draft_pred_dg": -7.8946,
+          "final_pred_dg": -9.6172,
+          "draft_vienna_mfe": -36.12,
+          "final_vienna_mfe": -15.7,
+          "events": [
+            {
+              "review_pass": 4,
+              "site_i": 3,
+              "partner_j": 12,
+              "before": "C-C",
+              "after": "G-C"
+            }
+          ]
+        },
+        {
+          "trace_type": "repaired_non_hit_example",
+          "anonymized_candidate_id": "NELFE_70nt_cand_000",
+          "draft_pred_dg": -8.7454,
+          "final_pred_dg": -7.8537,
+          "draft_vienna_mfe": -19.44,
+          "final_vienna_mfe": -23.0,
+          "events": [
+            {
+              "review_pass": 4,
+              "site_i": 27,
+              "partner_j": 12,
+              "before": "G-A",
+              "after": "G-C"
+            },
+            {
+              "review_pass": 5,
+              "site_i": 2,
+              "partner_j": 13,
+              "before": "A-A",
+              "after": "G-C"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use ReCAST-RNA in your research, please cite our work below."
+title: "ReCAST-RNA: Non-Monotonic Remasking via Cross-Attention and Structural Trajectories for Protein-Conditioned RNA Sequence Design"
+type: software
+authors:
+  - family-names: "Lim"
+    given-names: "Ik-Gyun"
+    affiliation: "Pusan National University"
+license: Apache-2.0
+repository-code: "https://github.com/limikgyun/ReCAST-RNA"
+version: "1.0.1"
+date-released: "2026-12-13"
+keywords:
+  - RNA sequence design
+  - RNA-binding proteins
+  - non-monotonic remasking
+  - regime-adaptive structural remasking
+  - direct preference optimization
+  - candidate reranking
+  - bioinformatics

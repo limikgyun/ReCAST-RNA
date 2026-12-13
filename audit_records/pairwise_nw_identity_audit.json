@@ -1,0 +1,177 @@
+{
+  "n_seen_loaded": 83,
+  "targets": {
+    "PUM1_828_1176": {
+      "query_len_aa": 335,
+      "max_nw_identity_all_83": {
+        "seen_construct": "PUF4_537_888",
+        "family_group": "CORE3",
+        "nw_identity_pct": 30.19,
+        "nw_matches": 112,
+        "nw_aln_len": 371,
+        "jaccard_4mer": 0.0152,
+        "shared_4mers": 10,
+        "union_4mers": 658
+      },
+      "max_nw_identity_82_non_puf4": {
+        "seen_construct": "AFF_RO_59nt_12",
+        "family_group": "STRUCT_STEMLOOP",
+        "nw_identity_pct": 25.0,
+        "nw_matches": 135,
+        "nw_aln_len": 540,
+        "jaccard_4mer": 0.00234,
+        "shared_4mers": 2,
+        "union_4mers": 853
+      },
+      "max_jaccard_all_83": {
+        "seen_construct": "PUF4_537_888",
+        "family_group": "CORE3",
+        "nw_identity_pct": 30.19,
+        "nw_matches": 112,
+        "nw_aln_len": 371,
+        "jaccard_4mer": 0.0152,
+        "shared_4mers": 10,
+        "union_4mers": 658
+      },
+      "max_jaccard_82_non_puf4": {
+        "seen_construct": "RBM5_RNCMPT00055",
+        "family_group": "SAM_RanBP",
+        "nw_identity_pct": 19.78,
+        "nw_matches": 108,
+        "nw_aln_len": 546,
+        "jaccard_4mer": 0.0047,
+        "shared_4mers": 4,
+        "union_4mers": 851
+      }
+    },
+    "PUM1_MUT3_1": {
+      "query_len_aa": 335,
+      "max_nw_identity_all_83": {
+        "seen_construct": "PUF4_537_888",
+        "family_group": "CORE3",
+        "nw_identity_pct": 30.19,
+        "nw_matches": 112,
+        "nw_aln_len": 371,
+        "jaccard_4mer": 0.0152,
+        "shared_4mers": 10,
+        "union_4mers": 658
+      },
+      "max_nw_identity_82_non_puf4": {
+        "seen_construct": "AFF_RO_59nt_12",
+        "family_group": "STRUCT_STEMLOOP",
+        "nw_identity_pct": 25.0,
+        "nw_matches": 135,
+        "nw_aln_len": 540,
+        "jaccard_4mer": 0.00234,
+        "shared_4mers": 2,
+        "union_4mers": 853
+      },
+      "max_jaccard_all_83": {
+        "seen_construct": "PUF4_537_888",
+        "family_group": "CORE3",
+        "nw_identity_pct": 30.19,
+        "nw_matches": 112,
+        "nw_aln_len": 371,
+        "jaccard_4mer": 0.0152,
+        "shared_4mers": 10,
+        "union_4mers": 658
+      },
+      "max_jaccard_82_non_puf4": {
+        "seen_construct": "RBM5_RNCMPT00055",
+        "family_group": "SAM_RanBP",
+        "nw_identity_pct": 19.78,
+        "nw_matches": 108,
+        "nw_aln_len": 546,
+        "jaccard_4mer": 0.0047,
+        "shared_4mers": 4,
+        "union_4mers": 851
+      }
+    },
+    "PUM2_706_1059": {
+      "query_len_aa": 354,
+      "max_nw_identity_all_83": {
+        "seen_construct": "PUF4_537_888",
+        "family_group": "CORE3",
+        "nw_identity_pct": 31.78,
+        "nw_matches": 116,
+        "nw_aln_len": 365,
+        "jaccard_4mer": 0.01778,
+        "shared_4mers": 12,
+        "union_4mers": 675
+      },
+      "max_nw_identity_82_non_puf4": {
+        "seen_construct": "FXR2_RNCMPT00020",
+        "family_group": "KH",
+        "nw_identity_pct": 24.51,
+        "nw_matches": 87,
+        "nw_aln_len": 355,
+        "jaccard_4mer": 0.0,
+        "shared_4mers": 0,
+        "union_4mers": 568
+      },
+      "max_jaccard_all_83": {
+        "seen_construct": "PUF4_537_888",
+        "family_group": "CORE3",
+        "nw_identity_pct": 31.78,
+        "nw_matches": 116,
+        "nw_aln_len": 365,
+        "jaccard_4mer": 0.01778,
+        "shared_4mers": 12,
+        "union_4mers": 675
+      },
+      "max_jaccard_82_non_puf4": {
+        "seen_construct": "ESRP2_RNCMPT00150",
+        "family_group": "RRM",
+        "nw_identity_pct": 18.73,
+        "nw_matches": 74,
+        "nw_aln_len": 395,
+        "jaccard_4mer": 0.00699,
+        "shared_4mers": 5,
+        "union_4mers": 715
+      }
+    },
+    "NELFE_70nt": {
+      "query_len_aa": 280,
+      "max_nw_identity_all_83": {
+        "seen_construct": "AFF_ProQ_48nt_4",
+        "family_group": "STRUCT_STEMLOOP",
+        "nw_identity_pct": 24.29,
+        "nw_matches": 68,
+        "nw_aln_len": 280,
+        "jaccard_4mer": 0.0,
+        "shared_4mers": 0,
+        "union_4mers": 413
+      },
+      "max_nw_identity_82_non_puf4": {
+        "seen_construct": "AFF_ProQ_48nt_4",
+        "family_group": "STRUCT_STEMLOOP",
+        "nw_identity_pct": 24.29,
+        "nw_matches": 68,
+        "nw_aln_len": 280,
+        "jaccard_4mer": 0.0,
+        "shared_4mers": 0,
+        "union_4mers": 413
+      },
+      "max_jaccard_all_83": {
+        "seen_construct": "AFF_FinO_full_length_W_80nt_29",
+        "family_group": "STRUCT_STEMLOOP",
+        "nw_identity_pct": 23.21,
+        "nw_matches": 65,
+        "nw_aln_len": 280,
+        "jaccard_4mer": 0.00881,
+        "shared_4mers": 4,
+        "union_4mers": 454
+      },
+      "max_jaccard_82_non_puf4": {
+        "seen_construct": "AFF_FinO_full_length_W_80nt_29",
+        "family_group": "STRUCT_STEMLOOP",
+        "nw_identity_pct": 23.21,
+        "nw_matches": 65,
+        "nw_aln_len": 280,
+        "jaccard_4mer": 0.00881,
+        "shared_4mers": 4,
+        "union_4mers": 454
+      }
+    }
+  }
+}

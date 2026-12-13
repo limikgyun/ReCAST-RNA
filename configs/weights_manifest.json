@@ -1,0 +1,21 @@
+{
+  "recast_rna_panstruct83_adapter": {
+    "relative_path": "checkpoints/recast_rna_panstruct83.pt",
+    "trainable_params": 424578,
+    "license": "Apache-2.0 (bundled in repository)"
+  },
+  "prorb_pretrain_pt": {
+    "relative_path": "external/prorb_pretrain/hf_weights/pretrained_model.pt",
+    "bytes": 1732297416,
+    "sha256": "73da33d148ab301cefa81d2b2754c124e39aeaad86d7f17c876eefe6b0cafd61",
+    "upstream_reference": "ProRB-Pretrain (Nucleic Acids Research, 2026; https://doi.org/10.1093/nar/gkag870)",
+    "redistributed_in_git": false
+  },
+  "rnatranslator_safetensors": {
+    "relative_path": "external/rnatranslator/hf_weights/model.safetensors",
+    "bytes": 165709872,
+    "sha256": "b88ee67eb582db1b87c9dd41c7df69af5c4868a6f9b36f2048c9444cd361ac9c",
+    "upstream_reference": "RNAtranslator (PLOS Computational Biology, 2025; https://doi.org/10.1371/journal.pcbi.1013541)",
+    "redistributed_in_git": false
+  }
+}

@@ -1,0 +1,28 @@
+name: ReCAST-RNA CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  unit-and-audit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install CPU PyTorch and ReCAST-RNA
+        run: |
+          python -m pip install --upgrade pip
+          pip install --index-url https://download.pytorch.org/whl/cpu torch numpy scipy pytest
+          pip install --no-deps -e .
+      - name: Run Algorithmic Unit Tests (0 external backbone download required)
+        run: |
+          python -m unittest discover -s tests -p "test_*.py" -v
+      - name: Verify Candidate-Level Manuscript Audit Tables
+        run: |
+          recast-rna verify-audit

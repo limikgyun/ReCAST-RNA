@@ -1,0 +1,508 @@
+{
+  "benchmark_7_targets_verified": {
+    "ELAVL1_HuR": {
+      "protein_name": "ELAV-like protein 1 (HuR)",
+      "species": "Homo sapiens",
+      "uniprot_id": "Q15717",
+      "construct_boundaries": "1-326 (full-length)",
+      "domain_architecture": "3x RRM (RRM1-RRM2-hinge-RRM3)",
+      "generalization_tier_revised": "Seen RBP (Linear motif)",
+      "parent_protein_group": "ELAVL1",
+      "assay_source": "Ray et al. (2013) RNAcompete SetA/SetB (RNCMPT00032 / RNCMPT00112)",
+      "endpoint_rule": "Assay-relative top-10% normalized intensity (>= 2.2549)",
+      "aa_length": 325,
+      "aa_head_30": "MSNGYEDHMAEDCRGDIGRTNLIVNYLPQN",
+      "aa_sha256": "54f154e9df2ca382",
+      "in_prorb_pri30k": true
+    },
+    "SRSF1": {
+      "protein_name": "Serine/arginine-rich splicing factor 1 (ASF/SF2)",
+      "species": "Homo sapiens",
+      "uniprot_id": "Q07955",
+      "construct_boundaries": "1-202 (202 aa N-terminal RRM1 + pseudo-RRM2 RNAcompete construct)",
+      "domain_architecture": "RRM1 + pseudo-RRM2",
+      "generalization_tier_revised": "Seen RBP (Multi-motif GGA/AGA linear)",
+      "parent_protein_group": "SRSF1",
+      "assay_source": "Ray et al. (2013) RNAcompete SetA/SetB",
+      "endpoint_rule": "Assay-relative top-10% normalized intensity (>= 2.8574)",
+      "aa_length": 202,
+      "aa_head_30": "MSGGGVIRGPAGNNDCRIYVGNLPPDIRTK",
+      "aa_sha256": "f16b28910c3249b2",
+      "in_prorb_pri30k": true
+    },
+    "PUF4_537_888": {
+      "protein_name": "Pumilio-homology domain family member 4 (Puf4p)",
+      "species": "Saccharomyces cerevisiae",
+      "uniprot_id": "P25339",
+      "construct_boundaries": "537-888 (352 aa PUF HD repeat domain)",
+      "domain_architecture": "8x PUF tandem repeats",
+      "generalization_tier_revised": "Seen RBP (Sole training PUF representative)",
+      "parent_protein_group": "PUF4_yeast",
+      "assay_source": "Jarmoskaite et al. (2019) quantitative RNA-MaP (25 C)",
+      "endpoint_rule": "Kd <= 100 nM (DeltaG_bind <= -9.5497 kcal/mol at 25 C / 298.15 K)",
+      "aa_length": 352,
+      "aa_head_30": "NATNSNSAEKQRKIEESSRFADAVLDQYIG",
+      "aa_sha256": "691e8f648341bdda",
+      "in_prorb_pri30k": true
+    },
+    "PUM1_828_1176": {
+      "protein_name": "Pumilio homolog 1 (PUM1)",
+      "species": "Homo sapiens",
+      "uniprot_id": "Q14671-2",
+      "construct_boundaries": "828-1176 (335 aa PUF HD construct)",
+      "domain_architecture": "8x PUF tandem repeats",
+      "generalization_tier_revised": "Within-Family Homolog Transfer (Held-out human PUF)",
+      "parent_protein_group": "Human_PUM1",
+      "assay_source": "Jarmoskaite et al. (2019) quantitative RNA-MaP (25 C)",
+      "endpoint_rule": "Kd <= 100 nM (DeltaG_bind <= -9.5497 kcal/mol at 25 C / 298.15 K)",
+      "aa_length": 335,
+      "aa_head_30": "MEFSQDQHGSRFIQLKLERATPAERQLVFN",
+      "aa_sha256": "06415faee3b84927",
+      "in_prorb_pri30k": true
+    },
+    "PUM2_706_1059": {
+      "protein_name": "Pumilio homolog 2 (PUM2)",
+      "species": "Homo sapiens",
+      "uniprot_id": "Q8TB72",
+      "construct_boundaries": "706-1059 (354 aa PUF HD construct)",
+      "domain_architecture": "8x PUF tandem repeats (~91% RBD identity to PUM1)",
+      "generalization_tier_revised": "Within-Family Homolog Transfer (Held-out human PUF)",
+      "parent_protein_group": "Human_PUM2",
+      "assay_source": "Jarmoskaite et al. (2019) quantitative RNA-MaP (25 C)",
+      "endpoint_rule": "Kd <= 100 nM (DeltaG_bind <= -9.5497 kcal/mol at 25 C / 298.15 K)",
+      "aa_length": 354,
+      "aa_head_30": "GRSRLLEDFRNNRFPNLQLRDLIGHIVEFS",
+      "aa_sha256": "b119b8f563c2461e",
+      "in_prorb_pri30k": true
+    },
+    "PUM1_MUT3_1": {
+      "protein_name": "Engineered PUM1 repeat-3 specificity mutant (MUT3-1)",
+      "species": "Homo sapiens (engineered mutant)",
+      "uniprot_id": "Q14671-mutR3",
+      "construct_boundaries": "828-1176 with repeat-3 base-contact substitution",
+      "domain_architecture": "8x PUF tandem repeats (single-repeat mutant of PUM1)",
+      "generalization_tier_revised": "Within-Family Repeat-3 Specificity Mutant Transfer (Held-out human PUF derivative)",
+      "parent_protein_group": "Human_PUM1",
+      "assay_source": "Jarmoskaite et al. (2019) quantitative RNA-MaP (25 C)",
+      "endpoint_rule": "Kd <= 100 nM (DeltaG_bind <= -9.5497 kcal/mol at 25 C / 298.15 K)",
+      "aa_length": 335,
+      "aa_head_30": "MEFSQDQHGSRFIQLKLERATPAERQLVFN",
+      "aa_sha256": "06415faee3b84927",
+      "in_prorb_pri30k": true
+    },
+    "NELFE_70nt": {
+      "protein_name": "Negative elongation factor E (NELF-E)",
+      "species": "Drosophila melanogaster",
+      "uniprot_id": "P92204",
+      "construct_boundaries": "1-280 (280 aa full-length Drosophila NELF-E)",
+      "domain_architecture": "Specialized RRM + C-terminal basic/RD region recognizing stem-loop NELFapt",
+      "generalization_tier_revised": "Held-Out Ortholog Lineage & 70-nt Stem-Loop Aptamer Case Study",
+      "parent_protein_group": "Drosophila_NELFE",
+      "assay_source": "Tome et al. (2014) HiTS-RAP quantitative Kd across 9,833 70-nt NELFapt variants (Pagano et al., 2014)",
+      "endpoint_rule": "Kd <= 100 nM (DeltaG_bind <= -9.5497 kcal/mol at 25 C / 298.15 K)",
+      "aa_length": 280,
+      "aa_head_30": "MVYIHFPNNLTEEEQMLQAKYQKLKKKKKA",
+      "aa_sha256": "5ab5a4f27985941e",
+      "in_prorb_pri30k": false
+    }
+  },
+  "heldout_4mer_aa_jaccard_audit": {
+    "PUM1_828_1176": {
+      "max_across_all_83_seen": {
+        "nearest_seen_construct": "PUF4_537_888",
+        "family_group": "PUF",
+        "intersection_4mers": 10,
+        "union_4mers": 658,
+        "jaccard_4mer": 0.0152
+      },
+      "max_across_82_non_puf4_seen": {
+        "nearest_seen_construct": "RBM5_RNCMPT00055",
+        "family_group": "SAM_RanBP",
+        "intersection_4mers": 4,
+        "union_4mers": 851,
+        "jaccard_4mer": 0.0047
+      }
+    },
+    "PUM2_706_1059": {
+      "max_across_all_83_seen": {
+        "nearest_seen_construct": "PUF4_537_888",
+        "family_group": "PUF",
+        "intersection_4mers": 12,
+        "union_4mers": 675,
+        "jaccard_4mer": 0.01778
+      },
+      "max_across_82_non_puf4_seen": {
+        "nearest_seen_construct": "ESRP2_RNCMPT00150",
+        "family_group": "RRM",
+        "intersection_4mers": 5,
+        "union_4mers": 715,
+        "jaccard_4mer": 0.00699
+      }
+    },
+    "PUM1_MUT3_1": {
+      "max_across_all_83_seen": {
+        "nearest_seen_construct": "PUF4_537_888",
+        "family_group": "PUF",
+        "intersection_4mers": 10,
+        "union_4mers": 658,
+        "jaccard_4mer": 0.0152
+      },
+      "max_across_82_non_puf4_seen": {
+        "nearest_seen_construct": "RBM5_RNCMPT00055",
+        "family_group": "SAM_RanBP",
+        "intersection_4mers": 4,
+        "union_4mers": 851,
+        "jaccard_4mer": 0.0047
+      }
+    },
+    "NELFE_70nt": {
+      "max_across_all_83_seen": {
+        "nearest_seen_construct": "AFF_FinO_full_length_W_80nt_29",
+        "family_group": "STRUCT_STEMLOOP",
+        "intersection_4mers": 4,
+        "union_4mers": 454,
+        "jaccard_4mer": 0.00881
+      },
+      "max_across_82_non_puf4_seen": {
+        "nearest_seen_construct": "AFF_FinO_full_length_W_80nt_29",
+        "family_group": "STRUCT_STEMLOOP",
+        "intersection_4mers": 4,
+        "union_4mers": 454,
+        "jaccard_4mer": 0.00881
+      }
+    }
+  },
+  "parent_protein_grouped_unseen_puf_summary": {
+    "construct_equal_weight_hit10_pct": 60.0,
+    "parent_protein_grouped_hit10_pct": 67.5,
+    "ft_rt83_parent_grouped_hit10_pct": 12.5,
+    "mono_prorb83_parent_grouped_hit10_pct": 22.5
+  },
+  "structured_34_constructs_thermodynamic_evidence": [
+    {
+      "construct_id": "VTS1_SL2009",
+      "source_assay": "Ray2009_StemLoop_Vts1",
+      "rna_length_nt": 31,
+      "n_train_winners": 1022,
+      "mean_vienna_paired_frac": 0.6632,
+      "mean_vienna_mfe_kcal": -17.944
+    },
+    {
+      "construct_id": "SNRPA_U1A_SL2009",
+      "source_assay": "Ray2009_StemLoop_U1A",
+      "rna_length_nt": 38,
+      "n_train_winners": 670,
+      "mean_vienna_paired_frac": 0.4758,
+      "mean_vienna_mfe_kcal": -6.403
+    },
+    {
+      "construct_id": "RBM4_SL2009",
+      "source_assay": "Ray2009_StemLoop_RBM4",
+      "rna_length_nt": 38,
+      "n_train_winners": 959,
+      "mean_vienna_paired_frac": 0.4484,
+      "mean_vienna_mfe_kcal": -6.786
+    },
+    {
+      "construct_id": "KHDRBS3_SLM2_SL2009",
+      "source_assay": "Ray2009_StemLoop_Slm2",
+      "rna_length_nt": 38,
+      "n_train_winners": 900,
+      "mean_vienna_paired_frac": 0.4379,
+      "mean_vienna_mfe_kcal": -4.172
+    },
+    {
+      "construct_id": "SRSF10_FUSIP1_SL2009",
+      "source_assay": "Ray2009_StemLoop_Fusip1",
+      "rna_length_nt": 31,
+      "n_train_winners": 1194,
+      "mean_vienna_paired_frac": 0.6942,
+      "mean_vienna_mfe_kcal": -20.224
+    },
+    {
+      "construct_id": "AFF_human_mouse_hnRNPK_41nt_0",
+      "source_assay": "RNAffinityDB_Fluorescence anisotropy ",
+      "rna_length_nt": 41,
+      "n_train_winners": 15,
+      "mean_vienna_paired_frac": 0.4065,
+      "mean_vienna_mfe_kcal": -6.379
+    },
+    {
+      "construct_id": "AFF_Ribosomal_protein__96nt_1",
+      "source_assay": "RNAffinityDB_Filter-binding assay (fi",
+      "rna_length_nt": 96,
+      "n_train_winners": 13,
+      "mean_vienna_paired_frac": 0.5753,
+      "mean_vienna_mfe_kcal": -36.822
+    },
+    {
+      "construct_id": "AFF_ProQ_NTD_91nt_2",
+      "source_assay": "RNAffinityDB_Electrophoretic mobility",
+      "rna_length_nt": 91,
+      "n_train_winners": 6,
+      "mean_vienna_paired_frac": 0.5458,
+      "mean_vienna_mfe_kcal": -41.085
+    },
+    {
+      "construct_id": "AFF_PyrR_40nt_3",
+      "source_assay": "RNAffinityDB_Electrophoretic mobility",
+      "rna_length_nt": 40,
+      "n_train_winners": 11,
+      "mean_vienna_paired_frac": 0.7455,
+      "mean_vienna_mfe_kcal": -18.318
+    },
+    {
+      "construct_id": "AFF_ProQ_48nt_4",
+      "source_assay": "RNAffinityDB_Electrophoretic mobility",
+      "rna_length_nt": 48,
+      "n_train_winners": 9,
+      "mean_vienna_paired_frac": 0.5185,
+      "mean_vienna_mfe_kcal": -20.581
+    },
+    {
+      "construct_id": "AFF_GST_FinO_full_leng_45nt_5",
+      "source_assay": "RNAffinityDB_Electrophoretic mobility",
+      "rna_length_nt": 45,
+      "n_train_winners": 8,
+      "mean_vienna_paired_frac": 0.5444,
+      "mean_vienna_mfe_kcal": -23.922
+    },
+    {
+      "construct_id": "AFF_CsrA_50nt_6",
+      "source_assay": "RNAffinityDB_Electrophoretic mobility",
+      "rna_length_nt": 50,
+      "n_train_winners": 9,
+      "mean_vienna_paired_frac": 0.4844,
+      "mean_vienna_mfe_kcal": -12.527
+    },
+    {
+      "construct_id": "AFF_CT_SBP2L_49nt_7",
+      "source_assay": "RNAffinityDB_Electrophoretic mobility",
+      "rna_length_nt": 49,
+      "n_train_winners": 8,
+      "mean_vienna_paired_frac": 0.5,
+      "mean_vienna_mfe_kcal": -13.245
+    },
+    {
+      "construct_id": "AFF_CT_SBP2_49nt_8",
+      "source_assay": "RNAffinityDB_Electrophoretic mobility",
+      "rna_length_nt": 49,
+      "n_train_winners": 8,
+      "mean_vienna_paired_frac": 0.4235,
+      "mean_vienna_mfe_kcal": -10.195
+    },
+    {
+      "construct_id": "AFF_C_SBP2_SECISBP2_re_59nt_9",
+      "source_assay": "RNAffinityDB_Electrophoretic mobility",
+      "rna_length_nt": 59,
+      "n_train_winners": 8,
+      "mean_vienna_paired_frac": 0.5805,
+      "mean_vienna_mfe_kcal": -23.254
+    },
+    {
+      "construct_id": "AFF_AML1_RUNX1_Runt_do_44nt_10",
+      "source_assay": "RNAffinityDB_Surface plasmon resonanc",
+      "rna_length_nt": 44,
+      "n_train_winners": 8,
+      "mean_vienna_paired_frac": 0.6023,
+      "mean_vienna_mfe_kcal": -19.579
+    },
+    {
+      "construct_id": "AFF_REV_56nt_11",
+      "source_assay": "RNAffinityDB_Filter-binding assay (fi",
+      "rna_length_nt": 56,
+      "n_train_winners": 7,
+      "mean_vienna_paired_frac": 0.7551,
+      "mean_vienna_mfe_kcal": -41.464
+    },
+    {
+      "construct_id": "AFF_RO_59nt_12",
+      "source_assay": "RNAffinityDB_Electrophoretic mobility",
+      "rna_length_nt": 59,
+      "n_train_winners": 6,
+      "mean_vienna_paired_frac": 0.548,
+      "mean_vienna_mfe_kcal": -22.827
+    },
+    {
+      "construct_id": "AFF_HIV_1_MA_WT_76nt_13",
+      "source_assay": "RNAffinityDB_Isothermal titration cal",
+      "rna_length_nt": 76,
+      "n_train_winners": 7,
+      "mean_vienna_paired_frac": 0.6541,
+      "mean_vienna_mfe_kcal": -37.777
+    },
+    {
+      "construct_id": "AFF_3C_90nt_14",
+      "source_assay": "RNAffinityDB_Isothermal titration cal",
+      "rna_length_nt": 90,
+      "n_train_winners": 7,
+      "mean_vienna_paired_frac": 0.746,
+      "mean_vienna_mfe_kcal": -49.713
+    },
+    {
+      "construct_id": "AFF_Dicer_79nt_15",
+      "source_assay": "RNAffinityDB_Electrophoretic mobility",
+      "rna_length_nt": 79,
+      "n_train_winners": 5,
+      "mean_vienna_paired_frac": 0.7291,
+      "mean_vienna_mfe_kcal": -42.088
+    },
+    {
+      "construct_id": "AFF_Hfq_81nt_16",
+      "source_assay": "RNAffinityDB_Filter-binding assay (fi",
+      "rna_length_nt": 81,
+      "n_train_winners": 4,
+      "mean_vienna_paired_frac": 0.5864,
+      "mean_vienna_mfe_kcal": -32.885
+    },
+    {
+      "construct_id": "AFF_nsp12_50nt_17",
+      "source_assay": "RNAffinityDB_Bio-layer interferometry",
+      "rna_length_nt": 50,
+      "n_train_winners": 4,
+      "mean_vienna_paired_frac": 0.61,
+      "mean_vienna_mfe_kcal": -15.067
+    },
+    {
+      "construct_id": "AFF_LS12_59nt_18",
+      "source_assay": "RNAffinityDB_Surface plasmon resonanc",
+      "rna_length_nt": 59,
+      "n_train_winners": 5,
+      "mean_vienna_paired_frac": 0.3661,
+      "mean_vienna_mfe_kcal": -18.15
+    },
+    {
+      "construct_id": "AFF_L7Ae_59nt_19",
+      "source_assay": "RNAffinityDB_Surface plasmon resonanc",
+      "rna_length_nt": 59,
+      "n_train_winners": 6,
+      "mean_vienna_paired_frac": 0.3785,
+      "mean_vienna_mfe_kcal": -18.548
+    },
+    {
+      "construct_id": "AFF_LS4_59nt_20",
+      "source_assay": "RNAffinityDB_Surface plasmon resonanc",
+      "rna_length_nt": 59,
+      "n_train_winners": 5,
+      "mean_vienna_paired_frac": 0.3729,
+      "mean_vienna_mfe_kcal": -22.54
+    },
+    {
+      "construct_id": "AFF_Sam68_87nt_21",
+      "source_assay": "RNAffinityDB_Electrophoretic mobility",
+      "rna_length_nt": 87,
+      "n_train_winners": 8,
+      "mean_vienna_paired_frac": 0.4368,
+      "mean_vienna_mfe_kcal": -17.407
+    },
+    {
+      "construct_id": "AFF_Snu13p_52nt_22",
+      "source_assay": "RNAffinityDB_Electrophoretic mobility",
+      "rna_length_nt": 52,
+      "n_train_winners": 4,
+      "mean_vienna_paired_frac": 0.6731,
+      "mean_vienna_mfe_kcal": -23.245
+    },
+    {
+      "construct_id": "AFF_Gk_S15_75nt_24",
+      "source_assay": "RNAffinityDB_Filter-binding assay (fi",
+      "rna_length_nt": 75,
+      "n_train_winners": 3,
+      "mean_vienna_paired_frac": 0.5866,
+      "mean_vienna_mfe_kcal": -26.86
+    },
+    {
+      "construct_id": "AFF_hnRNP_LL_40nt_26",
+      "source_assay": "RNAffinityDB_Electrophoretic mobility",
+      "rna_length_nt": 40,
+      "n_train_winners": 3,
+      "mean_vienna_paired_frac": 0.15,
+      "mean_vienna_mfe_kcal": -1.217
+    },
+    {
+      "construct_id": "AFF_GST_MTG8_TAFH_doma_53nt_28",
+      "source_assay": "RNAffinityDB_Surface plasmon resonanc",
+      "rna_length_nt": 53,
+      "n_train_winners": 3,
+      "mean_vienna_paired_frac": 0.3648,
+      "mean_vienna_mfe_kcal": -12.387
+    },
+    {
+      "construct_id": "AFF_FinO_full_length_W_80nt_29",
+      "source_assay": "RNAffinityDB_Electrophoretic mobility",
+      "rna_length_nt": 80,
+      "n_train_winners": 3,
+      "mean_vienna_paired_frac": 0.5833,
+      "mean_vienna_mfe_kcal": -39.403
+    },
+    {
+      "construct_id": "AFF_Lin28_46nt_30",
+      "source_assay": "RNAffinityDB_Electrophoretic mobility",
+      "rna_length_nt": 46,
+      "n_train_winners": 4,
+      "mean_vienna_paired_frac": 0.6957,
+      "mean_vienna_mfe_kcal": -18.37
+    },
+    {
+      "construct_id": "AFF_PCBP_2_79nt_34",
+      "source_assay": "RNAffinityDB_Electrophoretic mobility",
+      "rna_length_nt": 79,
+      "n_train_winners": 3,
+      "mean_vienna_paired_frac": 0.5485,
+      "mean_vienna_mfe_kcal": -19.827
+    }
+  ],
+  "rnacompete_setb_8protein_discrimination_breakdown": {
+    "macro_pure": 0.5292,
+    "macro_stage1_3rbp": 0.4979,
+    "macro_stage2_49rbp": 0.55,
+    "per_target": [
+      {
+        "assay_id": "RNCMPT00215",
+        "name": "Pcbp3_Mouse",
+        "family": "Unseen_KH",
+        "n_setb_pairs": 96,
+        "pure_sota_acc": 0.6875,
+        "stage1_3rbp_acc": 0.2917,
+        "stage2_49rbp_acc": 0.7188
+      },
+      {
+        "assay_id": "RNCMPT00185",
+        "name": "KHDRBS2_Human",
+        "family": "Unseen_KH",
+        "n_setb_pairs": 96,
+        "pure_sota_acc": 0.5625,
+        "stage1_3rbp_acc": 0.5521,
+        "stage2_49rbp_acc": 0.5208
+      },
+      {
+        "assay_id": "RNCMPT00158",
+        "name": "CPEB4_Human",
+        "family": "Unseen_RRM_U_rich",
+        "n_setb_pairs": 96,
+        "pure_sota_acc": 0.4479,
+        "stage1_3rbp_acc": 0.4271,
+        "stage2_49rbp_acc": 0.5104
+      },
+      {
+        "assay_id": "RNCMPT00184",
+        "name": "RBM24_Human",
+        "family": "Unseen_RRM_G_rich",
+        "n_setb_pairs": 96,
+        "pure_sota_acc": 0.5,
+        "stage1_3rbp_acc": 0.6354,
+        "stage2_49rbp_acc": 0.5729
+      },
+      {
+        "assay_id": "RNCMPT00152",
+        "name": "RBMS1_Human",
+        "family": "Unseen_RRM",
+        "n_setb_pairs": 96,
+        "pure_sota_acc": 0.4479,
+        "stage1_3rbp_acc": 0.5833,
+        "stage2_49rbp_acc": 0.4271
+      }
+    ]
+  }
+}
+

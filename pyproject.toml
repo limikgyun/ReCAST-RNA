@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "recast-rna"
+version = "1.0.1"
+description = "ReCAST-RNA: Non-Monotonic Remasking via Cross-Attention and Structural Trajectories for Protein-Conditioned RNA Sequence Design"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+authors = [
+  {name = "Ik-Gyun Lim"}
+]
+dependencies = [
+  "numpy>=1.24",
+  "torch>=2.1",
+  "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+full = [
+  "transformers>=4.40",
+  "esm>=3.0",
+  "viennarna>=2.6",
+  "matplotlib>=3.7",
+]
+dev = [
+  "pytest>=7.4",
+]
+
+[project.scripts]
+recast-rna = "recast_rna.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

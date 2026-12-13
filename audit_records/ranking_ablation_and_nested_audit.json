@@ -1,0 +1,1136 @@
+{
+  "ELAVL1_HuR": {
+    "strictly_nested_K10_in_K25": true,
+    "strictly_nested_K25_in_K50": true,
+    "selected_indices_K10": [
+      60,
+      19,
+      14,
+      91,
+      11,
+      90,
+      50,
+      0,
+      71,
+      78
+    ],
+    "selected_indices_K25": [
+      60,
+      19,
+      14,
+      91,
+      11,
+      90,
+      50,
+      0,
+      71,
+      78,
+      81,
+      96,
+      30,
+      47,
+      62,
+      2,
+      16,
+      27,
+      44,
+      52,
+      37,
+      34,
+      32,
+      59,
+      76
+    ],
+    "selected_indices_K50": [
+      60,
+      19,
+      14,
+      91,
+      11,
+      90,
+      50,
+      0,
+      71,
+      78,
+      81,
+      96,
+      30,
+      47,
+      62,
+      2,
+      16,
+      27,
+      44,
+      52,
+      37,
+      34,
+      32,
+      59,
+      76,
+      92,
+      67,
+      5,
+      43,
+      98,
+      23,
+      4,
+      20,
+      72,
+      22,
+      74,
+      41,
+      10,
+      77,
+      24,
+      85,
+      84,
+      64,
+      70,
+      80,
+      29,
+      18,
+      36,
+      94,
+      40
+    ],
+    "hypergeometric_reference": {
+      "K=10": {
+        "observed_hits": 8,
+        "pool_hits_of_100": 51,
+        "hypergeom_p_ge_obs": 0.0526
+      },
+      "K=25": {
+        "observed_hits": 19,
+        "pool_hits_of_100": 51,
+        "hypergeom_p_ge_obs": 0.0035
+      },
+      "K=50": {
+        "observed_hits": 30,
+        "pool_hits_of_100": 51,
+        "hypergeom_p_ge_obs": 0.0545
+      }
+    },
+    "term_ablation_hit_counts": {
+      "unranked_prefix": {
+        "hits_at_10": 4,
+        "hits_at_25": 13,
+        "hits_at_50": 25,
+        "hits_at_100": 51
+      },
+      "terminal_djs_only_div": {
+        "hits_at_10": 4,
+        "hits_at_25": 12,
+        "hits_at_50": 25,
+        "hits_at_100": 51
+      },
+      "wo_terminal_djs_div": {
+        "hits_at_10": 8,
+        "hits_at_25": 19,
+        "hits_at_50": 33,
+        "hits_at_100": 51
+      },
+      "wo_entropy_div": {
+        "hits_at_10": 8,
+        "hits_at_25": 18,
+        "hits_at_50": 31,
+        "hits_at_100": 51
+      },
+      "wo_gate_div": {
+        "hits_at_10": 8,
+        "hits_at_25": 18,
+        "hits_at_50": 30,
+        "hits_at_100": 51
+      },
+      "wo_film_likelihood_div": {
+        "hits_at_10": 8,
+        "hits_at_25": 15,
+        "hits_at_50": 26,
+        "hits_at_100": 51
+      },
+      "full_ctraj_no_div_filter": {
+        "hits_at_10": 8,
+        "hits_at_25": 19,
+        "hits_at_50": 30,
+        "hits_at_100": 51
+      },
+      "full_ctraj_with_div_filter": {
+        "hits_at_10": 8,
+        "hits_at_25": 19,
+        "hits_at_50": 30,
+        "hits_at_100": 51
+      }
+    }
+  },
+  "SRSF1": {
+    "strictly_nested_K10_in_K25": true,
+    "strictly_nested_K25_in_K50": true,
+    "selected_indices_K10": [
+      59,
+      35,
+      60,
+      9,
+      52,
+      50,
+      53,
+      89,
+      25,
+      4
+    ],
+    "selected_indices_K25": [
+      59,
+      35,
+      60,
+      9,
+      52,
+      50,
+      53,
+      89,
+      25,
+      4,
+      5,
+      14,
+      13,
+      87,
+      0,
+      24,
+      42,
+      10,
+      61,
+      37,
+      98,
+      31,
+      78,
+      28,
+      18
+    ],
+    "selected_indices_K50": [
+      59,
+      35,
+      60,
+      9,
+      52,
+      50,
+      53,
+      89,
+      25,
+      4,
+      5,
+      14,
+      13,
+      87,
+      0,
+      24,
+      42,
+      10,
+      61,
+      37,
+      98,
+      31,
+      78,
+      28,
+      18,
+      58,
+      21,
+      38,
+      67,
+      51,
+      43,
+      75,
+      45,
+      80,
+      47,
+      96,
+      71,
+      41,
+      26,
+      69,
+      86,
+      22,
+      2,
+      7,
+      54,
+      62,
+      65,
+      39,
+      27,
+      15
+    ],
+    "hypergeometric_reference": {
+      "K=10": {
+        "observed_hits": 2,
+        "pool_hits_of_100": 47,
+        "hypergeom_p_ge_obs": 0.9868
+      },
+      "K=25": {
+        "observed_hits": 7,
+        "pool_hits_of_100": 47,
+        "hypergeom_p_ge_obs": 0.9932
+      },
+      "K=50": {
+        "observed_hits": 21,
+        "pool_hits_of_100": 47,
+        "hypergeom_p_ge_obs": 0.8854
+      }
+    },
+    "term_ablation_hit_counts": {
+      "unranked_prefix": {
+        "hits_at_10": 4,
+        "hits_at_25": 11,
+        "hits_at_50": 24,
+        "hits_at_100": 47
+      },
+      "terminal_djs_only_div": {
+        "hits_at_10": 2,
+        "hits_at_25": 11,
+        "hits_at_50": 22,
+        "hits_at_100": 47
+      },
+      "wo_terminal_djs_div": {
+        "hits_at_10": 3,
+        "hits_at_25": 10,
+        "hits_at_50": 21,
+        "hits_at_100": 47
+      },
+      "wo_entropy_div": {
+        "hits_at_10": 3,
+        "hits_at_25": 14,
+        "hits_at_50": 30,
+        "hits_at_100": 47
+      },
+      "wo_gate_div": {
+        "hits_at_10": 3,
+        "hits_at_25": 11,
+        "hits_at_50": 26,
+        "hits_at_100": 47
+      },
+      "wo_film_likelihood_div": {
+        "hits_at_10": 0,
+        "hits_at_25": 3,
+        "hits_at_50": 14,
+        "hits_at_100": 47
+      },
+      "full_ctraj_no_div_filter": {
+        "hits_at_10": 2,
+        "hits_at_25": 7,
+        "hits_at_50": 21,
+        "hits_at_100": 47
+      },
+      "full_ctraj_with_div_filter": {
+        "hits_at_10": 2,
+        "hits_at_25": 7,
+        "hits_at_50": 21,
+        "hits_at_100": 47
+      }
+    }
+  },
+  "PUF4_537_888": {
+    "strictly_nested_K10_in_K25": true,
+    "strictly_nested_K25_in_K50": true,
+    "selected_indices_K10": [
+      17,
+      72,
+      18,
+      24,
+      19,
+      96,
+      7,
+      93,
+      88,
+      41
+    ],
+    "selected_indices_K25": [
+      17,
+      72,
+      18,
+      24,
+      19,
+      96,
+      7,
+      93,
+      88,
+      41,
+      60,
+      44,
+      87,
+      76,
+      92,
+      11,
+      4,
+      86,
+      23,
+      52,
+      13,
+      49,
+      64,
+      84,
+      34
+    ],
+    "selected_indices_K50": [
+      17,
+      72,
+      18,
+      24,
+      19,
+      96,
+      7,
+      93,
+      88,
+      41,
+      60,
+      44,
+      87,
+      76,
+      92,
+      11,
+      4,
+      86,
+      23,
+      52,
+      13,
+      49,
+      64,
+      84,
+      34,
+      39,
+      53,
+      91,
+      14,
+      50,
+      79,
+      1,
+      59,
+      94,
+      8,
+      27,
+      9,
+      95,
+      58,
+      97,
+      90,
+      89,
+      15,
+      12,
+      31,
+      0,
+      61,
+      38,
+      85,
+      29
+    ],
+    "hypergeometric_reference": {
+      "K=10": {
+        "observed_hits": 3,
+        "pool_hits_of_100": 14,
+        "hypergeom_p_ge_obs": 0.1446
+      },
+      "K=25": {
+        "observed_hits": 6,
+        "pool_hits_of_100": 14,
+        "hypergeom_p_ge_obs": 0.095
+      },
+      "K=50": {
+        "observed_hits": 9,
+        "pool_hits_of_100": 14,
+        "hypergeom_p_ge_obs": 0.194
+      }
+    },
+    "term_ablation_hit_counts": {
+      "unranked_prefix": {
+        "hits_at_10": 0,
+        "hits_at_25": 3,
+        "hits_at_50": 8,
+        "hits_at_100": 14
+      },
+      "terminal_djs_only_div": {
+        "hits_at_10": 0,
+        "hits_at_25": 2,
+        "hits_at_50": 3,
+        "hits_at_100": 14
+      },
+      "wo_terminal_djs_div": {
+        "hits_at_10": 3,
+        "hits_at_25": 11,
+        "hits_at_50": 14,
+        "hits_at_100": 14
+      },
+      "wo_entropy_div": {
+        "hits_at_10": 1,
+        "hits_at_25": 3,
+        "hits_at_50": 8,
+        "hits_at_100": 14
+      },
+      "wo_gate_div": {
+        "hits_at_10": 2,
+        "hits_at_25": 3,
+        "hits_at_50": 8,
+        "hits_at_100": 14
+      },
+      "wo_film_likelihood_div": {
+        "hits_at_10": 3,
+        "hits_at_25": 6,
+        "hits_at_50": 9,
+        "hits_at_100": 14
+      },
+      "full_ctraj_no_div_filter": {
+        "hits_at_10": 3,
+        "hits_at_25": 6,
+        "hits_at_50": 9,
+        "hits_at_100": 14
+      },
+      "full_ctraj_with_div_filter": {
+        "hits_at_10": 3,
+        "hits_at_25": 6,
+        "hits_at_50": 9,
+        "hits_at_100": 14
+      }
+    }
+  },
+  "PUM1_828_1176": {
+    "strictly_nested_K10_in_K25": true,
+    "strictly_nested_K25_in_K50": true,
+    "selected_indices_K10": [
+      44,
+      19,
+      72,
+      96,
+      13,
+      24,
+      30,
+      31,
+      87,
+      60
+    ],
+    "selected_indices_K25": [
+      44,
+      19,
+      72,
+      96,
+      13,
+      24,
+      30,
+      31,
+      87,
+      60,
+      64,
+      17,
+      76,
+      71,
+      43,
+      32,
+      4,
+      79,
+      50,
+      82,
+      88,
+      58,
+      37,
+      42,
+      92
+    ],
+    "selected_indices_K50": [
+      44,
+      19,
+      72,
+      96,
+      13,
+      24,
+      30,
+      31,
+      87,
+      60,
+      64,
+      17,
+      76,
+      71,
+      43,
+      32,
+      4,
+      79,
+      50,
+      82,
+      88,
+      58,
+      37,
+      42,
+      92,
+      52,
+      61,
+      12,
+      59,
+      47,
+      69,
+      26,
+      14,
+      78,
+      80,
+      90,
+      98,
+      11,
+      5,
+      39,
+      7,
+      23,
+      28,
+      54,
+      73,
+      2,
+      62,
+      20,
+      91,
+      66
+    ],
+    "hypergeometric_reference": {
+      "K=10": {
+        "observed_hits": 3,
+        "pool_hits_of_100": 24,
+        "hypergeom_p_ge_obs": 0.4467
+      },
+      "K=25": {
+        "observed_hits": 12,
+        "pool_hits_of_100": 24,
+        "hypergeom_p_ge_obs": 0.0021
+      },
+      "K=50": {
+        "observed_hits": 17,
+        "pool_hits_of_100": 24,
+        "hypergeom_p_ge_obs": 0.0169
+      }
+    },
+    "term_ablation_hit_counts": {
+      "unranked_prefix": {
+        "hits_at_10": 1,
+        "hits_at_25": 6,
+        "hits_at_50": 12,
+        "hits_at_100": 24
+      },
+      "terminal_djs_only_div": {
+        "hits_at_10": 1,
+        "hits_at_25": 6,
+        "hits_at_50": 14,
+        "hits_at_100": 24
+      },
+      "wo_terminal_djs_div": {
+        "hits_at_10": 4,
+        "hits_at_25": 13,
+        "hits_at_50": 21,
+        "hits_at_100": 24
+      },
+      "wo_entropy_div": {
+        "hits_at_10": 2,
+        "hits_at_25": 5,
+        "hits_at_50": 17,
+        "hits_at_100": 24
+      },
+      "wo_gate_div": {
+        "hits_at_10": 3,
+        "hits_at_25": 10,
+        "hits_at_50": 19,
+        "hits_at_100": 24
+      },
+      "wo_film_likelihood_div": {
+        "hits_at_10": 3,
+        "hits_at_25": 12,
+        "hits_at_50": 17,
+        "hits_at_100": 24
+      },
+      "full_ctraj_no_div_filter": {
+        "hits_at_10": 3,
+        "hits_at_25": 12,
+        "hits_at_50": 17,
+        "hits_at_100": 24
+      },
+      "full_ctraj_with_div_filter": {
+        "hits_at_10": 3,
+        "hits_at_25": 12,
+        "hits_at_50": 17,
+        "hits_at_100": 24
+      }
+    }
+  },
+  "PUM2_706_1059": {
+    "strictly_nested_K10_in_K25": true,
+    "strictly_nested_K25_in_K50": true,
+    "selected_indices_K10": [
+      45,
+      19,
+      72,
+      17,
+      31,
+      26,
+      30,
+      37,
+      76,
+      51
+    ],
+    "selected_indices_K25": [
+      45,
+      19,
+      72,
+      17,
+      31,
+      26,
+      30,
+      37,
+      76,
+      51,
+      60,
+      27,
+      25,
+      88,
+      84,
+      55,
+      79,
+      24,
+      14,
+      54,
+      41,
+      6,
+      90,
+      96,
+      92
+    ],
+    "selected_indices_K50": [
+      45,
+      19,
+      72,
+      17,
+      31,
+      26,
+      30,
+      37,
+      76,
+      51,
+      60,
+      27,
+      25,
+      88,
+      84,
+      55,
+      79,
+      24,
+      14,
+      54,
+      41,
+      6,
+      90,
+      96,
+      92,
+      39,
+      94,
+      7,
+      95,
+      70,
+      20,
+      11,
+      93,
+      32,
+      58,
+      15,
+      4,
+      85,
+      18,
+      34,
+      44,
+      80,
+      21,
+      42,
+      62,
+      28,
+      43,
+      53,
+      77,
+      0
+    ],
+    "hypergeometric_reference": {
+      "K=10": {
+        "observed_hits": 9,
+        "pool_hits_of_100": 55,
+        "hypergeom_p_ge_obs": 0.0182
+      },
+      "K=25": {
+        "observed_hits": 21,
+        "pool_hits_of_100": 55,
+        "hypergeom_p_ge_obs": 0.0006
+      },
+      "K=50": {
+        "observed_hits": 36,
+        "pool_hits_of_100": 55,
+        "hypergeom_p_ge_obs": 0.0006
+      }
+    },
+    "term_ablation_hit_counts": {
+      "unranked_prefix": {
+        "hits_at_10": 5,
+        "hits_at_25": 10,
+        "hits_at_50": 28,
+        "hits_at_100": 55
+      },
+      "terminal_djs_only_div": {
+        "hits_at_10": 3,
+        "hits_at_25": 8,
+        "hits_at_50": 21,
+        "hits_at_100": 55
+      },
+      "wo_terminal_djs_div": {
+        "hits_at_10": 10,
+        "hits_at_25": 23,
+        "hits_at_50": 41,
+        "hits_at_100": 55
+      },
+      "wo_entropy_div": {
+        "hits_at_10": 6,
+        "hits_at_25": 15,
+        "hits_at_50": 28,
+        "hits_at_100": 55
+      },
+      "wo_gate_div": {
+        "hits_at_10": 8,
+        "hits_at_25": 18,
+        "hits_at_50": 32,
+        "hits_at_100": 55
+      },
+      "wo_film_likelihood_div": {
+        "hits_at_10": 9,
+        "hits_at_25": 21,
+        "hits_at_50": 36,
+        "hits_at_100": 55
+      },
+      "full_ctraj_no_div_filter": {
+        "hits_at_10": 9,
+        "hits_at_25": 21,
+        "hits_at_50": 36,
+        "hits_at_100": 55
+      },
+      "full_ctraj_with_div_filter": {
+        "hits_at_10": 9,
+        "hits_at_25": 21,
+        "hits_at_50": 36,
+        "hits_at_100": 55
+      }
+    }
+  },
+  "PUM1_MUT3_1": {
+    "strictly_nested_K10_in_K25": true,
+    "strictly_nested_K25_in_K50": true,
+    "selected_indices_K10": [
+      44,
+      19,
+      72,
+      96,
+      13,
+      24,
+      30,
+      31,
+      87,
+      60
+    ],
+    "selected_indices_K25": [
+      44,
+      19,
+      72,
+      96,
+      13,
+      24,
+      30,
+      31,
+      87,
+      60,
+      64,
+      17,
+      76,
+      71,
+      43,
+      32,
+      4,
+      79,
+      50,
+      82,
+      88,
+      58,
+      37,
+      42,
+      92
+    ],
+    "selected_indices_K50": [
+      44,
+      19,
+      72,
+      96,
+      13,
+      24,
+      30,
+      31,
+      87,
+      60,
+      64,
+      17,
+      76,
+      71,
+      43,
+      32,
+      4,
+      79,
+      50,
+      82,
+      88,
+      58,
+      37,
+      42,
+      92,
+      52,
+      61,
+      12,
+      59,
+      47,
+      69,
+      26,
+      14,
+      78,
+      80,
+      90,
+      98,
+      11,
+      5,
+      39,
+      7,
+      23,
+      28,
+      54,
+      73,
+      2,
+      62,
+      20,
+      91,
+      66
+    ],
+    "hypergeometric_reference": {
+      "K=10": {
+        "observed_hits": 6,
+        "pool_hits_of_100": 14,
+        "hypergeom_p_ge_obs": 0.0004
+      },
+      "K=25": {
+        "observed_hits": 12,
+        "pool_hits_of_100": 14,
+        "hypergeom_p_ge_obs": 0.0
+      },
+      "K=50": {
+        "observed_hits": 13,
+        "pool_hits_of_100": 14,
+        "hypergeom_p_ge_obs": 0.0004
+      }
+    },
+    "term_ablation_hit_counts": {
+      "unranked_prefix": {
+        "hits_at_10": 1,
+        "hits_at_25": 5,
+        "hits_at_50": 10,
+        "hits_at_100": 14
+      },
+      "terminal_djs_only_div": {
+        "hits_at_10": 1,
+        "hits_at_25": 2,
+        "hits_at_50": 6,
+        "hits_at_100": 14
+      },
+      "wo_terminal_djs_div": {
+        "hits_at_10": 7,
+        "hits_at_25": 12,
+        "hits_at_50": 14,
+        "hits_at_100": 14
+      },
+      "wo_entropy_div": {
+        "hits_at_10": 4,
+        "hits_at_25": 7,
+        "hits_at_50": 12,
+        "hits_at_100": 14
+      },
+      "wo_gate_div": {
+        "hits_at_10": 5,
+        "hits_at_25": 11,
+        "hits_at_50": 13,
+        "hits_at_100": 14
+      },
+      "wo_film_likelihood_div": {
+        "hits_at_10": 6,
+        "hits_at_25": 12,
+        "hits_at_50": 13,
+        "hits_at_100": 14
+      },
+      "full_ctraj_no_div_filter": {
+        "hits_at_10": 6,
+        "hits_at_25": 12,
+        "hits_at_50": 13,
+        "hits_at_100": 14
+      },
+      "full_ctraj_with_div_filter": {
+        "hits_at_10": 6,
+        "hits_at_25": 12,
+        "hits_at_50": 13,
+        "hits_at_100": 14
+      }
+    }
+  },
+  "NELFE_70nt": {
+    "strictly_nested_K10_in_K25": true,
+    "strictly_nested_K25_in_K50": true,
+    "selected_indices_K10": [
+      98,
+      93,
+      70,
+      55,
+      71,
+      83,
+      24,
+      81,
+      46,
+      86
+    ],
+    "selected_indices_K25": [
+      98,
+      93,
+      70,
+      55,
+      71,
+      83,
+      24,
+      81,
+      46,
+      86,
+      90,
+      11,
+      9,
+      15,
+      34,
+      77,
+      79,
+      69,
+      59,
+      63,
+      33,
+      97,
+      96,
+      17,
+      52
+    ],
+    "selected_indices_K50": [
+      98,
+      93,
+      70,
+      55,
+      71,
+      83,
+      24,
+      81,
+      46,
+      86,
+      90,
+      11,
+      9,
+      15,
+      34,
+      77,
+      79,
+      69,
+      59,
+      63,
+      33,
+      97,
+      96,
+      17,
+      52,
+      28,
+      84,
+      30,
+      80,
+      29,
+      36,
+      16,
+      0,
+      95,
+      38,
+      56,
+      89,
+      8,
+      57,
+      45,
+      64,
+      60,
+      44,
+      99,
+      54,
+      73,
+      87,
+      19,
+      66,
+      74
+    ],
+    "hypergeometric_reference": {
+      "K=10": {
+        "observed_hits": 0,
+        "pool_hits_of_100": 7,
+        "hypergeom_p_ge_obs": 1.0
+      },
+      "K=25": {
+        "observed_hits": 2,
+        "pool_hits_of_100": 7,
+        "hypergeom_p_ge_obs": 0.5615
+      },
+      "K=50": {
+        "observed_hits": 5,
+        "pool_hits_of_100": 7,
+        "hypergeom_p_ge_obs": 0.218
+      }
+    },
+    "term_ablation_hit_counts": {
+      "unranked_prefix": {
+        "hits_at_10": 0,
+        "hits_at_25": 2,
+        "hits_at_50": 2,
+        "hits_at_100": 7
+      },
+      "terminal_djs_only_div": {
+        "hits_at_10": 0,
+        "hits_at_25": 1,
+        "hits_at_50": 1,
+        "hits_at_100": 7
+      },
+      "wo_terminal_djs_div": {
+        "hits_at_10": 0,
+        "hits_at_25": 3,
+        "hits_at_50": 5,
+        "hits_at_100": 7
+      },
+      "wo_entropy_div": {
+        "hits_at_10": 0,
+        "hits_at_25": 3,
+        "hits_at_50": 4,
+        "hits_at_100": 7
+      },
+      "wo_gate_div": {
+        "hits_at_10": 0,
+        "hits_at_25": 1,
+        "hits_at_50": 5,
+        "hits_at_100": 7
+      },
+      "wo_film_likelihood_div": {
+        "hits_at_10": 0,
+        "hits_at_25": 0,
+        "hits_at_50": 1,
+        "hits_at_100": 7
+      },
+      "full_ctraj_no_div_filter": {
+        "hits_at_10": 0,
+        "hits_at_25": 2,
+        "hits_at_50": 5,
+        "hits_at_100": 7
+      },
+      "full_ctraj_with_div_filter": {
+        "hits_at_10": 0,
+        "hits_at_25": 2,
+        "hits_at_50": 5,
+        "hits_at_100": 7
+      }
+    }
+  }
+}
