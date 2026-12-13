@@ -102,7 +102,7 @@ Across all 82 non-`PUF4` training constructs in `PanStruct-83`, global Needleman
 | Construct ID | Species | UniProt Accession (Boundaries) | Generalization Tier | Primary Assay Source |
 |---|---|---|---|---|
 | `ELAVL1_HuR` | *Homo sapiens* | `Q15717` (`1–326`, 325 aa) | Seen RBP | Ray *et al.* (2013) RNAcompete |
-| `SRSF1` | *Homo sapiens* | `Q07955` (isoform ASF-1, 202 aa) | Seen RBP | Ray *et al.* (2013) RNAcompete |
+| `SRSF1` | *Homo sapiens* | `Q07955` (`1–202` RRM1+RRM2, 202 aa) | Seen RBP | Ray *et al.* (2013) RNAcompete |
 | `PUF4_537_888` | *Saccharomyces cerevisiae* | `P25339` (`537–888`, 352 aa) | Seen RBP (sole training PUF) | Jarmoskaite *et al.* (2019) RNA-MaP |
 | `PUM1_828_1176` | *Homo sapiens* | `Q14671-2` (`828–1162`, 335 aa) | Within-Family PUF Homolog Transfer | Jarmoskaite *et al.* (2019) RNA-MaP |
 | `PUM2_706_1059` | *Homo sapiens* | `Q8TB72` (`706–1059`, 354 aa) | Within-Family PUF Homolog Transfer | Jarmoskaite *et al.* (2019) RNA-MaP |
