@@ -1,0 +1,413 @@
+{
+  "timestamp_utc": "2026-12-23T10:26:01.661413+00:00",
+  "pnu141_free_disk_gb": 36.01,
+  "row_counts": {
+    "multibase_draft_profile_rows": 340,
+    "pdb_3d_complexes": 40,
+    "rmdb_dms_shape_datasets": 18
+  },
+  "step2b_multibase": {
+    "timestamp_utc": "2026-12-23T10:25:46.945743+00:00",
+    "elapsed_sec": 708.51,
+    "pnu141_free_disk_gb": 36.01,
+    "n_targets": 68,
+    "total_raw_drafts_generated": 27200,
+    "native_length_distribution": {
+      "20": 38,
+      "25": 3,
+      "38": 24,
+      "40": 1,
+      "55": 1,
+      "70": 1
+    },
+    "draft_archive_mb": 0.67,
+    "overall_by_pool": {
+      "Base-1": {
+        "n_targets": 68,
+        "mean_unique_seqs": 100.0,
+        "mean_raw_top10_hit_rate": 0.1132,
+        "mean_pool100_hit_rate": 0.1396,
+        "mean_oracle_ceiling_top10_hit_rate": 0.6309,
+        "mean_p_cal_top10": 0.1267,
+        "mean_emp_comp_pass_rate": 0.8822,
+        "mean_vienna_mfe_kcal": -6.1992,
+        "mean_paired_frac": 0.4156,
+        "mean_hairpin_frac": 0.8765,
+        "mean_struct_bin_coverage": 0.9154,
+        "mean_intra_pool_edit_diversity": 0.7258
+      },
+      "Base-2": {
+        "n_targets": 68,
+        "mean_unique_seqs": 81.13,
+        "mean_raw_top10_hit_rate": 0.1132,
+        "mean_pool100_hit_rate": 0.1176,
+        "mean_oracle_ceiling_top10_hit_rate": 0.3824,
+        "mean_p_cal_top10": 0.1229,
+        "mean_emp_comp_pass_rate": 0.1231,
+        "mean_vienna_mfe_kcal": -1.7913,
+        "mean_paired_frac": 0.1794,
+        "mean_hairpin_frac": 0.3629,
+        "mean_struct_bin_coverage": 0.9338,
+        "mean_intra_pool_edit_diversity": 0.4131
+      },
+      "Base-3": {
+        "n_targets": 68,
+        "mean_unique_seqs": 100.0,
+        "mean_raw_top10_hit_rate": 0.0809,
+        "mean_pool100_hit_rate": 0.0637,
+        "mean_oracle_ceiling_top10_hit_rate": 0.5456,
+        "mean_p_cal_top10": 0.0925,
+        "mean_emp_comp_pass_rate": 0.9738,
+        "mean_vienna_mfe_kcal": -9.7897,
+        "mean_paired_frac": 0.5481,
+        "mean_hairpin_frac": 0.9922,
+        "mean_struct_bin_coverage": 0.8346,
+        "mean_intra_pool_edit_diversity": 0.7476
+      },
+      "Base-4": {
+        "n_targets": 68,
+        "mean_unique_seqs": 100.0,
+        "mean_raw_top10_hit_rate": 0.0941,
+        "mean_pool100_hit_rate": 0.0788,
+        "mean_oracle_ceiling_top10_hit_rate": 0.5647,
+        "mean_p_cal_top10": 0.1046,
+        "mean_emp_comp_pass_rate": 0.9841,
+        "mean_vienna_mfe_kcal": -5.603,
+        "mean_paired_frac": 0.4079,
+        "mean_hairpin_frac": 0.8753,
+        "mean_struct_bin_coverage": 0.9118,
+        "mean_intra_pool_edit_diversity": 0.7393
+      },
+      "MultiBase-100": {
+        "n_targets": 68,
+        "mean_unique_seqs": 100.0,
+        "mean_raw_top10_hit_rate": 0.125,
+        "mean_pool100_hit_rate": 0.1021,
+        "mean_oracle_ceiling_top10_hit_rate": 0.6868,
+        "mean_p_cal_top10": 0.1288,
+        "mean_emp_comp_pass_rate": 0.7175,
+        "mean_vienna_mfe_kcal": -6.1599,
+        "mean_paired_frac": 0.3932,
+        "mean_hairpin_frac": 0.7616,
+        "mean_struct_bin_coverage": 1.0,
+        "mean_intra_pool_edit_diversity": 0.7307
+      }
+    },
+    "by_tier_and_pool": {
+      "Eval_Tier1_Seen": {
+        "Base-1": {
+          "n_targets": 16,
+          "raw_top10_hit": 0.1937,
+          "pool100_hit": 0.1938,
+          "oracle_top10_ceiling": 0.7312,
+          "hairpin_frac": 0.9163,
+          "struct_bin_cov": 0.8906
+        },
+        "Base-2": {
+          "n_targets": 16,
+          "raw_top10_hit": 0.0563,
+          "pool100_hit": 0.0756,
+          "oracle_top10_ceiling": 0.4375,
+          "hairpin_frac": 0.5275,
+          "struct_bin_cov": 0.9688
+        },
+        "Base-3": {
+          "n_targets": 16,
+          "raw_top10_hit": 0.0813,
+          "pool100_hit": 0.0638,
+          "oracle_top10_ceiling": 0.5875,
+          "hairpin_frac": 0.9975,
+          "struct_bin_cov": 0.7812
+        },
+        "Base-4": {
+          "n_targets": 16,
+          "raw_top10_hit": 0.0312,
+          "pool100_hit": 0.0675,
+          "oracle_top10_ceiling": 0.6,
+          "hairpin_frac": 0.9331,
+          "struct_bin_cov": 0.875
+        },
+        "MultiBase-100": {
+          "n_targets": 16,
+          "raw_top10_hit": 0.125,
+          "pool100_hit": 0.1019,
+          "oracle_top10_ceiling": 0.6562,
+          "hairpin_frac": 0.8275,
+          "struct_bin_cov": 1.0
+        }
+      },
+      "Eval_Tier2A": {
+        "Base-1": {
+          "n_targets": 27,
+          "raw_top10_hit": 0.0778,
+          "pool100_hit": 0.0752,
+          "oracle_top10_ceiling": 0.5037,
+          "hairpin_frac": 0.8922,
+          "struct_bin_cov": 0.9074
+        },
+        "Base-2": {
+          "n_targets": 27,
+          "raw_top10_hit": 0.137,
+          "pool100_hit": 0.1348,
+          "oracle_top10_ceiling": 0.4519,
+          "hairpin_frac": 0.4081,
+          "struct_bin_cov": 0.9074
+        },
+        "Base-3": {
+          "n_targets": 27,
+          "raw_top10_hit": 0.0704,
+          "pool100_hit": 0.0533,
+          "oracle_top10_ceiling": 0.4926,
+          "hairpin_frac": 0.993,
+          "struct_bin_cov": 0.8241
+        },
+        "Base-4": {
+          "n_targets": 27,
+          "raw_top10_hit": 0.1074,
+          "pool100_hit": 0.0733,
+          "oracle_top10_ceiling": 0.537,
+          "hairpin_frac": 0.8856,
+          "struct_bin_cov": 0.9074
+        },
+        "MultiBase-100": {
+          "n_targets": 27,
+          "raw_top10_hit": 0.1185,
+          "pool100_hit": 0.0896,
+          "oracle_top10_ceiling": 0.6148,
+          "hairpin_frac": 0.7748,
+          "struct_bin_cov": 1.0
+        }
+      },
+      "Eval_Tier2B_CrossAssay": {
+        "Base-1": {
+          "n_targets": 3,
+          "raw_top10_hit": 0.2,
+          "pool100_hit": 0.24,
+          "oracle_top10_ceiling": 1.0,
+          "hairpin_frac": 0.7433,
+          "struct_bin_cov": 0.9167
+        },
+        "Base-2": {
+          "n_targets": 3,
+          "raw_top10_hit": 0.0,
+          "pool100_hit": 0.0067,
+          "oracle_top10_ceiling": 0.0667,
+          "hairpin_frac": 0.1533,
+          "struct_bin_cov": 0.9167
+        },
+        "Base-3": {
+          "n_targets": 3,
+          "raw_top10_hit": 0.1,
+          "pool100_hit": 0.0733,
+          "oracle_top10_ceiling": 0.5667,
+          "hairpin_frac": 0.9833,
+          "struct_bin_cov": 0.9167
+        },
+        "Base-4": {
+          "n_targets": 3,
+          "raw_top10_hit": 0.0,
+          "pool100_hit": 0.0633,
+          "oracle_top10_ceiling": 0.5,
+          "hairpin_frac": 0.8067,
+          "struct_bin_cov": 0.9167
+        },
+        "MultiBase-100": {
+          "n_targets": 3,
+          "raw_top10_hit": 0.1667,
+          "pool100_hit": 0.0967,
+          "oracle_top10_ceiling": 0.8667,
+          "hairpin_frac": 0.69,
+          "struct_bin_cov": 1.0
+        }
+      },
+      "Eval_Tier3": {
+        "Base-1": {
+          "n_targets": 22,
+          "raw_top10_hit": 0.0864,
+          "pool100_hit": 0.1655,
+          "oracle_top10_ceiling": 0.6636,
+          "hairpin_frac": 0.8464,
+          "struct_bin_cov": 0.9432
+        },
+        "Base-2": {
+          "n_targets": 22,
+          "raw_top10_hit": 0.1409,
+          "pool100_hit": 0.1423,
+          "oracle_top10_ceiling": 0.3,
+          "hairpin_frac": 0.2164,
+          "struct_bin_cov": 0.9432
+        },
+        "Base-3": {
+          "n_targets": 22,
+          "raw_top10_hit": 0.0909,
+          "pool100_hit": 0.075,
+          "oracle_top10_ceiling": 0.5773,
+          "hairpin_frac": 0.9886,
+          "struct_bin_cov": 0.875
+        },
+        "Base-4": {
+          "n_targets": 22,
+          "raw_top10_hit": 0.1364,
+          "pool100_hit": 0.0959,
+          "oracle_top10_ceiling": 0.5818,
+          "hairpin_frac": 0.83,
+          "struct_bin_cov": 0.9432
+        },
+        "MultiBase-100": {
+          "n_targets": 22,
+          "raw_top10_hit": 0.1273,
+          "pool100_hit": 0.1182,
+          "oracle_top10_ceiling": 0.7727,
+          "hairpin_frac": 0.7073,
+          "struct_bin_cov": 1.0
+        }
+      }
+    },
+    "nelfe_70nt_basin_trap_diagnostic": {
+      "Base-1": {
+        "raw_top10_hit": 0.0,
+        "pool100_hit": 0.0,
+        "oracle_top10_ceiling": 0.0,
+        "mfe_kcal": -23.8302,
+        "paired_frac": 0.5671,
+        "hairpin_frac": 1.0
+      },
+      "Base-2": {
+        "raw_top10_hit": 0.0,
+        "pool100_hit": 0.0,
+        "oracle_top10_ceiling": 0.0,
+        "mfe_kcal": -13.9557,
+        "paired_frac": 0.5974,
+        "hairpin_frac": 0.96
+      },
+      "Base-3": {
+        "raw_top10_hit": 0.0,
+        "pool100_hit": 0.0,
+        "oracle_top10_ceiling": 0.0,
+        "mfe_kcal": -24.7142,
+        "paired_frac": 0.5797,
+        "hairpin_frac": 1.0
+      },
+      "Base-4": {
+        "raw_top10_hit": 0.0,
+        "pool100_hit": 0.0,
+        "oracle_top10_ceiling": 0.0,
+        "mfe_kcal": -22.0546,
+        "paired_frac": 0.5711,
+        "hairpin_frac": 1.0
+      },
+      "MultiBase-100": {
+        "raw_top10_hit": 0.0,
+        "pool100_hit": 0.0,
+        "oracle_top10_ceiling": 0.0,
+        "mfe_kcal": -21.1519,
+        "paired_frac": 0.5826,
+        "hairpin_frac": 0.99
+      }
+    },
+    "cross_base_mean_nn_hamming_matrix": {
+      "order": [
+        "Base-1",
+        "Base-2",
+        "Base-3",
+        "Base-4"
+      ],
+      "matrix": [
+        [
+          0.4716,
+          0.5916,
+          0.5179,
+          0.5251
+        ],
+        [
+          0.544,
+          0.1682,
+          0.5236,
+          0.5652
+        ],
+        [
+          0.5237,
+          0.5884,
+          0.5163,
+          0.5275
+        ],
+        [
+          0.5239,
+          0.597,
+          0.5225,
+          0.355
+        ]
+      ]
+    }
+  },
+  "step2c_mechanistic_validation": {
+    "timestamp_utc": "2026-12-23T10:23:05.614681+00:00",
+    "elapsed_sec": 151.22,
+    "pnu141_free_disk_gb": 36.01,
+    "pdb_3d_validation": {
+      "n_complexes": 40,
+      "mean_rna_interface_auroc": 0.5088,
+      "mean_rna_interface_top5_auroc": 0.5098,
+      "mean_rna_centrality_baseline_auroc": 0.674,
+      "wilcoxon_p_rna_gt_0.5": 0.2364,
+      "mean_prot_pocket_auroc": 0.4738,
+      "wilcoxon_p_prot_gt_0.5": 0.9984,
+      "mean_pairwise_contact_auroc": 0.4875,
+      "wilcoxon_p_pair_gt_0.5": 0.7577,
+      "n_structured_intra_complexes": 28,
+      "mean_rna_intra_3d_auroc": 0.5232,
+      "wilcoxon_p_intra_gt_0.5": 0.1812,
+      "mean_djs_contact_mut": 0.002695,
+      "mean_djs_noncontact_mut": 0.002535,
+      "djs_contact_gt_noncontact_wilcoxon_p": 0.1806,
+      "verdicts": {
+        "rna_interface_above_chance": false,
+        "pairwise_contact_above_chance": false,
+        "rna_intra_3d_above_chance": false,
+        "contact_mut_induces_larger_djs": false
+      }
+    },
+    "rmdb_dms_shape_validation": {
+      "n_datasets": 18,
+      "n_with_m2_mutants": 7,
+      "mean_wt_unpaired_rho_attn": -0.0312,
+      "mean_wt_unpaired_rho_fused": 0.3312,
+      "mean_wt_high_vs_low_auroc_attn": 0.4735,
+      "mean_wt_high_vs_low_auroc_fused": 0.7075,
+      "mean_m2_delta_rho": -0.0245,
+      "mean_m2_burst_auroc": 0.4894,
+      "csde1_entries": [
+        {
+          "rdat_name": "CSDE1_DMS_0000",
+          "len_rna": 197,
+          "n_valid_wt_nt": 153,
+          "has_ref_struct": 0,
+          "wt_unpaired_rho_attn": 0.0971,
+          "wt_unpaired_rho_vienna": 0.3312,
+          "wt_unpaired_rho_fused": 0.33,
+          "wt_high_vs_low_auroc_attn": 0.559,
+          "wt_high_vs_low_auroc_fused": 0.7443,
+          "ref_struct_unpaired_auroc_attn": "",
+          "m2_n_mutants_eval": 24,
+          "m2_mean_delta_rho": 0.1496,
+          "m2_mean_burst_auroc": 0.61
+        },
+        {
+          "rdat_name": "CSDE1_DMS_0001",
+          "len_rna": 197,
+          "n_valid_wt_nt": 140,
+          "has_ref_struct": 0,
+          "wt_unpaired_rho_attn": -0.0583,
+          "wt_unpaired_rho_vienna": 0.3158,
+          "wt_unpaired_rho_fused": 0.3134,
+          "wt_high_vs_low_auroc_attn": 0.4367,
+          "wt_high_vs_low_auroc_fused": 0.6923,
+          "ref_struct_unpaired_auroc_attn": "",
+          "m2_n_mutants_eval": 24,
+          "m2_mean_delta_rho": 0.1368,
+          "m2_mean_burst_auroc": 0.6
+        }
+      ]
+    }
+  }
+}

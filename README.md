@@ -23,7 +23,7 @@ Original software source code (`src/recast_rna/`, `scripts/`, `tests/`, `pyproje
 ReCAST-RNA/
 ├── LICENSE                              # Official verbatim Apache License 2.0 text
 ├── NOTICE                               # Upstream model (CC BY-NC-SA 2.0, ESMC/Cambrian) & dataset notices
-├── CITATION.cff                         # BibTeX / GitHub citation metadata (v1.0.4)
+├── CITATION.cff                         # BibTeX / GitHub citation metadata (v2.0.0)
 ├── pyproject.toml                       # Python package & `recast-rna` CLI definition
 ├── environment.yml                      # Reproducible Conda / pip environment lock
 ├── .github/workflows/ci.yml             # Automated CPU unit tests & strict audit table verification
@@ -116,3 +116,9 @@ Across all 82 non-`PUF4` training datasets in `PanStruct-83` (83 construct/assay
 ## 5. Citation
 
 If you build upon `ReCAST-RNA`, please cite our manuscript (see [`CITATION.cff`](CITATION.cff)).
+
+---
+
+## Release `v2.0.0`: Large-Scale `PanRBP-300` & Multi-Generator Expansion
+
+Version `v2.0.0` adds the full 388-assay / 299-RBP `PanRBP-300` benchmark (68 pre-qualified 3-seed evaluation constructs across 8 held-out Pfam clans, plus 7 isolated `Selection_Cal` constructs), 4-generator universal refinement (`RNAtranslator`, `ProRB` de novo MLM, `StructRFM` + `ViennaRNA 2.8.0`, `AptaTrans` MCTS), thermodynamic BPP-augmented intramolecular attention, zero-initialized sparse mixture-of-experts (`MoE`) residual adaptation (`src/recast_rna/dg_role_moe.py`), amortized few-shot in-context set conditioning (`src/recast_rna/meta_icl.py`), calibrated expected top-$K$ discovery selection (`src/recast_rna/afk_etd.py`), and complete audit records in `audit_records/panrbp300_trackA/`.

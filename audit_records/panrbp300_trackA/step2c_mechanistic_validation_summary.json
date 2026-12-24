@@ -1,0 +1,70 @@
+{
+  "timestamp_utc": "2026-12-23T10:23:05.614681+00:00",
+  "elapsed_sec": 151.22,
+  "pnu141_free_disk_gb": 36.01,
+  "pdb_3d_validation": {
+    "n_complexes": 40,
+    "mean_rna_interface_auroc": 0.5088,
+    "mean_rna_interface_top5_auroc": 0.5098,
+    "mean_rna_centrality_baseline_auroc": 0.674,
+    "wilcoxon_p_rna_gt_0.5": 0.2364,
+    "mean_prot_pocket_auroc": 0.4738,
+    "wilcoxon_p_prot_gt_0.5": 0.9984,
+    "mean_pairwise_contact_auroc": 0.4875,
+    "wilcoxon_p_pair_gt_0.5": 0.7577,
+    "n_structured_intra_complexes": 28,
+    "mean_rna_intra_3d_auroc": 0.5232,
+    "wilcoxon_p_intra_gt_0.5": 0.1812,
+    "mean_djs_contact_mut": 0.002695,
+    "mean_djs_noncontact_mut": 0.002535,
+    "djs_contact_gt_noncontact_wilcoxon_p": 0.1806,
+    "verdicts": {
+      "rna_interface_above_chance": false,
+      "pairwise_contact_above_chance": false,
+      "rna_intra_3d_above_chance": false,
+      "contact_mut_induces_larger_djs": false
+    }
+  },
+  "rmdb_dms_shape_validation": {
+    "n_datasets": 18,
+    "n_with_m2_mutants": 7,
+    "mean_wt_unpaired_rho_attn": -0.0312,
+    "mean_wt_unpaired_rho_fused": 0.3312,
+    "mean_wt_high_vs_low_auroc_attn": 0.4735,
+    "mean_wt_high_vs_low_auroc_fused": 0.7075,
+    "mean_m2_delta_rho": -0.0245,
+    "mean_m2_burst_auroc": 0.4894,
+    "csde1_entries": [
+      {
+        "rdat_name": "CSDE1_DMS_0000",
+        "len_rna": 197,
+        "n_valid_wt_nt": 153,
+        "has_ref_struct": 0,
+        "wt_unpaired_rho_attn": 0.0971,
+        "wt_unpaired_rho_vienna": 0.3312,
+        "wt_unpaired_rho_fused": 0.33,
+        "wt_high_vs_low_auroc_attn": 0.559,
+        "wt_high_vs_low_auroc_fused": 0.7443,
+        "ref_struct_unpaired_auroc_attn": "",
+        "m2_n_mutants_eval": 24,
+        "m2_mean_delta_rho": 0.1496,
+        "m2_mean_burst_auroc": 0.61
+      },
+      {
+        "rdat_name": "CSDE1_DMS_0001",
+        "len_rna": 197,
+        "n_valid_wt_nt": 140,
+        "has_ref_struct": 0,
+        "wt_unpaired_rho_attn": -0.0583,
+        "wt_unpaired_rho_vienna": 0.3158,
+        "wt_unpaired_rho_fused": 0.3134,
+        "wt_high_vs_low_auroc_attn": 0.4367,
+        "wt_high_vs_low_auroc_fused": 0.6923,
+        "ref_struct_unpaired_auroc_attn": "",
+        "m2_n_mutants_eval": 24,
+        "m2_mean_delta_rho": 0.1368,
+        "m2_mean_burst_auroc": 0.6
+      }
+    ]
+  }
+}

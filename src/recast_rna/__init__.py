@@ -23,6 +23,38 @@ from .structure_coupled_memory import (
     select_pair_linked_remask_positions,
 )
 
+from .dg_role_moe import (
+    CLAN_GROUPS,
+    PLATFORM_NAMES,
+    AssayInvariantDGModule,
+    DenseParamMatchedResidualAdapter,
+    GroupDROTracker,
+    RoleMoEResidualAdapter,
+    TopContactPocketEncoder,
+    ViennaBPPCache,
+    choose_matched_dense_dim,
+    clan_to_idx,
+    compute_vienna_bpp_batch,
+    count_trainable_params,
+    extract_top_contact_pocket_tokens,
+    fuse_intramolecular_attention_with_bpp,
+    platform_to_idx,
+)
+
+from .meta_icl import (
+    AmortizedMetaICLModule,
+    compute_reference_contrast_seq_features,
+    pool_hidden_128,
+)
+from .afk_etd import (
+    AFKCalibratorAndETDSelector,
+    compute_epistemic_pocket_distance,
+    compute_multiplicity_profile_score,
+    rna_to_rnatranslator_str,
+    score_rnatranslator_consensus_batch,
+    strict_biological_comp_gate,
+)
+
 __all__ = [
     "CrossAttentionTrajectoryMemory",
     "TrajectoryStepFeatures",
@@ -51,4 +83,28 @@ __all__ = [
     "compute_stem_pair_mismatch",
     "select_pair_linked_remask_positions",
     "sample_with_pair_coherence",
+    "CLAN_GROUPS",
+    "PLATFORM_NAMES",
+    "AssayInvariantDGModule",
+    "DenseParamMatchedResidualAdapter",
+    "GroupDROTracker",
+    "RoleMoEResidualAdapter",
+    "TopContactPocketEncoder",
+    "ViennaBPPCache",
+    "choose_matched_dense_dim",
+    "clan_to_idx",
+    "compute_vienna_bpp_batch",
+    "count_trainable_params",
+    "extract_top_contact_pocket_tokens",
+    "fuse_intramolecular_attention_with_bpp",
+    "platform_to_idx",
+    "AmortizedMetaICLModule",
+    "compute_reference_contrast_seq_features",
+    "pool_hidden_128",
+    "AFKCalibratorAndETDSelector",
+    "compute_epistemic_pocket_distance",
+    "compute_multiplicity_profile_score",
+    "rna_to_rnatranslator_str",
+    "score_rnatranslator_consensus_batch",
+    "strict_biological_comp_gate",
 ]

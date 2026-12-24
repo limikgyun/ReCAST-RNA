@@ -1,5 +1,5 @@
 ReCAST-RNA: Non-Monotonic Remasking via Cross-Attention and Structural Trajectories
-for Protein-Conditioned RNA Sequence Design
+for Generalizable Protein-Conditioned RNA Sequence Design
 Copyright 2026 Ik-Gyun Lim (Pusan National University)
 
 Original software source code in this repository (`src/recast_rna/`, `scripts/`,
@@ -27,17 +27,25 @@ downloaded model releases:
    EvolutionaryScale/Biohub `ESMC` (Cambrian Open License) release terms
    accompanying the downloaded distribution.
 3. ProRB-Pretrain (Xue et al., Nucleic Acids Research, 2026;
-   https://doi.org/10.1093/nar/gkag870) and RNA-FM (Shen et al. / Chen et al.,
-   2022–2024):
+   https://doi.org/10.1093/nar/gkag870) and RNA-FM (Chen et al., 2022):
    Governed by their respective upstream authors' academic/open-source licenses.
-4. ViennaRNA Package (`viennarna` 2.8.0, Lorenz et al., 2011):
-   Used strictly as an external thermodynamic evaluation tool under the
-   ViennaRNA license.
-5. Public Experimental Binding Datasets:
+4. StructRFM (Zhu et al., Nature, 2026; https://doi.org/10.1038/s41586-026-11210-2)
+   and AptaTrans / Apta-MCTS (Shin et al., BMC Bioinformatics, 2023;
+   https://doi.org/10.1186/s12859-023-05577-6):
+   Used as external draft-generator backbones under their respective upstream
+   academic/open-source repository licenses.
+5. ViennaRNA Package (`viennarna` 2.8.0, Lorenz et al., 2011):
+   Used as an external thermodynamic base-pair probability and folding tool
+   under the ViennaRNA license.
+6. Public Experimental Binding & Probing Datasets:
    - RNAcompete Compendium (Ray et al., 2009; Ray et al., 2013)
+   - ENCODE RBNS Cohort (Dominguez et al., Molecular Cell, 2018)
+   - HTR-SELEX Human RBP Compendium (Jolma et al., Genome Research, 2020)
    - Yeast PUF4 Quantitative RNA-MaP (Sadée et al., Nature Communications, 2022)
    - Human PUM1, PUM2, & PUM1 MUT3-1 (C935N) RNA-MaP (Jarmoskaite et al., 2019;
-     Cheong & Hall, PNAS, 2006; Addgene #73304)
-   - Drosophila NELF-E HiTS-RAP (Tome et al., 2014; Pagano et al., 2014)
+     Cheong & Hall, PNAS, 2006)
+   - Drosophila NELF-E HiTS-RAP (Tome et al., Nature Methods, 2014)
    - RNAffinityDB Quantitative Kd Compendium (Lin et al., Nucleic Acids Research,
      2026; https://doi.org/10.1093/nar/gkag984)
+   - RNA Mapping Database (RMDB; Cordero et al., Bioinformatics, 2012)
+   - Protein Data Bank (PDB) non-viral protein-RNA crystal/cryo-EM complexes

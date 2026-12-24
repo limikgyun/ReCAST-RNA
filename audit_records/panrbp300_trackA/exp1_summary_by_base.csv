@@ -1,0 +1,5 @@
+base,n_targets,raw_hit10_pct,filt_only_hit10_pct,recast_hit10_pct,delta_vs_raw_pp,delta_vs_filt_pp,raw_comp_hit10_pct,recast_comp_hit10_pct,raw_comppass10_pct,recast_comppass10_pct,raw_ece10,recast_ece10,wins_ties_losses_vs_raw,wilcoxon_p_vs_raw,wilcoxon_p_vs_filt
+Base-1,68,11.32,8.24,11.94,0.62,3.71,8.97,9.12,90.74,78.85,0.0432,0.054,33/12/23,0.656522,0.057446
+Base-2,68,11.32,13.53,15.15,3.82,1.62,0.0,6.24,0.0,44.41,0.0308,0.0488,46/12/10,0.001244,0.091152
+Base-3,68,8.09,6.91,12.53,4.44,5.62,7.65,10.09,95.44,78.68,0.0415,0.0547,41/9/18,0.006859,7.7e-05
+Base-4,68,9.41,5.74,12.41,3.0,6.68,8.97,9.59,97.35,75.18,0.0457,0.054,40/9/19,0.075402,0.000109

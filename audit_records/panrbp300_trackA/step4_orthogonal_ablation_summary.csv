@@ -1,0 +1,10 @@
+stage,all68_hit10_pct,all68_comp_hit10_pct,all68_comppass10_pct,tier3_hit10_pct
+Step2_Raw_Base1_RNAtranslator,11.32,8.97,90.74,
+Step2_Raw_MultiBase100_Stratified,12.5,,,
+Step3_Dense3x_MB100_NoAFK,10.68,9.74,,12.91
+Step3_DGRoleMoE3x_MB100_HistOff,7.97,,,
+Step3_DGRoleMoE3x_MB100_HistOn_NoAFK,11.59,8.5,,8.27
+Step3_RoleMoENoDG3x_MB100_NoAFK,11.68,10.32,,11.91
+Step4_DGRoleMoE3x_Epist_AFK_ETD10_k0,10.35,8.59,86.68,9.45
+Step4_RoleMoENoDG3x_Epist_AFK_ETD10_k0,10.09,9.91,98.06,10.09
+Step4_Full_MetaICL_k16_AFK_ETD10,11.22,,,12.73

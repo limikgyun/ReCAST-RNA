@@ -9,8 +9,8 @@ authors:
     affiliation: "Department of Information Convergence Engineering, Pusan National University"
 license: Apache-2.0
 repository-code: "https://github.com/limikgyun/ReCAST-RNA"
-version: "1.0.4"
-date-released: "2026-12-14"
+version: "2.0.0"
+date-released: "2026-12-24"
 keywords:
   - RNA sequence design
   - RNA-binding proteins

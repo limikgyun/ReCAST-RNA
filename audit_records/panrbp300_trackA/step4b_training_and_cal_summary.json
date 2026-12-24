@@ -1,0 +1,120 @@
+{
+  "timestamp_utc": "2026-12-23T14:03:43.024315+00:00",
+  "elapsed_sec": 177.9,
+  "pnu141_free_disk_gb": 35.75,
+  "icl_bank_mb_cleaned": 0.0,
+  "meta_icl_runs": [
+    {
+      "seed": 11,
+      "reused": true
+    },
+    {
+      "seed": 22,
+      "reused": true
+    },
+    {
+      "seed": 33,
+      "reused": true
+    },
+    {
+      "seed": 44,
+      "reused": true
+    },
+    {
+      "seed": 55,
+      "reused": true
+    }
+  ],
+  "selection_cal_constructs": [
+    {
+      "cid": "SRSF9_RBNS",
+      "platform": "ENCODE_RBNS",
+      "val_rho": 0.9658,
+      "d_epist": 0.3765,
+      "y_hit_rate": 0.26
+    },
+    {
+      "cid": "FMR1_RNCMPT00016",
+      "platform": "RNAcompete_2013",
+      "val_rho": 0.6499,
+      "d_epist": 0.5162,
+      "y_hit_rate": 0.47
+    },
+    {
+      "cid": "TARDBP_RNCMPT00076",
+      "platform": "RNAcompete_2013",
+      "val_rho": 0.6719,
+      "d_epist": 0.4499,
+      "y_hit_rate": 0.33
+    },
+    {
+      "cid": "TARDBP_RBNS",
+      "platform": "ENCODE_RBNS",
+      "val_rho": 0.9769,
+      "d_epist": 0.3659,
+      "y_hit_rate": 0.09
+    },
+    {
+      "cid": "SFPQ_RNCMPT00177",
+      "platform": "RNAcompete_2013",
+      "val_rho": 0.5174,
+      "d_epist": 0.5044,
+      "y_hit_rate": 0.02
+    },
+    {
+      "cid": "SFPQ_RBNS",
+      "platform": "ENCODE_RBNS",
+      "val_rho": 0.963,
+      "d_epist": 0.3983,
+      "y_hit_rate": 0.08
+    },
+    {
+      "cid": "SNRPB2_RBNS",
+      "platform": "ENCODE_RBNS",
+      "val_rho": 0.9627,
+      "d_epist": 0.4805,
+      "y_hit_rate": 0.0
+    }
+  ],
+  "afk_calibration_params": {
+    "beta0": -1.4319,
+    "w_feat": [
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.3673,
+      0.05
+    ],
+    "t5_global_mu": 2.066,
+    "t5_global_sd": 1.6114,
+    "lp_global_mu": -3.4674,
+    "lp_global_sd": 1.6912,
+    "w_epist": -0.35,
+    "w_icl": 0.45,
+    "tier_cuts_etd10": [
+      3.2899,
+      2.566,
+      2.2383,
+      1.9164
+    ],
+    "ood_abstain_d_epist": 0.38,
+    "ood_abstain_t5_floor": 3.2304,
+    "cal_ece": 0.0167,
+    "cal_n_samples": 700,
+    "cal_base_hit_rate": 0.1786,
+    "cal_brier": 0.1467,
+    "cal_etd10_min_med_max": [
+      1.852,
+      2.47,
+      3.498
+    ],
+    "cal_t5_top10_q25_med_q75": [
+      3.23,
+      3.848,
+      4.92
+    ]
+  }
+}

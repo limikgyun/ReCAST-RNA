@@ -1,0 +1,33 @@
+{
+  "step2c_pdb_3d_raw_attn_auroc_baseline": 0.5088,
+  "step2c_rmdb_wt_auroc_neural_only": 0.4735,
+  "step2c_rmdb_wt_auroc_vienna_bpp_fused": 0.7075,
+  "all68_mean_mm_pass1": 0.05115,
+  "all68_mean_mm_pass6": 0.03971,
+  "struct_mean_mm_drop": 0.01011,
+  "linear_mean_mm_drop": 0.01346,
+  "router_expert_utilization_all": [
+    0.2098,
+    0.1639,
+    0.1673,
+    0.1345,
+    0.1419,
+    0.1825
+  ],
+  "router_expert_utilization_struct": [
+    0.198,
+    0.1716,
+    0.1682,
+    0.1432,
+    0.1512,
+    0.1677
+  ],
+  "router_expert_utilization_linear": [
+    0.2276,
+    0.1522,
+    0.166,
+    0.1214,
+    0.1279,
+    0.205
+  ]
+}

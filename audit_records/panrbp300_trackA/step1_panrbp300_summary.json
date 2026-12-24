@@ -1,0 +1,119 @@
+{
+  "timestamp_utc": "2026-12-23T01:58:03.479904+00:00",
+  "step1d_elapsed_sec": 209.62,
+  "pnu141_free_disk_gb": 36.27,
+  "approved_gpus_used": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "four_base_generators_ready": [
+    "Base-1",
+    "Base-2",
+    "Base-3",
+    "Base-4"
+  ],
+  "excluded_by_design": [
+    "pfnet/GenerRNA"
+  ],
+  "corpus_summary": {
+    "timestamp_utc": "2026-12-23T01:50:27.458359+00:00",
+    "elapsed_sec": 2.92,
+    "total_catalog_assays": 388,
+    "total_integrated_unique_parent_rbps": 299,
+    "platform_unique_parents": {
+      "ENCODE_RBNS": 111,
+      "HiTS-RAP_Kd": 1,
+      "RNA-MaP_25C": 3,
+      "RNAcompete_2013": 195,
+      "RNAffinityDB_Kd": 24
+    },
+    "train_scale_unique_parent_rbps": {
+      "Scale_1x": 76,
+      "Scale_2x": 152,
+      "Scale_3x": 229
+    },
+    "selection_cal_unique_parents": 8,
+    "candidate_eval_constructs": {
+      "total": 106,
+      "unique_parents": 77,
+      "by_role": {
+        "Eval_Tier2A": 43,
+        "Eval_Tier1_Seen": 30,
+        "Eval_Tier3": 30,
+        "Eval_Tier2B_CrossAssay": 3
+      },
+      "tier3_clans": [
+        "AKAP95_ZnF",
+        "CSD",
+        "NELFE_RD",
+        "ROQ",
+        "RanBP2_ZnF",
+        "S1_PUA_THUMP_EXO",
+        "SAM",
+        "SAP_XRN",
+        "TROVE"
+      ]
+    },
+    "leakage_audit": {
+      "homolog_guard_excluded_count": 11,
+      "max_4mer_aa_jaccard_train_vs_tier3": 0.170274,
+      "shared_clans_train_vs_tier3": [],
+      "exact_probe_overlap_rnacompete_gen_vs_oracle": 0,
+      "exact_read_overlap_rbns_gen_vs_oracle": 0
+    },
+    "within_assay_family_permutations": {
+      "RNAcompete_only": {
+        "n_constructs": 34,
+        "permutations": "7420961227680000"
+      },
+      "ENCODE_RBNS_only": {
+        "n_constructs": 35,
+        "permutations": "10728392691845688940080000000"
+      }
+    }
+  },
+  "qualified_eval_summary": {
+    "total_candidates_tested": 85,
+    "qualified_strict_count": 68,
+    "qualified_total_including_v1_nelfe": 68,
+    "unique_parent_proteins_qualified": 61,
+    "locked_checkpoint_files": 204,
+    "by_role": {
+      "Eval_Tier1_Seen": 16,
+      "Eval_Tier2A": 27,
+      "Eval_Tier3": 22,
+      "Eval_Tier2B_CrossAssay": 3
+    },
+    "by_platform": {
+      "RNAcompete_2013": 24,
+      "RNA-MaP_25C": 4,
+      "HiTS-RAP_Kd": 1,
+      "ENCODE_RBNS": 39
+    },
+    "tier3_heldout_clans_qualified": [
+      "AKAP95_ZnF",
+      "CSD",
+      "NELFE_RD",
+      "ROQ",
+      "RanBP2_ZnF",
+      "S1_PUA_THUMP_EXO",
+      "SAP_XRN",
+      "TROVE"
+    ],
+    "mean_spearman_rho_qualified": 0.8774,
+    "mean_auroc_qualified": 0.9686,
+    "mean_platt_ece_qualified": 0.0219,
+    "within_assay_qualified_family_permutations": {
+      "RNAcompete_Tier23": {
+        "n_constructs": 14,
+        "permutations": "2522520"
+      },
+      "ENCODE_RBNS_Tier23": {
+        "n_constructs": 31,
+        "permutations": "7649477855148441312000000"
+      }
+    }
+  }
+}
