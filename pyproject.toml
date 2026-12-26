@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "recast-rna"
-version = "2.0.0"
-description = "ReCAST-RNA: Non-Monotonic Remasking via Cross-Attention and Structural Trajectories for Protein-Conditioned RNA Sequence Design"
+version = "2.1.0"
+description = "ReCAST-RNA: Non-Monotonic Structural Remasking and Adaptive-n Test-Time Scaling for Generalizable Protein-Conditioned RNA Design"
 readme = "README.md"
 license = {text = "Apache-2.0"}
 requires-python = ">=3.10"

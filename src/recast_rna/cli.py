@@ -136,6 +136,37 @@ def _cmd_verify_audit(args: argparse.Namespace) -> int:
             f"Held-Out PUF (3-construct) HitRate@10: {puf_h10_num}/30 ({100.0 * puf_h10_num / 30.0:.1f}%) | "
             f"Held-Out WT PUF (PUM1+PUM2) HitRate@10: {puf_wt2_h10_num}/20 ({100.0 * puf_wt2_h10_num / 20.0:.1f}%)\n"
         )
+
+    # Optional v2.1.0 Track B Adaptive-n summary parity check
+    an_json = _repo_root() / "audit_records" / "panrbp300_trackB_adaptive_n" / "adaptive_n_master_summary.json"
+    if an_json.exists():
+        an_data = json.loads(an_json.read_text(encoding="utf-8-sig"))
+        cs = an_data.get("cohort_summary", {})
+        mb100 = cs.get("Adaptive_TwoLevel_MB100_n16", {}).get("All_68", {})
+        naive = cs.get("Naive_Overwrite_MB100_n16", {}).get("All_68", {})
+        mb400 = cs.get("TestTimeScaled_MB400_n16", {}).get("All_68", {})
+        if an_data.get("n_targets") != 68:
+            print(f"[ERROR] Adaptive-n n_targets mismatch: {an_data.get('n_targets')}", file=sys.stderr)
+            return 1
+        print("========================================================================================")
+        print(" ReCAST-RNA v2.1.0 PanRBP-300 Adaptive-n Test-Time Scaling Audit Summary (68 Targets)")
+        print("========================================================================================")
+        print(
+            f"  Naive Overwrite (MB-100, n=16)  | CompHit@10={naive.get('comp_hit10_pct'):5.2f}% | "
+            f"Pass@10={naive.get('pass10_pct'):5.2f}% | CompPass@10={naive.get('comp_pass10_pct'):5.2f}% | "
+            f"MeanNFE={naive.get('mean_nfe_used'):.2f}"
+        )
+        print(
+            f"  Adaptive-n 2-Lvl (MB-100, n=16) | CompHit@10={mb100.get('comp_hit10_pct'):5.2f}% | "
+            f"Pass@10={mb100.get('pass10_pct'):5.2f}% | CompPass@10={mb100.get('comp_pass10_pct'):5.2f}% | "
+            f"MeanNFE={mb100.get('mean_nfe_used'):.2f}"
+        )
+        print(
+            f"  Adaptive-n Scaled (MB-400, K=96)| CompHit@96={mb400.get('comp_hit96_pct'):5.2f}% | "
+            f"Pass@96={mb400.get('pass96_pct'):5.2f}% | TierA@10={mb400.get('tier_a_pass10_pct'):5.2f}% | "
+            f"MeanNFE={mb400.get('mean_nfe_used'):.2f}"
+        )
+        print("")
     return 0
 
 

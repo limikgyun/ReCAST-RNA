@@ -23,7 +23,7 @@ Original software source code (`src/recast_rna/`, `scripts/`, `tests/`, `pyproje
 ReCAST-RNA/
 ├── LICENSE                              # Official verbatim Apache License 2.0 text
 ├── NOTICE                               # Upstream model (CC BY-NC-SA 2.0, ESMC/Cambrian) & dataset notices
-├── CITATION.cff                         # BibTeX / GitHub citation metadata (v2.0.0)
+├── CITATION.cff                         # BibTeX / GitHub citation metadata (v2.1.0)
 ├── pyproject.toml                       # Python package & `recast-rna` CLI definition
 ├── environment.yml                      # Reproducible Conda / pip environment lock
 ├── .github/workflows/ci.yml             # Automated CPU unit tests & strict audit table verification
@@ -42,11 +42,13 @@ ReCAST-RNA/
 │   ├── multiseed_uncertainty_decomposition.json
 │   ├── prior_remasking_p2_codr_head2head.json
 │   ├── computational_cost_and_vram_profile.json
-│   └── remediation_deep_audits.json
+│   ├── remediation_deep_audits.json
+│   └── panrbp300_trackB_adaptive_n/     # v2.1.0 Adaptive-n 3-seed 68-target audit ledger
 ├── examples/
 │   ├── PUM2_human_Q8TB72.fasta          # Held-out human Pumilio homolog 2 (Q8TB72, 706-1059)
 │   └── NELFE_drosophila_P92204.fasta    # Held-out Drosophila NELF-E (Swiss-Prot P92204, 1-280)
 ├── src/recast_rna/                      # Core algorithmic package
+│   ├── adaptive_n_scaling.py            # v2.1.0 Adaptive-n two-level test-time scaling & K=10/96 portfolio
 │   ├── cli.py                           # `recast-rna` CLI (`verify-audit`, `setup`, `design`)
 │   ├── trajectory_memory.py             # Post-commit reference & EMA cross-attention drift memory
 │   ├── structure_coupled_memory.py      # Cross/self-attention memory & regime-adaptive structural remasking
@@ -122,3 +124,29 @@ If you build upon `ReCAST-RNA`, please cite our manuscript (see [`CITATION.cff`]
 ## Release `v2.0.0`: Large-Scale `PanRBP-300` & Multi-Generator Expansion
 
 Version `v2.0.0` adds the full 388-assay / 299-RBP `PanRBP-300` benchmark (68 pre-qualified 3-seed evaluation constructs across 8 held-out Pfam clans, plus 7 isolated `Selection_Cal` constructs), 4-generator universal refinement (`RNAtranslator`, `ProRB` de novo MLM, `StructRFM` + `ViennaRNA 2.8.0`, `AptaTrans` MCTS), thermodynamic BPP-augmented intramolecular attention, zero-initialized sparse mixture-of-experts (`MoE`) residual adaptation (`src/recast_rna/dg_role_moe.py`), amortized few-shot in-context set conditioning (`src/recast_rna/meta_icl.py`), calibrated expected top-$K$ discovery selection (`src/recast_rna/afk_etd.py`), and complete audit records in `audit_records/panrbp300_trackA/`.
+
+---
+
+## Release `v2.1.0`: Adaptive-$n$ Two-Level Test-Time Scaling & Dual Wet-Lab Operating Points
+
+Version `v2.1.0` matches the locked `bioRxiv` preprint (`BIORXIV/2026/773502`) and *Bioinformatics* submission package verbatim. It introduces **predictor-free Adaptive-$n$ two-level test-time scaling** (`src/recast_rna/adaptive_n_scaling.py`, `tests/test_adaptive_n_scaling.py`) over the `PanRBP-300` multi-generator ensemble (`68` pre-qualified 3-seed targets, `204` paired runs):
+
+- **Level 1 — Adaptive-$n$ Refinement ($n \le 16$)**: Clamps elapsed commit lag ($\tau \le 5$), evaluates internal thermodynamic/likelihood acceptance vs. reversion to prevent homopolymer collapse, applies macro-step structural block escape at $r \in \{6, 12, 17\}$, and halts early upon convergence (`mean N_eff = 14.84` on `MB-100`, `15.20` on `MB-400`).
+- **Level 2 — Generator-Debiased Diversity-Constrained Portfolio Selector**: Restores minority-generator coverage (`Base-2` share from `0.6%` to `12.8%`) and `Tier-A` compositional validity while supporting two practical experimental operating points:
+
+| Method (`PanRBP-300`, 68 targets $\times$ 3 seeds) | Pool / Budget | `CompHit@10` | `Pass@10` | `CompPass@10` | `CompHit@96` | `Pass@96` | Mean NFE |
+|---|---|---|---|---|---|---|---|
+| `Baseline_v200_MB100_n5` | `MB-100`, $n=5$ | `10.88%` | `53.92%` | `98.58%` | — | — | `6.00` |
+| `Naive_Overwrite_MB100_n16` | `MB-100`, $n=16$ | `8.77%` | `38.24%` | `68.43%` | — | — | `17.00` |
+| **`Adaptive_TwoLevel_MB100_n16`** ($K=10$ operating point) | `MB-100`, $n\le 16$ | **`11.42%`** | **`50.98%`** | **`96.76%`** | — | — | `14.84` |
+| **`TestTimeScaled_MB400_n16`** ($K=96$ plate operating point) | `MB-400`, $n\le 16$ | `10.10%` | `50.98%` | `97.06%` | **`12.24%`** | **`89.71%`** | `15.20` |
+
+Against naive $n=16$ iteration, Adaptive-$n$ prevents compositional collapse (`CompPass@10`: `+28.33 pp`, Wilcoxon $p < 10^{-6}$), lifts `Pass@10` (`+12.75 pp`, $p = 0.0246$), and scales `MB-400` single 96-well plate screening to **`Pass@96 = 89.71%`**.
+
+```bash
+# Re-run Adaptive-n benchmark & figures (GPU required for rollout; CPU works for unit tests & audit)
+python -m unittest discover -s tests -p "test_*.py" -v
+recast-rna verify-audit
+python scripts/run_adaptive_n_test_time_scaling.py
+python scripts/render_adaptive_n_figures.py
+```

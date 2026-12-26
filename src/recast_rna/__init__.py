@@ -55,6 +55,24 @@ from .afk_etd import (
     strict_biological_comp_gate,
 )
 
+__version__ = "2.1.0"
+
+from .adaptive_n_scaling import (
+    MACRO_ESCAPE_STEPS,
+    PRE_ESCAPE_STEPS,
+    acceptance_temperature,
+    annealed_sampling_temp,
+    annealed_step_budget,
+    clamp_gate_lag,
+    compute_internal_surrogate_fitness,
+    make_memory_slice_view,
+    scatter_memory_accepted_rows,
+    select_adaptive_remask_positions,
+    select_block_escape_mask,
+    select_debiased_wetlab_portfolio,
+    should_accept_proposal,
+)
+
 __all__ = [
     "CrossAttentionTrajectoryMemory",
     "TrajectoryStepFeatures",
@@ -107,4 +125,18 @@ __all__ = [
     "rna_to_rnatranslator_str",
     "score_rnatranslator_consensus_batch",
     "strict_biological_comp_gate",
+    "__version__",
+    "MACRO_ESCAPE_STEPS",
+    "PRE_ESCAPE_STEPS",
+    "acceptance_temperature",
+    "annealed_sampling_temp",
+    "annealed_step_budget",
+    "clamp_gate_lag",
+    "compute_internal_surrogate_fitness",
+    "make_memory_slice_view",
+    "scatter_memory_accepted_rows",
+    "select_adaptive_remask_positions",
+    "select_block_escape_mask",
+    "select_debiased_wetlab_portfolio",
+    "should_accept_proposal",
 ]
