@@ -34,7 +34,7 @@ from scipy.stats import wilcoxon
 import torch
 import torch.nn.functional as F
 
-ROOT = Path("/home/LLM_202690515/workspace/gemini-rbp-env")
+ROOT = Path(os.environ.get("RECAST_RNA_ROOT", str(Path(__file__).resolve().parents[1])))
 EXT = ROOT / "external"
 PAN_DIR = ROOT / "datasets" / "panrbp_v2"
 STEP1_DIR = ROOT / "results" / "trackA_step1_panrbp300"

@@ -37,7 +37,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-ROOT = Path("/home/LLM_202690515/workspace/gemini-rbp-env")
+ROOT = Path(os.environ.get("RECAST_RNA_ROOT", str(Path(__file__).resolve().parents[1])))
 EXT = ROOT / "external"
 PAN_DIR = ROOT / "datasets" / "panrbp_v2"
 UP_RC_NPZ = ROOT / "datasets" / "upstream_rnacompete" / "data.npz"

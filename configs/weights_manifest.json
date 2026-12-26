@@ -24,5 +24,36 @@
     "upstream_reference": "RNAtranslator (Tabrizi et al., PLOS Computational Biology, 2025; https://doi.org/10.1371/journal.pcbi.1013541)",
     "upstream_license": "Creative Commons Attribution-NonCommercial-ShareAlike 2.0 (CC BY-NC-SA 2.0; see NOTICE)",
     "redistributed_in_git": false
-  }
+  },
+  "bundled_afk_calibration_params": {
+    "path": "checkpoints/afk_calibration_params.json",
+    "bytes": 634,
+    "sha256": "217f82e522360366a59cdbe3710cd501a423144b349409cf914767728863e0c5",
+    "bundled_in_repo": true
+  },
+  "bundled_dg_role_moe_3x_s11": {
+    "path": "checkpoints/dg_role_moe_3x_s11.pt",
+    "bytes": 5875053,
+    "sha256": "684ddf2d088c88c927d0c2e85bbd58f1953d96590c63c506ea4cab6f5dd5ae40",
+    "bundled_in_repo": true
+  },
+  "bundled_meta_icl_3x_s11": {
+    "path": "checkpoints/meta_icl_3x_s11.pt",
+    "bytes": 1408087,
+    "sha256": "3dfde325cd8db7b4d467740b0bf307875a9891270d7e127ddab62946e61ce408",
+    "bundled_in_repo": true
+  },
+  "bundled_recast_rna_panstruct83": {
+    "path": "checkpoints/recast_rna_panstruct83.pt",
+    "bytes": 2709513,
+    "sha256": "96bc7f6bb6e2feaa69b54eb7bc79b4903c5695562bec3ab917c8f89e3d49566d",
+    "bundled_in_repo": true
+  },
+  "bundled_role_moe_no_dg_3x_s11": {
+    "path": "checkpoints/role_moe_no_dg_3x_s11.pt",
+    "bytes": 5699590,
+    "sha256": "1e680d647eee295ec63a89e74773a7fd687f9de11d32710510c4eff277751720",
+    "bundled_in_repo": true
+  },
+  "evaluator_suite_note": "The 204 isolated 3-seed PanRBP-300 evaluation checkpoints (~322 MB) are excluded from Git history to keep repository size lightweight and are deterministically reproducible via `python scripts/run_step1_prequalify_36plus_oracles.py` (with SHA-256 verification ledger)."
 }

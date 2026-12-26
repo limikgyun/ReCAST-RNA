@@ -34,8 +34,8 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-ROOT = Path("/home/LLM_202690515/workspace/gemini-rbp-env")
-RNA_PBL = Path("/home/LLM_202690515/workspace/rna-pbl")
+ROOT = Path(os.environ.get("RECAST_RNA_ROOT", str(Path(__file__).resolve().parents[1])))
+RNA_PBL = Path(os.environ.get("RNA_PBL_ROOT", str(Path(os.environ.get("RECAST_RNA_ROOT", str(Path(__file__).resolve().parents[1]))) / "external" / "rna_pbl")))
 PAN_DIR = ROOT / "datasets" / "panrbp_v2"
 V1_ORACLE_DIR = ROOT / "results" / "phase1b" / "locked_oracles"
 OUT_DIR = ROOT / "results" / "trackA_step1_panrbp300"
@@ -579,7 +579,7 @@ def main() -> None:
     # Combine with Step 1C summary & 4-base manifest
     c_sum = json.loads((PAN_DIR / "step1c_corpus_summary.json").read_text())
     b_man = json.loads((ROOT / "configs/trackA_v2_4base_manifest.json").read_text())
-    st = os.statvfs("/home/LLM_202690515")
+    st = os.statvfs(str(ROOT))
     free_gb = (st.f_bavail * st.f_frsize) / (1024**3)
     by_role = Counter(r["role"] for r in qualified)
     t3_clans = sorted({r["pfam_clan"] for r in qualified if r["role"] == "Eval_Tier3"})

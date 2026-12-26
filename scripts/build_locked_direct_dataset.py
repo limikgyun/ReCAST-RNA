@@ -27,8 +27,8 @@ from zipfile import ZipFile
 import xml.etree.ElementTree as ET
 import numpy as np
 
-LLM_ROOT = Path(r"C:\Users\limik\OneDrive\문서\ChatGPT\[LLM]")
-OUT_DIR = Path(r"C:\Users\limik\.gemini\antigravity\brain\4468f3ff-ab4f-4a0a-9bc4-2ba4a50c960d\scratch\locked_data")
+LLM_ROOT = Path(os.environ.get("RECAST_RAW_DATA_ROOT", str(Path(__file__).resolve().parents[1] / "raw_data")))
+OUT_DIR = Path(os.environ.get("RECAST_LOCKED_OUT_DIR", str(Path(__file__).resolve().parents[1] / "datasets" / "locked_v1")))
 
 
 def fetch_uniprot_seq(accession: str, start_1idx: int | None = None, end_1idx: int | None = None) -> str:

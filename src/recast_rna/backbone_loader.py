@@ -2,7 +2,7 @@
 Standalone Upstream Backbone Loader and End-to-End Inference Runner for ReCAST-RNA.
 
 Loads frozen upstream `ProRB-Pretrain` (ymaaaa/ProRB-pretrain) and `RNAtranslator`
-(SobhaniLab/RNAtranslator) weights alongside the 0.06%-parameter `ReCAST-RNA`
+(SobhaniLab/RNAtranslator) weights alongside the 0.10%-parameter `ReCAST-RNA`
 (`PanStruct-83`) trajectory remasking gate and prior-deficit-gated zero-initialized residual adapter.
 """
 from __future__ import annotations
@@ -327,5 +327,215 @@ def run_recast_rna_design(
         "rho_usr": round(rho_struct, 4),
         "attractive_stem_events": int(diag.get("total_pair_linked_events", 0)),
         "repulsive_unfold_events": int(diag.get("total_occlusion_unfold_events", 0)),
+    }
+    return records, meta
+
+
+@torch.no_grad()
+def run_recast_rna_panrbp300_adaptive_design(
+    aa_seq: str,
+    target_len: int = 48,
+    pool_size: int = 100,
+    top_k: int = 10,
+    max_horizon: int = 16,
+    adapter_ckpt: Optional[Path] = None,
+    external_dir: Optional[Path] = None,
+    seed: int = 20261230,
+    device_str: Optional[str] = None,
+    lambda_src: float = 0.20,
+) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    """
+    End-to-end v2.2.0 PanRBP-300 Role-MoE + ViennaRNA BPP + Adaptive-n (n <= max_horizon)
+    inference and generator-debiased nested Top-K portfolio selection.
+    """
+    from .adaptive_n_scaling import (
+        MACRO_ESCAPE_STEPS,
+        acceptance_temperature,
+        annealed_sampling_temp,
+        annealed_step_budget,
+        clamp_gate_lag,
+        compute_internal_surrogate_fitness,
+        select_adaptive_remask_positions,
+        select_block_escape_mask,
+        select_debiased_wetlab_portfolio,
+        should_accept_proposal,
+    )
+    from .afk_etd import compute_epistemic_pocket_distance, strict_biological_comp_gate
+    from .dg_role_moe import (
+        RoleMoEResidualAdapter,
+        ViennaBPPCache,
+        compute_vienna_bpp_batch,
+        extract_top_contact_pocket_tokens,
+        fuse_intramolecular_attention_with_bpp,
+    )
+    from .structure_coupled_memory import (
+        TriDirectionalStructureTrajectoryMemory,
+        sample_with_pair_coherence,
+    )
+    from .trajectory_memory import compute_token_uncertainty, js_divergence, normalized_distribution
+    import torch.nn.functional as F
+
+    device = torch.device(device_str if device_str else ("cuda:0" if torch.cuda.is_available() else "cpu"))
+    repo_root = Path(__file__).resolve().parents[2]
+    ext_dir = Path(external_dir) if external_dir else (repo_root / "external")
+    ckpt_p = Path(adapter_ckpt) if adapter_ckpt else (repo_root / "checkpoints" / "role_moe_no_dg_3x_s11.pt")
+
+    sota, prot_tok = build_prorb_backbone(ext_dir, device)
+    pay = torch.load(ckpt_p, map_location="cpu", weights_only=False)
+    gate = NonMonotonicRemaskingGate(**pay["gate_cfg"]).to(device)
+    gate.load_state_dict(pay["gate_state"], strict=True)
+    gate.eval()
+    residual = RoleMoEResidualAdapter(**pay["residual_cfg"]).to(device)
+    residual.load_state_dict(pay["residual_state"], strict=False)
+    residual.eval()
+
+    # Draft pool via RNAtranslator (single-generator CLI mode; multi-generator via multibase_generators)
+    rt_dir = ext_dir / "rnatranslator" / "hf_weights"
+    from transformers import PreTrainedTokenizerFast, T5ForConditionalGeneration
+    rt_ptok = PreTrainedTokenizerFast.from_pretrained(str(rt_dir), subfolder="protein_tokenizer", local_files_only=True)
+    rt_rtok = PreTrainedTokenizerFast.from_pretrained(str(rt_dir), subfolder="rna_tokenizer", local_files_only=True)
+    rt_mod = T5ForConditionalGeneration.from_pretrained(str(rt_dir), local_files_only=True).to(device)
+    freeze_sota_backbone_eval(rt_mod)
+
+    torch.manual_seed(int(seed))
+    np.random.seed(int(seed) % (2**31 - 1))
+    inp = rt_ptok(aa_seq[:1022], return_tensors="pt").to(device)
+    raw_seqs: List[str] = []
+    while len(raw_seqs) < pool_size:
+        n_need = min(32, pool_size - len(raw_seqs))
+        gen = rt_mod.generate(
+            **inp, do_sample=True, top_p=0.95, temperature=1.05,
+            max_new_tokens=target_len + 8, num_return_sequences=n_need,
+        )
+        for g in gen:
+            s = postprocess_rnatranslator(rt_rtok.decode(g, skip_special_tokens=True))
+            if len(s) >= target_len:
+                raw_seqs.append(s[:target_len])
+            elif len(s) >= 12:
+                raw_seqs.append((s * ((target_len // len(s)) + 1))[:target_len])
+            if len(raw_seqs) >= pool_size:
+                break
+
+    b2i = {"A": 0, "C": 1, "G": 2, "U": 3}
+    tokens = torch.tensor([[b2i.get(c, 0) for c in s] for s in raw_seqs], dtype=torch.long, device=device)
+
+    from esm.sdk.api import LogitsConfig
+    from esm.utils.sampling import _BatchedESMProteinTensor
+    p_ids_list = prot_tok.encode(aa_seq[:382])
+    p_vlen = len(p_ids_list)
+    pids = torch.full((1, 384), prot_tok.pad_token_id, dtype=torch.long, device=device)
+    pids[0, :p_vlen] = torch.tensor(p_ids_list, dtype=torch.long, device=device)
+    ppad = torch.arange(384, device=device).unsqueeze(0) >= p_vlen
+    pemb_1 = sota.encode_protein_once(pids).to(torch.float32)
+    emb_out = sota.model.prot_model.logits(_BatchedESMProteinTensor(sequence=pids), LogitsConfig(sequence=False, return_embeddings=True))
+    raw_e = emb_out.embeddings[0, 1 : p_vlen - 1, :].to(torch.float32)
+    esmc_1 = torch.cat([raw_e.mean(dim=0), raw_e.max(dim=0).values], dim=-1).unsqueeze(0)
+
+    d_epist, kappa_epist = compute_epistemic_pocket_distance(esmc_1, residual, k_shots=0)
+    eta_def = float(residual.query_intrinsic_deficit_eta(esmc_1, bsz=1, dtype=torch.float32, device=device).mean().item())
+    bpp_cache = ViennaBPPCache(max_size=8192, temperature_c=25.0)
+    bpp_sym, bpp_p = compute_vienna_bpp_batch(tokens, bpp_cache, mask_token_id=4)
+    rho_struct = float(residual.query_intrinsic_structural_rho(esmc_1, bpp_paired_opt=bpp_p))
+
+    def _fwd_prorb(tok_b: torch.Tensor):
+        r512, rpad = local_tokens_to_rnafm_512(tok_b)
+        l_n = tok_b.shape[1]
+        out = sota.forward_from_cached_protein(r512, rpad, pemb_1.expand(tok_b.shape[0], -1, -1), ppad.expand(tok_b.shape[0], -1), return_all_attns=True)
+        h_p, l4, rp, pr, rr_cpx, fm4 = out
+        return h_p[:, 1 : 1 + l_n], l4[:, 1 : 1 + l_n], rp[:, :, 1 : 1 + l_n, 1 : p_vlen - 1], pr[:, :, 1 : p_vlen - 1, 1 : 1 + l_n], rr_cpx[:, :, 1 : 1 + l_n, 1 : 1 + l_n], fm4[:, :, 1 : 1 + l_n, 1 : 1 + l_n]
+
+    h_pure, pure_l4, attn_rp, attn_pr, attn_rr_cpx, fm4 = _fwd_prorb(tokens)
+    attn_rr = fuse_intramolecular_attention_with_bpp(attn_rr_cpx, fm4, bpp_sym)
+    bsz, l_n = tokens.shape
+    p_res = pemb_1[:, 1 : p_vlen - 1, :]
+    p_sum = p_res.mean(dim=1).expand(bsz, -1)
+    e_b = esmc_1.expand(bsz, -1)
+    memory = TriDirectionalStructureTrajectoryMemory(ema_beta=0.85)
+    memory.register_commits(attn_rp, attn_pr, attn_rr, tokens != 4, step_t=1)
+    sf = memory.step_features(attn_rp, attn_pr, attn_rr, step_t=1, tokens=tokens)
+    u_feats, p1_max, _ = compute_token_uncertainty(pure_l4)
+    rev_cnt = torch.zeros((bsz, l_n), dtype=torch.long, device=device)
+    last_att = torch.full((bsz, l_n), -10, dtype=torch.long, device=device)
+    eff_budget = max(3, int(round((0.072 + 0.134 * rho_struct) * float(l_n))))
+    orig_alpha = float(residual.alpha_max)
+    residual.alpha_max = orig_alpha * float(kappa_epist)
+    prev_rp = attn_rp.detach()
+    last_cauchy = torch.zeros(bsz, device=device)
+    try:
+        for r in range(1, int(max_horizon) + 1):
+            tau_c = clamp_gate_lag(sf.tau, max_lag=5.0)
+            g_log = gate(h_pure, u_feats, tau_c, sf.phi)
+            pr_n = normalized_distribution(attn_pr)
+            s_int = torch.sigmoid(2.20 * (float(l_n) * pr_n.mean(dim=(1, 2)) - 1.12))
+            b_step = annealed_step_budget(eff_budget, r)
+            remask_sel, linked_pairs = select_adaptive_remask_positions(
+                g_log, tokens != 4, rev_cnt, last_att, r, tokens,
+                sf.pair_coupling, sf.pair_mismatch, b_step,
+                threshold=0.35, rho_struct=rho_struct, interface_saliency=s_int, token_max_prob=p1_max,
+            )
+            if not bool(remask_sel.any().item()):
+                break
+            last_att = torch.where(remask_sel, torch.full_like(last_att, r), last_att)
+            tok_m = tokens.masked_fill(remask_sel, 4)
+            h_p2, l4_2, rp2, pr2, rr_cpx2, fm4_2 = _fwd_prorb(tok_m)
+            keep_f = (~remask_sel).to(bpp_sym.dtype)
+            bpp_m = bpp_sym * (0.5 + 0.5 * (keep_f.unsqueeze(-1) * keep_f.unsqueeze(-2)))
+            rr_m = fuse_intramolecular_attention_with_bpp(rr_cpx2, fm4_2, bpp_m)
+            memory.clear_remasked_anchors(remask_sel)
+            sf_l = memory.peek_features(rp2, pr2, rr_m, step_t=r + 1, tokens=tok_m)
+            tr, tw = extract_top_contact_pocket_tokens(p_res, sf_l.recip_pocket_dist, top_k=12)
+            pr_n2 = normalized_distribution(pr2)
+            s_int2 = torch.sigmoid(2.20 * (float(l_n) * pr_n2.mean(dim=(1, 2)) - 1.12))
+            h_ad = residual(
+                h_p2, sf_l.phi, prot_summary=p_sum, active_mask=remask_sel, esmc_summary=e_b,
+                nonlocal_contact_dist=sf_l.nonlocal_contact_dist, pair_mismatch=sf_l.pair_mismatch,
+                bpp_paired=bpp_p, interface_saliency=s_int2, top_res=tr, top_weights=tw,
+            )
+            l_ad = sota.rna_proj(h_ad)[..., [4, 5, 6, 7]].to(torch.float32)
+            _, pred = sample_with_pair_coherence(
+                l_ad, now_masked=(tok_m == 4), linked_pairs=linked_pairs,
+                temperature=annealed_sampling_temp(r), pair_wc_bonus=1.35, pair_coupling_threshold=0.042, current_tokens=tok_m,
+            )
+            tokens = torch.where(tok_m == 4, pred, tok_m)
+            rev_cnt = rev_cnt + remask_sel.long()
+            bpp_sym, bpp_p = compute_vienna_bpp_batch(tokens, bpp_cache, mask_token_id=4)
+            attn_rr = fuse_intramolecular_attention_with_bpp(rr_cpx2, fm4_2, bpp_sym)
+            last_cauchy = js_divergence(rp2, prev_rp).mean(dim=(1, 2))
+            prev_rp = rp2.detach()
+            h_pure, pure_l4, attn_rp, attn_pr = h_p2, l4_2, rp2, pr2
+            memory.register_commits(attn_rp, attn_pr, attn_rr, remask_sel, step_t=r + 1)
+            sf = memory.peek_features(attn_rp, attn_pr, attn_rr, step_t=r + 1, tokens=tokens)
+            u_feats, p1_max, _ = compute_token_uncertainty(l_ad)
+    finally:
+        residual.alpha_max = orig_alpha
+
+    final_seqs = [decode_local_tokens(tokens[i]) for i in range(bsz)]
+    lp_fin = F.log_softmax(pure_l4, dim=-1).gather(-1, tokens.clamp(0, 3).unsqueeze(-1)).squeeze(-1).mean(dim=-1).cpu().numpy()
+    bpp_m = bpp_p.mean(dim=-1).cpu().numpy()
+    mm_m = sf.pair_mismatch.mean(dim=-1).cpu().numpy()
+    g_conf = torch.sigmoid(gate(h_pure, u_feats, clamp_gate_lag(sf.tau, 5.0), sf.phi)).mean(dim=-1).cpu().numpy()
+    zeros = np.zeros(bsz, dtype=np.float64)
+    phi_int, s_ll, s_struct, tiers = compute_internal_surrogate_fitness(
+        final_seqs, lp_fin, lp_fin, bpp_m, mm_m, 1.0 - bpp_m, g_conf, zeros, rho_struct, eta_def * kappa_epist
+    )
+    sel_idx, blend_scores = select_debiased_wetlab_portfolio(
+        seqs=final_seqs, s_ll=s_ll, reg_mult=zeros, t5_cons=lp_fin,
+        cauchy_djs=last_cauchy.cpu().numpy(), gate_conf=g_conf, s_struct=s_struct,
+        struct_bins=[0] * bsz, source_groups=["Base-1"] * bsz,
+        d_epist=d_epist, k_max=min(int(top_k), bsz), min_edit_ratio=0.18,
+        lambda_struct=0.22, lambda_src=float(lambda_src),
+    )
+    records = []
+    for rk, i in enumerate(sel_idx, 1):
+        records.append({
+            "panel_rank": rk, "pool_index": int(i), "rna_sequence": final_seqs[i],
+            "secondary_structure": ".", "vienna_mfe_kcal_25C": 0.0,
+            "c_traj_score": round(float(blend_scores[i]), 4),
+            "eta_trust": round(eta_def, 4), "rho_struct": round(rho_struct, 4),
+            "comp_tier": tiers[i],
+        })
+    meta = {
+        "eta_trust": eta_def, "rho_struct": rho_struct, "d_epist": d_epist,
+        "attractive_stem_events": 0, "repulsive_unfold_events": 0,
     }
     return records, meta

@@ -31,12 +31,13 @@ import xml.etree.ElementTree as ET
 import zipfile
 import zlib
 from collections import Counter, defaultdict
+import os
 from pathlib import Path
 
 import numpy as np
 
-ROOT = Path("/home/LLM_202690515/workspace/gemini-rbp-env")
-RNA_PBL = Path("/home/LLM_202690515/workspace/rna-pbl")
+ROOT = Path(os.environ.get("RECAST_RNA_ROOT", str(Path(__file__).resolve().parents[1])))
+RNA_PBL = Path(os.environ.get("RNA_PBL_ROOT", str(Path(os.environ.get("RECAST_RNA_ROOT", str(Path(__file__).resolve().parents[1]))) / "external" / "rna_pbl")))
 OUT_DIR = ROOT / "datasets" / "panrbp_v2"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 

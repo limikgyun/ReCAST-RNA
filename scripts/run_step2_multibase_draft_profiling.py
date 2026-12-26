@@ -30,7 +30,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-ROOT = Path("/home/LLM_202690515/workspace/gemini-rbp-env")
+ROOT = Path(os.environ.get("RECAST_RNA_ROOT", str(Path(__file__).resolve().parents[1])))
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
@@ -322,7 +322,7 @@ def main() -> None:
     # Resolve native RNA lengths from Step 1 packed stores (prefer portable upstream copy if present)
     rc_data_p = ROOT / "datasets/upstream_rnacompete/data.npz"
     if not rc_data_p.exists():
-        rc_data_p = Path("/home/LLM_202690515/workspace/rna-pbl/dataset/data.npz")
+        rc_data_p = Path(os.environ.get("RNA_PBL_ROOT", str(ROOT / "external" / "rna_pbl"))) / "dataset" / "data.npz"
     rc_data = np.load(rc_data_p, allow_pickle=False)
     rc_seta = np.load(PAN_DIR / "rnacompete_244_seta.npz", allow_pickle=False)
     rbns_npz = np.load(PAN_DIR / "encode_rbns_all.npz", allow_pickle=False)
@@ -420,7 +420,7 @@ def main() -> None:
     # Highlight NELFE_70nt basin-trap diagnostic
     nelfe_rows = {r["pool_name"]: r for r in all_rows if r["construct_id"] == "NELFE_70nt"}
 
-    st = os.statvfs("/home/LLM_202690515")
+    st = os.statvfs(str(ROOT))
     free_gb = (st.f_bavail * st.f_frsize) / (1024**3)
     summary = {
         "timestamp_utc": dt.datetime.now(dt.timezone.utc).isoformat(),

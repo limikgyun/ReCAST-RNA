@@ -39,7 +39,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 from scipy.stats import wilcoxon
 
-ROOT = Path("/home/LLM_202690515/workspace/gemini-rbp-env")
+ROOT = Path(os.environ.get("RECAST_RNA_ROOT", str(Path(__file__).resolve().parents[1])))
 EXT = ROOT / "external"
 STEP1_DIR = ROOT / "results" / "trackA_step1_panrbp300"
 ORACLE_DIR = STEP1_DIR / "locked_oracles_v2"

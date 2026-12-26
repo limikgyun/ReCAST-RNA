@@ -115,8 +115,13 @@ def _cmd_verify_audit(args: argparse.Namespace) -> int:
                     1 for x in k_rows
                     if ((float(x["oracle_ensemble_mean"]) >= thr) if hib else (float(x["oracle_ensemble_mean"]) <= thr))
                 )
+                cand_valid_hits = sum(
+                    1 for x in k_rows
+                    if (((float(x["oracle_ensemble_mean"]) >= thr) if hib else (float(x["oracle_ensemble_mean"]) <= thr))
+                        and int(x["homopolymer_collapse_flag_ge55pct"]) == 0)
+                )
                 valid_hits = recomp_raw_hits if panel_non_collapsed else 0
-                counts[k_val] = (valid_hits, len(k_rows))
+                counts[k_val] = (valid_hits, len(k_rows), cand_valid_hits)
             if cid in unseen_pufs:
                 puf_h10_num += counts[10][0]
             if cid in ("PUM1_828_1176", "PUM2_706_1059"):
@@ -125,10 +130,10 @@ def _cmd_verify_audit(args: argparse.Namespace) -> int:
                 seen_h10_num += counts[10][0]
             print(
                 f"  {cid:15s} ({sub[0]['species']:23s}, {sub[0]['uniprot_id']:12s}) | "
-                f"K=10: {counts[10][0]:2d}/{counts[10][1]:2d} ({100.0*counts[10][0]/max(1,counts[10][1]):5.1f}%) | "
+                f"K=10(pool/cand): {counts[10][0]:2d}/{counts[10][2]:2d} | "
                 f"K=25: {counts[25][0]:2d}/{counts[25][1]:2d} | "
                 f"K=50: {counts[50][0]:2d}/{counts[50][1]:2d} | "
-                f"K=100: {counts[100][0]:2d}/{counts[100][1]:3d} ({100.0*counts[100][0]/max(1,counts[100][1]):5.1f}%) | "
+                f"K=100(pool/cand): {counts[100][0]:2d}/{counts[100][2]:2d} | "
                 f"MaxBase={100.0*max_panel_base:4.1f}%"
             )
         print(
@@ -184,11 +189,12 @@ def _cmd_setup(args: argparse.Namespace) -> int:
                 sha = str(v.get("sha256", "verified"))[:16]
                 sz = float(v.get("bytes", v.get("size_bytes", 0))) / (1024**2)
                 print(f"  - {k}: sha256={sha}... ({sz:.2f} MiB)")
-    adapter_pt = _repo_root() / "checkpoints" / "recast_rna_panstruct83.pt"
-    if adapter_pt.exists():
-        print(f"[OK] Bundled ReCAST-RNA PanStruct-83 adapter found: {adapter_pt} ({adapter_pt.stat().st_size / 1024:.1f} KiB)")
-    else:
-        print(f"[INFO] Place `recast_rna_panstruct83.pt` into {adapter_pt}")
+    for ck_name in ("recast_rna_panstruct83.pt", "role_moe_no_dg_3x_s11.pt", "dg_role_moe_3x_s11.pt", "meta_icl_3x_s11.pt", "afk_calibration_params.json"):
+        ck_p = _repo_root() / "checkpoints" / ck_name
+        if ck_p.exists():
+            print(f"[OK] Bundled asset found: {ck_p.name} ({ck_p.stat().st_size / 1024:.1f} KiB)")
+        else:
+            print(f"[MISSING] Expected bundled asset: {ck_p}")
     return 0
 
 
@@ -226,22 +232,38 @@ def _cmd_design(args: argparse.Namespace) -> int:
         )
         return 2
 
-    adapter_pt = Path(args.checkpoint) if args.checkpoint else (_repo_root() / "checkpoints" / "recast_rna_panstruct83.pt")
+    mode = getattr(args, "mode", "panstruct83")
+    default_ckpt = "role_moe_no_dg_3x_s11.pt" if mode == "panrbp300-adaptive-n" else "recast_rna_panstruct83.pt"
+    adapter_pt = Path(args.checkpoint) if args.checkpoint else (_repo_root() / "checkpoints" / default_ckpt)
     if not adapter_pt.exists():
         print(f"[ERROR] Adapter checkpoint not found at: {adapter_pt}", file=sys.stderr)
         return 1
 
-    from .backbone_loader import run_recast_rna_design
-    records, meta = run_recast_rna_design(
-        aa_seq=aa_seq,
-        target_len=int(args.length),
-        pool_size=int(args.pool_size),
-        top_k=int(args.top_k),
-        adapter_ckpt=adapter_pt,
-        external_dir=ext_dir,
-        seed=int(args.seed),
-        device_str=args.device,
-    )
+    if mode == "panrbp300-adaptive-n":
+        from .backbone_loader import run_recast_rna_panrbp300_adaptive_design
+        records, meta = run_recast_rna_panrbp300_adaptive_design(
+            aa_seq=aa_seq,
+            target_len=int(args.length),
+            pool_size=int(args.pool_size),
+            top_k=int(args.top_k),
+            max_horizon=int(getattr(args, "max_horizon", 16)),
+            adapter_ckpt=adapter_pt,
+            external_dir=ext_dir,
+            seed=int(args.seed),
+            device_str=args.device,
+        )
+    else:
+        from .backbone_loader import run_recast_rna_design
+        records, meta = run_recast_rna_design(
+            aa_seq=aa_seq,
+            target_len=int(args.length),
+            pool_size=int(args.pool_size),
+            top_k=int(args.top_k),
+            adapter_ckpt=adapter_pt,
+            external_dir=ext_dir,
+            seed=int(args.seed),
+            device_str=args.device,
+        )
     out_p = Path(args.out)
     out_p.parent.mkdir(parents=True, exist_ok=True)
     fieldnames = [
@@ -276,6 +298,8 @@ def main() -> None:
     p_des.add_argument("--length", type=int, default=48, help="Target RNA length in nucleotides")
     p_des.add_argument("--pool-size", type=int, default=100, help="Generated candidate pool size M")
     p_des.add_argument("--top-k", type=int, default=10, help="Returned compact panel size K")
+    p_des.add_argument("--mode", type=str, default="panstruct83", choices=["panstruct83", "panrbp300-adaptive-n"], help="Inference mode: v1 PanStruct-83 (6 NFE) or v2.2 PanRBP-300 Role-MoE + Adaptive-n")
+    p_des.add_argument("--max-horizon", type=int, default=16, help="Maximum Adaptive-n horizon when --mode panrbp300-adaptive-n")
     p_des.add_argument("--checkpoint", type=str, default=None, help="Optional path to ReCAST-RNA adapter .pt")
     p_des.add_argument("--external-dir", type=str, default=None, help="Directory containing upstream backbone weights")
     p_des.add_argument("--device", type=str, default=None, help="Torch device (e.g. cuda:0 or cpu)")

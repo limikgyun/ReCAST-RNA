@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 from pathlib import Path
 
 import matplotlib
@@ -12,7 +13,7 @@ import matplotlib.pyplot as plt
 import matplotlib.gridspec as gridspec
 import numpy as np
 
-ROOT = Path("/home/LLM_202690515/workspace/gemini-rbp-env")
+ROOT = Path(os.environ.get("RECAST_RNA_ROOT", str(Path(__file__).resolve().parents[1])))
 RES_DIR = ROOT / "results" / "trackB_adaptive_n_scaling"
 SUMMARY_PATH = RES_DIR / "adaptive_n_master_summary.json"
 CSV_3SEED = RES_DIR / "adaptive_n_3seed_68targets.csv"

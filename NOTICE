@@ -12,7 +12,7 @@ UPSTREAM MODEL WEIGHTS, OUTPUTS, AND EXPERIMENTAL DATASETS (THIRD-PARTY TERMS)
 ReCAST-RNA interfaces with external pretrained foundation models and public
 experimental datasets that are NOT redistributed inside this Git repository.
 Combined use of ReCAST-RNA with those upstream models (including adapter
-weights `checkpoints/recast_rna_panstruct83.pt` operating over frozen backbones)
+weights `checkpoints/recast_rna_panstruct83.pt`, `checkpoints/role_moe_no_dg_3x_s11.pt`, `checkpoints/dg_role_moe_3x_s11.pt`, `checkpoints/meta_icl_3x_s11.pt` operating over frozen backbones)
 remains governed by the upstream license terms accompanying the specific
 downloaded model releases:
 
@@ -40,7 +40,6 @@ downloaded model releases:
 6. Public Experimental Binding & Probing Datasets:
    - RNAcompete Compendium (Ray et al., 2009; Ray et al., 2013)
    - ENCODE RBNS Cohort (Dominguez et al., Molecular Cell, 2018)
-   - HTR-SELEX Human RBP Compendium (Jolma et al., Genome Research, 2020)
    - Yeast PUF4 Quantitative RNA-MaP (Sadée et al., Nature Communications, 2022)
    - Human PUM1, PUM2, & PUM1 MUT3-1 (C935N) RNA-MaP (Jarmoskaite et al., 2019;
      Cheong & Hall, PNAS, 2006)

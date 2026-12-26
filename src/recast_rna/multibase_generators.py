@@ -14,6 +14,7 @@ from __future__ import annotations
 import math
 import pickle
 import sys
+import os
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -34,7 +35,7 @@ from .backbone_loader import (
 )
 from .remasking_gate import freeze_sota_backbone_eval
 
-DEFAULT_ROOT = Path("/home/LLM_202690515/workspace/gemini-rbp-env")
+DEFAULT_ROOT = Path(os.environ.get("RECAST_RNA_ROOT", str(Path(__file__).resolve().parents[1])))
 BASES_ORDER = ("Base-1", "Base-2", "Base-3", "Base-4")
 BASE_TO_SRFM_ID = {"A": 5, "U": 6, "C": 7, "G": 8}
 SRFM_NUC_IDS = [5, 7, 8, 6]  # Order matching {0:A, 1:C, 2:G, 3:U}
@@ -46,7 +47,7 @@ def resolve_structrfm_dir(root: Path) -> Path:
     cand1 = root / "external" / "structrfm-5fca714b"
     if (cand1 / "model.safetensors").exists():
         return cand1
-    cand2 = Path("/home/LLM_202690515/workspace/rna-pbl/.cache/structrfm-5fca714b")
+    cand2 = Path(os.environ.get("STRUCTRFM_CACHE_DIR", str(root / "external" / "structrfm")))
     if (cand2 / "model.safetensors").exists():
         return cand2
     raise FileNotFoundError(f"StructRFM checkpoint not found at {cand1} or {cand2}")

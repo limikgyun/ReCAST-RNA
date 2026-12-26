@@ -77,14 +77,28 @@ def score_trajectory_convergence(
     )
 
 
+def is_candidate_homopolymer_collapsed(sequence: str, max_base_threshold: float = 0.55) -> bool:
+    """Return True if any single nucleotide accounts for >= max_base_threshold of sequence length."""
+    s = sequence.strip().upper()
+    if not s:
+        return True
+    L = float(len(s))
+    return max(s.count(b) / L for b in ("A", "C", "G", "U")) >= float(max_base_threshold)
+
+
 def select_convergent_diverse_panel(
     sequences: Sequence[str],
     utility_scores: Sequence[float],
     k: int,
     min_edit_ratio: float = 0.16,
+    filter_collapsed: bool = True,
+    max_base_threshold: float = 0.55,
 ) -> List[int]:
     """
     Oracle-free diversity-regularized greedy panel selector returning `k` distinct indices:
+      - When `filter_collapsed=True` (v2.2.0 default), strictly prioritizes non-collapsed candidates
+        (per-candidate max single-base fraction < `max_base_threshold`, default 55%) before any
+        collapsed fallback, preventing low-entropy homopolymer pulls into Top-K subsets.
       - Ranks candidates by descending `utility_scores`.
       - Enforces pairwise edit distance >= round(L * min_edit_ratio) against already-selected sequences,
         smoothly relaxing the radius only if needed to fill all `k` slots without duplicates.
@@ -95,7 +109,21 @@ def select_convergent_diverse_panel(
     if k <= 0 or k > n:
         raise ValueError(f"Require 1 <= k <= {n}, got k={k}")
 
-    order = sorted(range(n), key=lambda idx: float(utility_scores[idx]), reverse=True)
+    if filter_collapsed:
+        valid_order = sorted(
+            [idx for idx in range(n) if not is_candidate_homopolymer_collapsed(sequences[idx], max_base_threshold)],
+            key=lambda idx: float(utility_scores[idx]),
+            reverse=True,
+        )
+        coll_order = sorted(
+            [idx for idx in range(n) if is_candidate_homopolymer_collapsed(sequences[idx], max_base_threshold)],
+            key=lambda idx: float(utility_scores[idx]),
+            reverse=True,
+        )
+        tiers = (valid_order, coll_order)
+    else:
+        tiers = (sorted(range(n), key=lambda idx: float(utility_scores[idx]), reverse=True),)
+
     seq_len = len(sequences[0]) if sequences else 0
     init_min_dist = max(1, int(round(seq_len * min_edit_ratio)))
 
@@ -103,18 +131,19 @@ def select_convergent_diverse_panel(
     selected_set = set()
     seen_strings = set()
 
-    for min_dist in (init_min_dist, max(1, init_min_dist // 2), 1, 0):
-        for idx in order:
-            if idx in selected_set:
-                continue
-            s = sequences[idx]
-            if min_dist >= 1 and s in seen_strings:
-                continue
-            if min_dist > 1 and any(hamming_or_levenshtein(s, sequences[j]) < min_dist for j in selected):
-                continue
-            selected.append(idx)
-            selected_set.add(idx)
-            seen_strings.add(s)
-            if len(selected) == k:
-                return selected
+    for tier_order in tiers:
+        for min_dist in (init_min_dist, max(1, init_min_dist // 2), 1, 0):
+            for idx in tier_order:
+                if idx in selected_set:
+                    continue
+                s = sequences[idx]
+                if min_dist >= 1 and s in seen_strings:
+                    continue
+                if min_dist > 1 and any(hamming_or_levenshtein(s, sequences[j]) < min_dist for j in selected):
+                    continue
+                selected.append(idx)
+                selected_set.add(idx)
+                seen_strings.add(s)
+                if len(selected) == k:
+                    return selected
     return selected

@@ -339,7 +339,7 @@ def select_debiased_wetlab_portfolio(
     """
     De-biased cross-generator evidence scoring & greedy submodular nested wet-lab portfolio.
       - Fixes global RNAtranslator consensus suppression of non-autoregressive bases (Base-2)
-        via z_t5_debiased = 0.70 * z_t5_within_source + 0.30 * z_t5_pool.
+        via z_t5_debiased = 0.65 * z_t5_within_source + 0.35 * z_t5_pool (plus submodular lambda_struct=0.22, lambda_src=0.20).
       - Produces a single strictly nested ordering S_10 subset S_25 subset S_50 subset S_96.
     """
     n = len(seqs)

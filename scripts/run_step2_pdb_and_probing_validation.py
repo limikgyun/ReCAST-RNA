@@ -30,7 +30,7 @@ import numpy as np
 from scipy.stats import mannwhitneyu, spearmanr, wilcoxon
 import torch
 
-ROOT = Path("/home/LLM_202690515/workspace/gemini-rbp-env")
+ROOT = Path(os.environ.get("RECAST_RNA_ROOT", str(Path(__file__).resolve().parents[1])))
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
@@ -643,7 +643,7 @@ def main() -> None:
     r_m2_auc = _vals(rmdb_rows, "m2_mean_burst_auroc")
     r_m2_rho = _vals(rmdb_rows, "m2_mean_delta_rho")
 
-    st = os.statvfs("/home/LLM_202690515")
+    st = os.statvfs(str(ROOT))
     free_gb = (st.f_bavail * st.f_frsize) / (1024**3)
     summary = {
         "timestamp_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
