@@ -35,7 +35,7 @@ from .backbone_loader import (
 )
 from .remasking_gate import freeze_sota_backbone_eval
 
-DEFAULT_ROOT = Path(os.environ.get("RECAST_RNA_ROOT", str(Path(__file__).resolve().parents[1])))
+DEFAULT_ROOT = Path(os.environ.get("RECAST_RNA_ROOT", os.environ.get("RECAST_RNA_HOME", str(Path(__file__).resolve().parents[2]))))
 BASES_ORDER = ("Base-1", "Base-2", "Base-3", "Base-4")
 BASE_TO_SRFM_ID = {"A": 5, "U": 6, "C": 7, "G": 8}
 SRFM_NUC_IDS = [5, 7, 8, 6]  # Order matching {0:A, 1:C, 2:G, 3:U}
@@ -97,14 +97,19 @@ def _edit_dist(a: str, b: str) -> int:
 # ---------------------------------------------------------------------------
 # Base-1: RNAtranslator (Autoregressive T5 Seq2Seq)
 # ---------------------------------------------------------------------------
+def _resolve_ext_dir(root: Path, external_dir: Optional[Path] = None) -> Path:
+    return Path(external_dir) if external_dir is not None else (Path(root) / "external")
+
+
 class Base1RNAtranslatorGenerator:
     base_id = "Base-1"
 
-    def __init__(self, root: Path = DEFAULT_ROOT, device: torch.device = torch.device("cuda:0")):
+    def __init__(self, root: Path = DEFAULT_ROOT, device: torch.device = torch.device("cuda:0"), external_dir: Optional[Path] = None):
         from transformers import PreTrainedTokenizerFast, T5ForConditionalGeneration
 
         self.device = device
-        rt_dir = str(root / "external" / "rnatranslator" / "hf_weights")
+        ext = _resolve_ext_dir(root, external_dir)
+        rt_dir = str(ext / "rnatranslator" / "hf_weights")
         self.ptok = PreTrainedTokenizerFast.from_pretrained(rt_dir, subfolder="protein_tokenizer", local_files_only=True)
         self.rtok = PreTrainedTokenizerFast.from_pretrained(rt_dir, subfolder="rna_tokenizer", local_files_only=True)
         self.model = T5ForConditionalGeneration.from_pretrained(rt_dir, local_files_only=True).to(device)
@@ -188,10 +193,15 @@ class Base1RNAtranslatorGenerator:
 class Base2ProRBModeAGenerator:
     base_id = "Base-2"
 
-    def __init__(self, root: Path = DEFAULT_ROOT, device: torch.device = torch.device("cuda:0")):
-        ensure_portable_prorb_symlinks(root)
+    def __init__(self, root: Path = DEFAULT_ROOT, device: torch.device = torch.device("cuda:0"), external_dir: Optional[Path] = None, sota: Optional[Any] = None, prot_tok: Optional[Any] = None):
         self.device = device
-        self.sota, self.prot_tok = build_prorb_backbone(root / "external", device)
+        if sota is not None and prot_tok is not None:
+            self.sota, self.prot_tok = sota, prot_tok
+        else:
+            ext = _resolve_ext_dir(root, external_dir)
+            if external_dir is None:
+                ensure_portable_prorb_symlinks(root)
+            self.sota, self.prot_tok = build_prorb_backbone(ext, device)
         self._prot_cache: Dict[str, Tuple[torch.Tensor, torch.Tensor, int]] = {}
 
     @torch.no_grad()
@@ -297,7 +307,7 @@ class Base2ProRBModeAGenerator:
 class Base3StructRFMViennaGenerator:
     base_id = "Base-3"
 
-    def __init__(self, root: Path = DEFAULT_ROOT, device: torch.device = torch.device("cuda:0")):
+    def __init__(self, root: Path = DEFAULT_ROOT, device: torch.device = torch.device("cuda:0"), external_dir: Optional[Path] = None):
         import RNA as ViennaRNA  # type: ignore
         from transformers import BertForMaskedLM, logging as hf_logging
 
@@ -305,7 +315,10 @@ class Base3StructRFMViennaGenerator:
         ViennaRNA.cvar.temperature = 25.0
         self.vienna = ViennaRNA
         self.device = device
-        srfm_dir = str(resolve_structrfm_dir(root))
+        ext = _resolve_ext_dir(root, external_dir)
+        srfm_cands = [ext / "structrfm-5fca714b", ext / "structrfm"]
+        srfm_hit = next((c for c in srfm_cands if c.exists()), None)
+        srfm_dir = str(srfm_hit) if srfm_hit is not None else str(resolve_structrfm_dir(root))
         self.model = BertForMaskedLM.from_pretrained(srfm_dir, local_files_only=True).to(device)
         freeze_sota_backbone_eval(self.model)
 
@@ -490,9 +503,9 @@ class _MCTSNode:
 class Base4AptaTransMCTSGenerator:
     base_id = "Base-4"
 
-    def __init__(self, root: Path = DEFAULT_ROOT, device: torch.device = torch.device("cuda:0")):
+    def __init__(self, root: Path = DEFAULT_ROOT, device: torch.device = torch.device("cuda:0"), external_dir: Optional[Path] = None):
         self.device = device
-        apta_dir = root / "external" / "aptatrans"
+        apta_dir = _resolve_ext_dir(root, external_dir) / "aptatrans"
         if str(apta_dir) not in sys.path:
             sys.path.insert(0, str(apta_dir))
         from encoders import AptaTransWrapper, CONVBlocks, Encoders, Predictor, To_IteractionMap  # type: ignore
@@ -701,16 +714,27 @@ def build_iso_budget_multibase_pool(
     per_base_drafts: Dict[str, List[Dict[str, Any]]],
     total_m: int = 100,
     min_hamming_ratio: float = 0.08,
+    total_budget: Optional[int] = None,
 ) -> List[Dict[str, Any]]:
     """
-    Assembles an exact iso-budget heterogeneous pool (default 4 x 25 = 100) using ONLY each
-    base generator's own `raw_score` and sequence diversity — zero target-oracle peeking.
+    Assembles an exact iso-budget heterogeneous pool across all supplied base generators
+    (e.g., 4 x 25 = 100 for mb100, or 3-base zeropred-mb300 with remainder-safe allocation)
+    using ONLY each base generator's own `raw_score` and sequence diversity — zero target-oracle peeking.
     """
-    per_base_k = total_m // len(BASES_ORDER)
-    assert per_base_k * len(BASES_ORDER) == total_m
+    budget = int(total_budget) if total_budget is not None else int(total_m)
+    active_bases = [b for b in BASES_ORDER if b in per_base_drafts]
+    for b in per_base_drafts:
+        if b not in active_bases:
+            active_bases.append(b)
+    if not active_bases or budget <= 0:
+        return []
+    base_k, rem = divmod(budget, len(active_bases))
     mixed: List[Dict[str, Any]] = []
 
-    for bid in BASES_ORDER:
+    for idx_b, bid in enumerate(active_bases):
+        per_base_k = base_k + (1 if idx_b < rem else 0)
+        if per_base_k <= 0:
+            continue
         items = sorted(per_base_drafts[bid], key=lambda x: -float(x["raw_score"]))
         chosen: List[Dict[str, Any]] = []
         chosen_seqs: List[str] = []

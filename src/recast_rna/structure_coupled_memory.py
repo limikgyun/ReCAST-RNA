@@ -386,8 +386,8 @@ class StructureCoupledTrustResidualAdapter(nn.Module):
         self,
         hidden_dim: int = 64,
         num_groups: int = 6,
-        bottleneck_dim: int = 192,
-        alpha_max: float = 4.40,
+        bottleneck_dim: int = 160,
+        alpha_max: float = 6.40,
         init_gamma_drift: float = 150.0,
         esmc_dim: int = 1920,
     ) -> None:
@@ -469,7 +469,7 @@ class StructureCoupledTrustResidualAdapter(nn.Module):
         self.seen_proto_etas[:n_p].copy_(seen_etas[:n_p].detach().to(self.seen_proto_etas.dtype).clamp(0.02, 1.0))
         self.seen_proto_rhos.zero_()
         if seen_rhos is not None:
-            self.seen_proto_rhos[:n_p].copy_(seen_rhos[:n_p].detach().to(self.seen_proto_rhos.dtype).clamp(0.0, 1.0))
+            self.seen_proto_rhos[:n_p].copy_(seen_rhos[:n_p].detach().to(self.seen_proto_rhos.dtype).clamp(0.02, 1.0))
         self.seen_proto_count.fill_(n_p)
 
     def query_intrinsic_structural_rho(
@@ -503,6 +503,9 @@ class StructureCoupledTrustResidualAdapter(nn.Module):
         if l_r >= 12:
             helix[:, 1:, :-1] = helix[:, 1:, :-1] + 0.5 * pair_coupling_opt[:, :-1, 1:]
             helix[:, :-1, 1:] = helix[:, :-1, 1:] + 0.5 * pair_coupling_opt[:, 1:, :-1]
+        idx_r = torch.arange(l_r, device=helix.device)
+        loop_sep_mask = (idx_r.unsqueeze(0) - idx_r.unsqueeze(1)).abs() >= 4
+        helix = helix * loop_sep_mask.unsqueeze(0).to(helix.dtype)
         top_hk = float(l_r) * helix.max(dim=-1).values
         h_q90 = float(torch.quantile(top_hk.reshape(-1).to(torch.float32), 0.90).item())
         logit_rho = 3.20 * (h_q90 - 5.15) + 3.00 * (rho_e - 0.32)

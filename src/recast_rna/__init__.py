@@ -11,7 +11,13 @@ from .remasking_gate import (
 from .nfe_controller import EqualNFEController, GenerationTrace
 from .training import PreferencePairBatch, stage1_trajectory_loss, stage2_within_condition_pair_loss
 from .eval_panel import evaluate_k_panel, fold_dot_bracket_nussinov, summarize_paired_outcomes
-from .trajectory_compression import score_trajectory_convergence, select_convergent_diverse_panel
+from .trajectory_compression import (
+    detect_housekeeping_ncrna_class,
+    is_candidate_homopolymer_collapsed,
+    is_housekeeping_ncrna_like,
+    score_trajectory_convergence,
+    select_convergent_diverse_panel,
+)
 from .structure_coupled_memory import (
     StructureCoupledEqualNFEController,
     StructureCoupledTrustResidualAdapter,
@@ -55,7 +61,7 @@ from .afk_etd import (
     strict_biological_comp_gate,
 )
 
-__version__ = "2.1.0"
+__version__ = "2.3.3"
 
 from .adaptive_n_scaling import (
     MACRO_ESCAPE_STEPS,

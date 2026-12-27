@@ -1,4 +1,10 @@
 {
+  "_metadata": {
+    "schema_version": "2.3.3",
+    "manifest_version": "2.3.3",
+    "oracle_reproduction_note": "The 204 isolated 3-seed PanRBP-300 evaluation oracle checkpoints (~322 MB) are excluded from Git for repository compactness; all evaluation results and candidate ledgers are bundled in audit_records/, and oracle checkpoints can be regenerated via scripts/run_step1_prequalify_36plus_oracles.py once the upstream public assay datasets (Ray 2013 RNAcompete, ENCODE RBNS, RNAffinityDB, Jarmoskaite/Sadee RNA-MaP, Tome HiTS-RAP) are placed under datasets/.",
+    "param_accounting_note": "recast_rna_panstruct83 reports combined adapter parameters (418,433 StructureCoupledTrustResidual + 6,145 NonMonotonicRemaskingGate = 424,578); role_moe_no_dg_3x_s11 (422,344) and dg_role_moe_3x_s11 (465,298) report RoleMoEResidualAdapter parameters excluding the co-bundled 6,145-parameter gate."
+  },
   "recast_rna_panstruct83_adapter": {
     "relative_path": "checkpoints/recast_rna_panstruct83.pt",
     "bytes": 2709513,
@@ -6,7 +12,37 @@
     "total_adapter_params": 424578,
     "stage4_updated_params": 418945,
     "frozen_prorb_pretrain_backbone_params": 433008213,
-    "license": "Apache-2.0 adapter weights; combined execution with upstream backbones subject to third-party terms in NOTICE",
+    "license": "Apache-2.0 adapter weights; combined execution with upstream backbones subject to NOTICE",
+    "redistributed_in_git": true
+  },
+  "role_moe_no_dg_3x_s11": {
+    "relative_path": "checkpoints/role_moe_no_dg_3x_s11.pt",
+    "bytes": 5699590,
+    "sha256": "1e680d647eee295ec63a89e74773a7fd687f9de11d32710510c4eff277751720",
+    "total_adapter_params": 422344,
+    "license": "Apache-2.0 adapter weights",
+    "redistributed_in_git": true
+  },
+  "dg_role_moe_3x_s11": {
+    "relative_path": "checkpoints/dg_role_moe_3x_s11.pt",
+    "bytes": 5875053,
+    "sha256": "684ddf2d088c88c927d0c2e85bbd58f1953d96590c63c506ea4cab6f5dd5ae40",
+    "total_adapter_params": 465298,
+    "license": "Apache-2.0 adapter weights",
+    "redistributed_in_git": true
+  },
+  "meta_icl_3x_s11": {
+    "relative_path": "checkpoints/meta_icl_3x_s11.pt",
+    "bytes": 1408087,
+    "sha256": "3dfde325cd8db7b4d467740b0bf307875a9891270d7e127ddab62946e61ce408",
+    "license": "Apache-2.0 adapter weights",
+    "redistributed_in_git": true
+  },
+  "afk_calibration_params": {
+    "relative_path": "checkpoints/afk_calibration_params.json",
+    "bytes": 634,
+    "sha256": "217f82e522360366a59cdbe3710cd501a423144b349409cf914767728863e0c5",
+    "license": "Apache-2.0 calibration JSON",
     "redistributed_in_git": true
   },
   "prorb_pretrain_pt": {
@@ -25,35 +61,5 @@
     "upstream_license": "Creative Commons Attribution-NonCommercial-ShareAlike 2.0 (CC BY-NC-SA 2.0; see NOTICE)",
     "redistributed_in_git": false
   },
-  "bundled_afk_calibration_params": {
-    "path": "checkpoints/afk_calibration_params.json",
-    "bytes": 634,
-    "sha256": "217f82e522360366a59cdbe3710cd501a423144b349409cf914767728863e0c5",
-    "bundled_in_repo": true
-  },
-  "bundled_dg_role_moe_3x_s11": {
-    "path": "checkpoints/dg_role_moe_3x_s11.pt",
-    "bytes": 5875053,
-    "sha256": "684ddf2d088c88c927d0c2e85bbd58f1953d96590c63c506ea4cab6f5dd5ae40",
-    "bundled_in_repo": true
-  },
-  "bundled_meta_icl_3x_s11": {
-    "path": "checkpoints/meta_icl_3x_s11.pt",
-    "bytes": 1408087,
-    "sha256": "3dfde325cd8db7b4d467740b0bf307875a9891270d7e127ddab62946e61ce408",
-    "bundled_in_repo": true
-  },
-  "bundled_recast_rna_panstruct83": {
-    "path": "checkpoints/recast_rna_panstruct83.pt",
-    "bytes": 2709513,
-    "sha256": "96bc7f6bb6e2feaa69b54eb7bc79b4903c5695562bec3ab917c8f89e3d49566d",
-    "bundled_in_repo": true
-  },
-  "bundled_role_moe_no_dg_3x_s11": {
-    "path": "checkpoints/role_moe_no_dg_3x_s11.pt",
-    "bytes": 5699590,
-    "sha256": "1e680d647eee295ec63a89e74773a7fd687f9de11d32710510c4eff277751720",
-    "bundled_in_repo": true
-  },
-  "evaluator_suite_note": "The 204 isolated 3-seed PanRBP-300 evaluation checkpoints (~322 MB) are excluded from Git history to keep repository size lightweight and are deterministically reproducible via `python scripts/run_step1_prequalify_36plus_oracles.py` (with SHA-256 verification ledger)."
+  "schema_version": "2.3.3"
 }

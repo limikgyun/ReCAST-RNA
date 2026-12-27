@@ -506,5 +506,6 @@
         "stage2_49rbp_acc": 0.4271
       }
     ]
-  }
+  },
+  "legacy_unguarded_pool_level_note": "Fields construct_equal_weight_hit10_pct (66.67%) and wt_paralog_only_pum1_pum2_hit10_pct (60.0%) reflect legacy pool-level (<55%) diagnostics prior to strict per-candidate (<55%) guarding; see Table S2 and v220_gpu_panstruct83_summary.json for strict per-candidate (<55%) 9-run metrics (50.0% / 62.8% WT, 50.0% / 65.0% primary)."
 }

@@ -9,7 +9,7 @@ STRICT ISOLATION GUARANTEES:
   1) Oracles train EXCLUSIVELY on `oracle_train` (split=1 in RNAcompete data.npz; split=2 in direct_5constructs_locked.npz),
      which shares ZERO cores / ZERO Levenshtein<=1 components with `gen_train` (used in Phase 2 Stage 1/2).
   2) Pre-qualification is evaluated EXCLUSIVELY on `oracle_qual_test` (split=3), disjoint from BOTH `gen_train` and `oracle_train`.
-  3) Variable-length architecture (Multi-Scale Conv1D [k=3,5,7,9,13] + BiGRU + Global Max+LogSumExp+Mean Pooling)
+  3) Variable-length architecture (Multi-Scale Conv1D [k=4,6,8,10,14] + BiGRU + Global Max+LogSumExp+Mean Pooling)
      processes arbitrary full-length RNA sequences (20..512+ nt) with ZERO truncation.
   4) 3 independent seeds per construct (21 models total) are ensembled and locked with SHA-256 digests.
 """
@@ -19,8 +19,8 @@ import concurrent.futures as cf
 import datetime as dt
 import hashlib
 import json
-import math
 import os
+import math
 from pathlib import Path
 import time
 
@@ -285,8 +285,9 @@ def main() -> None:
     t0 = time.perf_counter()
     tasks = []
 
-    # 1. Load HuR & SRSF1 from existing pnu141 RNAcompete data.npz
-    rc_npz = np.load(Path.home() / "workspace/rna-pbl/dataset/data.npz", allow_pickle=False)
+    # 1. Load HuR & SRSF1 from existing local RNAcompete data.npz
+    rc_npz_path = Path(os.environ.get("RNA_PBL_NPZ", str(ROOT / "datasets" / "rnacompete_data.npz")))
+    rc_npz = np.load(rc_npz_path, allow_pickle=False)
     rc_seq = rc_npz["seq"]        # (219934, 41) uint8
     rc_len = rc_npz["length"]     # (219934,) uint8
     rc_split = rc_npz["split"]    # 1=train_eval (27146), 3=cal_eval (5597) -> disjoint from 0=train_gen!

@@ -459,8 +459,10 @@ def build_raw_catalog(t0: float) -> tuple[list[dict], int, int]:
     # ------------------------------------------------------------------
     # 2. ENCODE_RBNS (111 human RBPs via enrichment TSV + FASTQ streaming)
     # ------------------------------------------------------------------
-    enc_meta = json.loads((OUT_DIR / "encode_rbns_uniprot_meta_cache.json").read_text())["experiments"]
-    up_meta = json.loads((OUT_DIR / "encode_rbns_uniprot_fixed.json").read_text())
+    enc_meta_p = (OUT_DIR / "encode_rbns_uniprot_meta_cache.json") if (OUT_DIR / "encode_rbns_uniprot_meta_cache.json").exists() else (ROOT / "configs" / "encode_rbns_uniprot_meta_cache.json")
+    up_meta_p = (OUT_DIR / "encode_rbns_uniprot_fixed.json") if (OUT_DIR / "encode_rbns_uniprot_fixed.json").exists() else (ROOT / "configs" / "encode_rbns_uniprot_fixed.json")
+    enc_meta = json.loads(enc_meta_p.read_text(encoding="utf-8"))["experiments"]
+    up_meta = json.loads(up_meta_p.read_text(encoding="utf-8"))
 
     ctrl_hrefs: dict[str, str] = {}
     for g, info in enc_meta.items():

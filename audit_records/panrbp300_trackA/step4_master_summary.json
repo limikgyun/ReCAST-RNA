@@ -1,7 +1,7 @@
 {
   "timestamp_utc": "2026-12-23T15:02:39.521745+00:00",
   "eval_elapsed_sec": 2898.6,
-  "pnu141_free_disk_gb": 35.75,
+  "host_free_disk_gb": 35.75,
   "n_targets": 68,
   "parquet_rows": 5440,
   "parquet_mb": 0.088,

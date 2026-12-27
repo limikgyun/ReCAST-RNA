@@ -1062,7 +1062,7 @@ def main() -> None:
     s1_raw = json.loads((STAGE1_DIR / "stage1_trust_raw_panels.json").read_text(encoding="utf-8"))
     d_meta = json.loads((DATA_DIR / "direct_5constructs_meta.json").read_text(encoding="utf-8"))
     d_npz = np.load(DATA_DIR / "direct_5constructs_locked.npz", allow_pickle=False)
-    rc_npz = np.load(Path.home() / "workspace/rna-pbl/dataset/data.npz", allow_pickle=False)
+    rc_npz = np.load(Path(os.environ.get("RNACOMPETE_NPZ", str(Path(__file__).resolve().parents[1] / "datasets" / "rnacompete_data.npz"))), allow_pickle=False)
     rc_seq, rc_len, rc_sp = rc_npz["seq"], rc_npz["length"], rc_npz["split"]
     rc_tr_idx = np.nonzero(rc_sp == 0)[0][:400]
     rc_ref_strs = ["".join(IDX_TO_BASE[int(x)] for x in rc_seq[i, : int(rc_len[i])]) for i in rc_tr_idx]

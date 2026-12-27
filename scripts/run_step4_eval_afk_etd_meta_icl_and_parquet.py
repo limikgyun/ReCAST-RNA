@@ -1123,7 +1123,7 @@ def main() -> None:
     master = {
         "timestamp_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
         "eval_elapsed_sec": round(time.perf_counter() - t0, 1),
-        "pnu141_free_disk_gb": round(free_gb, 2),
+        "host_free_disk_gb": round(free_gb, 2),
         "n_targets": len(targets),
         "parquet_rows": int(len(pq_rows)),
         "parquet_mb": round(pq_mb, 3),

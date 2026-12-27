@@ -19,6 +19,7 @@ import gzip
 import json
 import math
 import os
+import shutil
 import re
 import sys
 import time
@@ -648,7 +649,7 @@ def main() -> None:
     summary = {
         "timestamp_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
         "elapsed_sec": round(time.perf_counter() - t0, 2),
-        "pnu141_free_disk_gb": round(free_gb, 2),
+        "host_free_disk_gb": round(free_gb, 2),
         "pdb_3d_validation": {
             "n_complexes": len(pdb_rows),
             "mean_rna_interface_auroc": round(float(np.mean(rna_aucs)), 4),

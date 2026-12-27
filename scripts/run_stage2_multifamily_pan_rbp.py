@@ -4,7 +4,7 @@ on top of Stage ① (Unified Deficit-Weighted TrustResidualAdapter) + Stage +③
 
 STRICT SCIENTIFIC INTEGRITY & ZERO-LEAKAGE INVARIANTS:
   1. Uses ONLY SetA `train_gen` (split==0) and `val_gen` (split==2) probes from the Levenshtein>1 partition
-     of `~/workspace/rna-pbl/dataset/data.npz`, guaranteeing 0 sequence/edit-distance-1 overlap with the
+     of `$RNACOMPETE_NPZ`, guaranteeing 0 sequence/edit-distance-1 overlap with the
      locked HuR/SRSF1 evaluation oracles (`train_eval` split==1 and `test_B` split==4).
   2. Strictly excludes ALL Pumilio/PUF homologs in RNAcompete (e.g., Drosophila `pum` RNCMPT00046/101..105)
      and any NELF-E/RDBP homologs (plus enforces <20% 4-mer AA Jaccard similarity against all 4 held-out
@@ -249,7 +249,7 @@ def build_or_load_multifamily_corpus() -> tuple[dict[str, dict], dict]:
         for k in ("PUM1_828_1176", "PUM2_706_1059", "PUM1_MUT3_1", "NELFE_70nt")
     }
 
-    inputs_dir = Path.home() / "workspace/rna-pbl/inputs"
+    inputs_dir = Path(os.environ.get("RNACOMPETE_INPUTS_DIR", str(Path(__file__).resolve().parents[1] / "datasets" / "rnacompete_inputs")))
     xlsx_path = inputs_dir / "Ray_clone.xlsx"
     norm_path = inputs_dir / "norm_data.txt.gz"
 
@@ -288,7 +288,7 @@ def build_or_load_multifamily_corpus() -> tuple[dict[str, dict], dict]:
             "col_idx": norm_col_map[aid],
         })
 
-    rc = np.load(Path.home() / "workspace/rna-pbl/dataset/data.npz", allow_pickle=False)
+    rc = np.load(Path(os.environ.get("RNACOMPETE_NPZ", str(Path(__file__).resolve().parents[1] / "datasets" / "rnacompete_data.npz"))), allow_pickle=False)
     rc_seq, rc_len, rc_sp = rc["seq"], rc["length"], rc["split"]
     probe_lookup: dict[str, tuple[int, np.ndarray, int]] = {}
     local_idx = 0
@@ -989,7 +989,7 @@ def main() -> None:
 
     d_meta = json.loads((DATA_DIR / "direct_5constructs_meta.json").read_text(encoding="utf-8"))
     d_npz = np.load(DATA_DIR / "direct_5constructs_locked.npz", allow_pickle=False)
-    rc_npz = np.load(Path.home() / "workspace/rna-pbl/dataset/data.npz", allow_pickle=False)
+    rc_npz = np.load(Path(os.environ.get("RNACOMPETE_NPZ", str(Path(__file__).resolve().parents[1] / "datasets" / "rnacompete_data.npz"))), allow_pickle=False)
     rc_seq, rc_len, rc_sp = rc_npz["seq"], rc_npz["length"], rc_npz["split"]
     rc_tr_idx = np.nonzero(rc_sp == 0)[0][:400]
     rc_ref_strs = ["".join(IDX_TO_BASE[int(x)] for x in rc_seq[i, : int(rc_len[i])]) for i in rc_tr_idx]

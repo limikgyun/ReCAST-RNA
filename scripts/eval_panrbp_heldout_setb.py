@@ -53,7 +53,7 @@ def main() -> None:
     seen_all = {cid for fam_list in audit["construct_ids_by_family"].values() for cid in fam_list}
     seen_aids = {cid.split("_")[-1] for cid in seen_all}
 
-    inputs_dir = Path.home() / "workspace/rna-pbl/inputs"
+    inputs_dir = Path(os.environ.get("RNACOMPETE_INPUTS_DIR", str(Path(__file__).resolve().parents[1] / "datasets" / "rnacompete_inputs")))
     wanted = {aid for aid, _, _ in HELDOUT_SETB_RBPS}
     assert len(wanted & seen_aids) == 0, f"Overlap detected: {wanted & seen_aids}"
 
@@ -71,7 +71,7 @@ def main() -> None:
                 valid_targets.append((aid, name, fam, aa, col_map[aid]))
 
     # Load STRICTLY SetB probes (split == 4 AND near_a == False -> Levenshtein > 1 from ALL SetA training probes!)
-    rc = np.load(Path.home() / "workspace/rna-pbl/dataset/data.npz", allow_pickle=False)
+    rc = np.load(Path(os.environ.get("RNACOMPETE_NPZ", str(Path(__file__).resolve().parents[1] / "datasets" / "rnacompete_data.npz"))), allow_pickle=False)
     rc_seq, rc_len, rc_sp, rc_near = rc["seq"], rc["length"], rc["split"], rc["near_a"]
     setb_lookup = {}
     setb_arrs = []

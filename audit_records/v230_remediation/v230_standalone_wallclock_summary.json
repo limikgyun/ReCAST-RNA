@@ -1,0 +1,46 @@
+{
+  "n_targets": 68,
+  "elapsed_wall_sec": 448.84,
+  "gpus": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "mb100": {
+    "mean_n_seqs": 100.0,
+    "mean_p1_sec": 0.095,
+    "mean_t5_sec": 0.084,
+    "mean_n0_no_t5_sec": 0.111,
+    "mean_n5_no_t5_sec": 0.776,
+    "mean_n16_no_t5_sec": 2.711,
+    "mean_total_n0_incl_t5_sec": 0.195,
+    "mean_total_n5_incl_t5_sec": 0.861,
+    "mean_total_n16_incl_t5_sec": 2.796,
+    "median_total_n16_incl_t5_sec": 2.022
+  },
+  "mb300": {
+    "mean_n_seqs": 281.1,
+    "mean_p1_sec": 0.26,
+    "mean_t5_sec": 0.182,
+    "mean_n0_no_t5_sec": 0.291,
+    "mean_n5_no_t5_sec": 2.006,
+    "mean_n16_no_t5_sec": 7.194,
+    "mean_total_n0_incl_t5_sec": 0.473,
+    "mean_total_n5_incl_t5_sec": 2.188,
+    "mean_total_n16_incl_t5_sec": 7.376,
+    "median_total_n16_incl_t5_sec": 4.999
+  },
+  "mb400": {
+    "mean_n_seqs": 381.1,
+    "mean_p1_sec": 0.35,
+    "mean_t5_sec": 0.238,
+    "mean_n0_no_t5_sec": 0.39,
+    "mean_n5_no_t5_sec": 2.834,
+    "mean_n16_no_t5_sec": 9.845,
+    "mean_total_n0_incl_t5_sec": 0.628,
+    "mean_total_n5_incl_t5_sec": 3.071,
+    "mean_total_n16_incl_t5_sec": 10.082,
+    "median_total_n16_incl_t5_sec": 6.81
+  }
+}

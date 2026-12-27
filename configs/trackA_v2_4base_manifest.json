@@ -1,0 +1,32 @@
+{
+  "track": "Track A+ (ReCAST-AFK)",
+  "excluded_by_design": [
+    "pfnet/GenerRNA"
+  ],
+  "bases": {
+    "Base-1": {
+      "name": "RNAtranslator",
+      "paradigm": "Autoregressive Seq2Seq (T5)",
+      "path": "./external/rnatranslator",
+      "status": "VERIFIED"
+    },
+    "Base-2": {
+      "name": "ProRB-Pretrain Mode-A",
+      "paradigm": "Bidirectional Masked Diffusion (MDLM)",
+      "path": "./external/prorb_pretrain",
+      "status": "VERIFIED"
+    },
+    "Base-3": {
+      "name": "StructRFM + ViennaRNA",
+      "paradigm": "Secondary-Structure-Conditioned RNA LM + Thermodynamic Inverse Folding",
+      "path": "./external/workspace/rna-pbl/.cache/structrfm-5fca714b/model.safetensors",
+      "status": "VERIFIED"
+    },
+    "Base-4": {
+      "name": "AptaTrans (Apta-MCTS)",
+      "paradigm": "Interaction-Guided Monte Carlo Tree Search",
+      "path": "./external/aptatrans",
+      "status": "VERIFIED"
+    }
+  }
+}

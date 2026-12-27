@@ -1,7 +1,7 @@
 {
   "timestamp_utc": "2026-12-23T14:03:43.024315+00:00",
   "elapsed_sec": 177.9,
-  "pnu141_free_disk_gb": 35.75,
+  "host_free_disk_gb": 35.75,
   "icl_bank_mb_cleaned": 0.0,
   "meta_icl_runs": [
     {

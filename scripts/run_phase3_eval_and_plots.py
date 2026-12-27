@@ -530,7 +530,7 @@ def main() -> None:
     qual = json.loads((ROOT / "results" / "phase1b" / "phase1b_isolated_oracles_qualification.json").read_text(encoding="utf-8"))
     d_meta = json.loads((DATA_DIR / "direct_5constructs_meta.json").read_text(encoding="utf-8"))
     d_npz = np.load(DATA_DIR / "direct_5constructs_locked.npz", allow_pickle=False)
-    rc_npz = np.load(Path.home() / "workspace/rna-pbl/dataset/data.npz", allow_pickle=False)
+    rc_npz = np.load(Path(os.environ.get("RNACOMPETE_NPZ", str(Path(__file__).resolve().parents[1] / "datasets" / "rnacompete_data.npz"))), allow_pickle=False)
 
     # Extract subsample of training reference strings (up to 400 per Seen RBP) for Novelty min-edit-distance check
     rc_tr_idx = np.nonzero(rc_npz["split"] == 0)[0][:400]

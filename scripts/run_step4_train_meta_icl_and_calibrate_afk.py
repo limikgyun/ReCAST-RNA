@@ -652,7 +652,7 @@ def main() -> None:
     step4b_sum = {
         "timestamp_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
         "elapsed_sec": round(time.perf_counter() - t_all, 1),
-        "pnu141_free_disk_gb": round(free_gb, 2),
+        "host_free_disk_gb": round(free_gb, 2),
         "icl_bank_mb_cleaned": round(bank_mb, 2),
         "meta_icl_runs": tr_summary,
         "selection_cal_constructs": [

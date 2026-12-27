@@ -20,6 +20,7 @@ import json
 import math
 import multiprocessing as mp
 import os
+import shutil
 import sys
 import time
 from collections import Counter, defaultdict
@@ -425,7 +426,7 @@ def main() -> None:
     summary = {
         "timestamp_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
         "elapsed_sec": round(time.perf_counter() - t0, 2),
-        "pnu141_free_disk_gb": round(free_gb, 2),
+        "host_free_disk_gb": round(free_gb, 2),
         "n_targets": len(qual_ids),
         "total_raw_drafts_generated": len(qual_ids) * 4 * 100,
         "native_length_distribution": {str(k): int(v) for k, v in sorted(len_dist.items())},

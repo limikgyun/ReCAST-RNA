@@ -218,5 +218,69 @@ class TestAdaptiveNScaling(unittest.TestCase):
         self.assertGreaterEqual(b2_share_96, 0.15, f"Base-2 unfairly suppressed: {b2_share_96:.3f}")
 
 
+
+
+class TestV233CameraReadyRegression(unittest.TestCase):
+    def test_ncrna_detector_catches_1_to_2nt_mutated_fragments(self) -> None:
+        from recast_rna.trajectory_compression import detect_housekeeping_ncrna_class
+
+        cand093_5s = "GGGUCCGGCCAUACCAGCCUGAACGCGCCCGAUCUCGUCUGAUCUCGGAAGCUAAGCAGGGUCGGGCCUG"
+        cand098_58s = "CGACUCUCAGCGAUGGAUGUCUUGGCUCGCGCGACGAUGAAGAACGCAGCGAAGUGCGAGACGCAGUGUG"
+        cand087_trna = "GCCCGGAUAGCUCAGCUGUAGAGUAUGAUUCUUAAAACUCAGUCCCUU"
+        cand071_trna = "AGCGGGGUGGCGCAGCGGAAGCGUGCUGGGCCCAUAACCCAGAGGUCGAUGGAUCGAAACCAUCGUCUAC"
+        cand007_5s = "GGAUUCGAUCAUACCAGCACUAAACCACCGGAUCCCAUCAGAACUCCG"
+        self.assertEqual(detect_housekeeping_ncrna_class(cand093_5s), "5S_rRNA")
+        self.assertEqual(detect_housekeeping_ncrna_class(cand098_58s), "5.8S_rRNA")
+        self.assertEqual(detect_housekeeping_ncrna_class(cand087_trna), "tRNA_like")
+        self.assertEqual(detect_housekeeping_ncrna_class(cand071_trna), "tRNA_like")
+        self.assertEqual(detect_housekeeping_ncrna_class(cand007_5s), "5S_rRNA")
+        self.assertEqual(detect_housekeeping_ncrna_class(cand093_5s, allow_mismatches=False), "")
+        real_puf4 = "AUGUUAGUGAAAAAUUGUAGUUUCUAUUAAGUGUUAACUUUUCUACAG"
+        real_nelfe = "AUGUUAGAGGGAAUGAGGAGGAUGUGGUGAAGGUUGAGGUAAAGUUGCAGCAGGAGGAUGGUAGAUCGAU"
+        self.assertEqual(detect_housekeeping_ncrna_class(real_puf4), "")
+        self.assertEqual(detect_housekeeping_ncrna_class(real_nelfe), "")
+
+    def test_portable_external_dir_resolution(self) -> None:
+        import tempfile
+        from recast_rna.backbone_loader import resolve_external_subdir
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "rnafm_config_portable").mkdir()
+            (root / "prorb_src_portable").mkdir()
+            r_cfg = resolve_external_subdir(root, ("symlinks/rnafm_config", "rnafm_config", "rnafm_config_portable"))
+            p_src = resolve_external_subdir(root, ("symlinks/prorb_src", "prorb_pretrain/src", "prorb_src_portable"))
+            self.assertEqual(r_cfg.name, "rnafm_config_portable")
+            self.assertEqual(p_src.name, "prorb_src_portable")
+
+    def test_cli_generator_auto_pool_size_defaults(self) -> None:
+        from recast_rna.cli import build_parser, resolve_default_pool_size
+
+        self.assertEqual(resolve_default_pool_size(None, "panrbp300-adaptive-n", "base1"), 100)
+        self.assertEqual(resolve_default_pool_size(None, "panrbp300-adaptive-n", "mb100"), 100)
+        self.assertEqual(resolve_default_pool_size(None, "panrbp300-adaptive-n", "zeropred-mb300"), 300)
+        self.assertEqual(resolve_default_pool_size(None, "panrbp300-adaptive-n", "mb400"), 400)
+        self.assertEqual(resolve_default_pool_size(64, "panrbp300-adaptive-n", "zeropred-mb300"), 64)
+        parser = build_parser()
+        ns = parser.parse_args(["design", "--fasta", "x.fa", "--mode", "panrbp300-adaptive-n", "--generators", "mb400"])
+        self.assertIsNone(ns.pool_size)
+        self.assertEqual(ns.generators, "mb400")
+
+    def test_afk_etd_null_device_key_and_length(self) -> None:
+        afk_src = (Path(__file__).resolve().parents[1] / "src/recast_rna/afk_etd.py").read_text(encoding="utf-8")
+        self.assertIn("null_key = str(dev)", afk_src)
+        self.assertIn("(len(s_aa) + 3) // 4", afk_src)
+
+    def test_structure_coupled_residual_default_param_count(self) -> None:
+        from recast_rna.remasking_gate import NonMonotonicRemaskingGate
+        from recast_rna.structure_coupled_memory import StructureCoupledTrustResidualAdapter
+
+        gate = NonMonotonicRemaskingGate(hidden_dim=64, num_groups=6, gate_hidden_dim=64)
+        res = StructureCoupledTrustResidualAdapter()
+        self.assertEqual(sum(p.numel() for p in gate.parameters()), 6145)
+        self.assertEqual(sum(p.numel() for p in res.parameters()), 418433)
+        self.assertEqual(sum(p.numel() for p in gate.parameters()) + sum(p.numel() for p in res.parameters()), 424578)
+
+
 if __name__ == "__main__":
     unittest.main()

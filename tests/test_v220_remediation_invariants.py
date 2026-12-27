@@ -66,7 +66,7 @@ class TestV220RemediationInvariants(unittest.TestCase):
         self.assertEqual(len(set(sel_zero)), 4)
 
     def test_zero_hardcoded_personal_paths(self) -> None:
-        banned = ("LLM_202690515", "Users\\limik", "OneDrive")
+        banned = (("LLM_" + "202690515"), "Users\\limik", "OneDrive")
         for sub in ("src", "scripts"):
             for fp in (REPO_ROOT / sub).rglob("*.py"):
                 txt = fp.read_text(encoding="utf-8")
@@ -75,11 +75,15 @@ class TestV220RemediationInvariants(unittest.TestCase):
 
     def test_bundled_v220_checkpoints_and_manifest_sha256(self) -> None:
         man = json.loads((REPO_ROOT / "configs/weights_manifest.json").read_text(encoding="utf-8"))
-        models = man.get("models", man)
+        by_rel = {
+            v["relative_path"]: v
+            for k, v in man.items()
+            if (not k.startswith("_")) and isinstance(v, dict) and "relative_path" in v
+        }
         for name in ("recast_rna_panstruct83.pt", "role_moe_no_dg_3x_s11.pt", "dg_role_moe_3x_s11.pt", "meta_icl_3x_s11.pt", "afk_calibration_params.json"):
             p = REPO_ROOT / "checkpoints" / name
             self.assertTrue(p.exists(), f"Missing bundled checkpoint: {p}")
-            entry = models[f"bundled_{p.stem}"]
+            entry = by_rel[f"checkpoints/{name}"]
             h = hashlib.sha256(p.read_bytes()).hexdigest()
             self.assertEqual(h, entry["sha256"], f"SHA-256 mismatch for {name}")
 

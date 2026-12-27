@@ -531,6 +531,9 @@ class _ManifoldResidualBase(nn.Module):
         if l_r >= 12:
             helix[:, 1:, :-1] = helix[:, 1:, :-1] + 0.5 * pair_coupling_opt[:, :-1, 1:]
             helix[:, :-1, 1:] = helix[:, :-1, 1:] + 0.5 * pair_coupling_opt[:, 1:, :-1]
+        idx_r = torch.arange(l_r, device=helix.device)
+        loop_sep_mask = (idx_r.unsqueeze(0) - idx_r.unsqueeze(1)).abs() >= 4
+        helix = helix * loop_sep_mask.unsqueeze(0).to(helix.dtype)
         top_hk = float(l_r) * helix.max(dim=-1).values
         h_q90 = float(torch.quantile(top_hk.reshape(-1).to(torch.float32), 0.90).item())
         logit_rho = 3.20 * (h_q90 - 5.15) + 3.00 * (rho_e - 0.32)

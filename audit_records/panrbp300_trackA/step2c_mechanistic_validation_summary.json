@@ -1,7 +1,7 @@
 {
   "timestamp_utc": "2026-12-23T10:23:05.614681+00:00",
   "elapsed_sec": 151.22,
-  "pnu141_free_disk_gb": 36.01,
+  "host_free_disk_gb": 36.01,
   "pdb_3d_validation": {
     "n_complexes": 40,
     "mean_rna_interface_auroc": 0.5088,

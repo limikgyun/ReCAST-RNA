@@ -335,6 +335,7 @@ def select_debiased_wetlab_portfolio(
     min_edit_ratio: float = 0.18,
     lambda_struct: float = 0.22,
     lambda_src: float = 0.20,
+    filter_ncrna: bool = False,
 ) -> Tuple[List[int], np.ndarray]:
     """
     De-biased cross-generator evidence scoring & greedy submodular nested wet-lab portfolio.
@@ -376,9 +377,12 @@ def select_debiased_wetlab_portfolio(
     logits = np.clip(0.85 * score_ev - epist_shift, -20.0, 20.0)
     u_ev = 1.0 / (1.0 + np.exp(-logits))
 
+    from .trajectory_compression import is_housekeeping_ncrna_like
+
     comp_tier = [_TIER_ORDER[strict_biological_comp_gate(s)[0]] for s in seqs]
+    ncrna_flags = [bool(filter_ncrna and is_housekeeping_ncrna_like(s)) for s in seqs]
     init_dist = max(1, int(round(seq_len * float(min_edit_ratio))))
-    phases = [
+    base_phases = [
         (0, init_dist),
         (1, init_dist),
         (1, max(1, init_dist // 2)),
@@ -386,6 +390,13 @@ def select_debiased_wetlab_portfolio(
         (2, 1),
         (2, 0),
     ]
+    # Explicit priority tier barrier: when filter_ncrna=True, fill all non-ncRNA slots first
+    # before falling back to housekeeping ncRNA candidates only if pool size requires it.
+    phases = (
+        [(mt, md, False) for (mt, md) in base_phases] + [(mt, md, True) for (mt, md) in base_phases]
+        if filter_ncrna
+        else [(mt, md, True) for (mt, md) in base_phases]
+    )
 
     selected: List[int] = []
     selected_set: Set[int] = set()
@@ -393,12 +404,12 @@ def select_debiased_wetlab_portfolio(
     bin_mass = [0.0, 0.0, 0.0, 0.0]
     src_mass: Dict[str, float] = {}
 
-    for max_tier, min_d in phases:
+    for max_tier, min_d, allow_ncrna in phases:
         while len(selected) < k_eff:
             best_i = -1
             best_gain = -1e18
             for i in range(n):
-                if i in selected_set or comp_tier[i] > max_tier:
+                if i in selected_set or comp_tier[i] > max_tier or (ncrna_flags[i] and not allow_ncrna):
                     continue
                 s = seqs[i]
                 if min_d >= 1 and s in seen_strs:

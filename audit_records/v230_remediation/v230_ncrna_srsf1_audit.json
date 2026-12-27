@@ -1,0 +1,886 @@
+{
+  "score_col_used": "ranking_score",
+  "ncrna_per_target": {
+    "ELAVL1_HuR": {
+      "pool_ncrna_count": 0,
+      "top10_guarded_ncrna_count": 0,
+      "top10_ncrna_entries": []
+    },
+    "SRSF1": {
+      "pool_ncrna_count": 0,
+      "top10_guarded_ncrna_count": 0,
+      "top10_ncrna_entries": []
+    },
+    "PUF4_537_888": {
+      "pool_ncrna_count": 2,
+      "top10_guarded_ncrna_count": 2,
+      "top10_ncrna_entries": [
+        {
+          "cand": "PUF4_537_888_ReCAST-RNA_PanStruct83_cand024",
+          "class": "U6_snRNA",
+          "c_traj": 2.295,
+          "valid_hit": false
+        },
+        {
+          "cand": "PUF4_537_888_ReCAST-RNA_PanStruct83_cand093",
+          "class": "5S_rRNA",
+          "c_traj": 1.821,
+          "valid_hit": false
+        }
+      ]
+    },
+    "PUM1_828_1176": {
+      "pool_ncrna_count": 2,
+      "top10_guarded_ncrna_count": 2,
+      "top10_ncrna_entries": [
+        {
+          "cand": "PUM1_828_1176_ReCAST-RNA_PanStruct83_cand024",
+          "class": "U6_snRNA",
+          "c_traj": 2.624,
+          "valid_hit": false
+        },
+        {
+          "cand": "PUM1_828_1176_ReCAST-RNA_PanStruct83_cand087",
+          "class": "tRNA_like",
+          "c_traj": 2.298,
+          "valid_hit": false
+        }
+      ]
+    },
+    "PUM2_706_1059": {
+      "pool_ncrna_count": 1,
+      "top10_guarded_ncrna_count": 1,
+      "top10_ncrna_entries": [
+        {
+          "cand": "PUM2_706_1059_ReCAST-RNA_PanStruct83_cand024",
+          "class": "U6_snRNA",
+          "c_traj": 1.189,
+          "valid_hit": false
+        }
+      ]
+    },
+    "PUM1_MUT3_1": {
+      "pool_ncrna_count": 2,
+      "top10_guarded_ncrna_count": 2,
+      "top10_ncrna_entries": [
+        {
+          "cand": "PUM1_MUT3_1_ReCAST-RNA_PanStruct83_cand024",
+          "class": "U6_snRNA",
+          "c_traj": 2.607,
+          "valid_hit": false
+        },
+        {
+          "cand": "PUM1_MUT3_1_ReCAST-RNA_PanStruct83_cand087",
+          "class": "tRNA_like",
+          "c_traj": 2.206,
+          "valid_hit": false
+        }
+      ]
+    },
+    "NELFE_70nt": {
+      "pool_ncrna_count": 2,
+      "top10_guarded_ncrna_count": 2,
+      "top10_ncrna_entries": [
+        {
+          "cand": "NELFE_70nt_ReCAST-RNA_PanStruct83_cand070",
+          "class": "5.8S_rRNA",
+          "c_traj": 13.651,
+          "valid_hit": false
+        },
+        {
+          "cand": "NELFE_70nt_ReCAST-RNA_PanStruct83_cand024",
+          "class": "U6_snRNA",
+          "c_traj": 9.982,
+          "valid_hit": false
+        }
+      ]
+    }
+  },
+  "total_top10_ncrna_across_7targets": 9,
+  "pum1_pum2_top10_overlap_guarded": 1,
+  "pum1_pum2_top10_overlap_after_ncrna_filter": 1,
+  "recast_guarded_vs_ncrna_filter": {
+    "ELAVL1_HuR": {
+      "guarded_hit10_pct": 60.0,
+      "guarded_hit25_pct": 44.0,
+      "guarded_hit50_pct": 46.0,
+      "guarded_hit100_pct": 32.0,
+      "ncrna_filtered_hit10_pct": 60.0,
+      "ncrna_filtered_hit25_pct": 44.0,
+      "ncrna_filtered_hit50_pct": 46.0
+    },
+    "SRSF1": {
+      "guarded_hit10_pct": 10.0,
+      "guarded_hit25_pct": 24.0,
+      "guarded_hit50_pct": 36.0,
+      "guarded_hit100_pct": 33.0,
+      "ncrna_filtered_hit10_pct": 10.0,
+      "ncrna_filtered_hit25_pct": 24.0,
+      "ncrna_filtered_hit50_pct": 36.0
+    },
+    "PUF4_537_888": {
+      "guarded_hit10_pct": 40.0,
+      "guarded_hit25_pct": 20.0,
+      "guarded_hit50_pct": 20.0,
+      "guarded_hit100_pct": 13.0,
+      "ncrna_filtered_hit10_pct": 40.0,
+      "ncrna_filtered_hit25_pct": 20.0,
+      "ncrna_filtered_hit50_pct": 20.0
+    },
+    "PUM1_828_1176": {
+      "guarded_hit10_pct": 50.0,
+      "guarded_hit25_pct": 44.0,
+      "guarded_hit50_pct": 36.0,
+      "guarded_hit100_pct": 21.0,
+      "ncrna_filtered_hit10_pct": 70.0,
+      "ncrna_filtered_hit25_pct": 44.0,
+      "ncrna_filtered_hit50_pct": 36.0
+    },
+    "PUM2_706_1059": {
+      "guarded_hit10_pct": 80.0,
+      "guarded_hit25_pct": 64.0,
+      "guarded_hit50_pct": 62.0,
+      "guarded_hit100_pct": 47.0,
+      "ncrna_filtered_hit10_pct": 90.0,
+      "ncrna_filtered_hit25_pct": 68.0,
+      "ncrna_filtered_hit50_pct": 64.0
+    },
+    "PUM1_MUT3_1": {
+      "guarded_hit10_pct": 20.0,
+      "guarded_hit25_pct": 20.0,
+      "guarded_hit50_pct": 12.0,
+      "guarded_hit100_pct": 9.0,
+      "ncrna_filtered_hit10_pct": 30.0,
+      "ncrna_filtered_hit25_pct": 20.0,
+      "ncrna_filtered_hit50_pct": 12.0
+    },
+    "NELFE_70nt": {
+      "guarded_hit10_pct": 0.0,
+      "guarded_hit25_pct": 8.0,
+      "guarded_hit50_pct": 6.0,
+      "guarded_hit100_pct": 5.0,
+      "ncrna_filtered_hit10_pct": 0.0,
+      "ncrna_filtered_hit25_pct": 8.0,
+      "ncrna_filtered_hit50_pct": 6.0
+    }
+  },
+  "summary_means": {
+    "seen_hit10_guarded": 36.67,
+    "seen_hit10_ncrna_filtered": 36.67,
+    "puf_hit10_guarded": 50.0,
+    "puf_hit10_ncrna_filtered": 63.33,
+    "wt_puf_hit10_guarded": 65.0,
+    "wt_puf_hit10_ncrna_filtered": 80.0,
+    "all7_hit10_guarded": 37.14,
+    "all7_hit10_ncrna_filtered": 42.86
+  },
+  "srsf1_antiranking_audit": {
+    "pool_valid_noncollapsed": 85,
+    "pool_valid_binders": 33,
+    "top10_guarded_valid_binders": 1,
+    "mean_ctraj_valid_binders": -0.2081,
+    "mean_ctraj_valid_nonbinders": -0.2014,
+    "mean_u_frac_top10_guarded": 0.3585,
+    "mean_ag_frac_top10_guarded": 0.539,
+    "mean_u_frac_valid_binders": 0.1929,
+    "mean_ag_frac_valid_binders": 0.6452,
+    "spearman_ctraj_vs_oracle_rho": -0.1787,
+    "spearman_ctraj_vs_oracle_p": 0.10173363373785868
+  },
+  "expR4A_guarded_per_target": {
+    "frozen_w0": {
+      "p2_self_planning": {
+        "ELAVL1_HuR": {
+          "valid_hit@10": 36.67,
+          "valid_hit@100": 18.67
+        },
+        "SRSF1": {
+          "valid_hit@10": 0.0,
+          "valid_hit@100": 4.0
+        },
+        "PUF4_537_888": {
+          "valid_hit@10": 0.0,
+          "valid_hit@100": 3.67
+        },
+        "PUM1_828_1176": {
+          "valid_hit@10": 3.33,
+          "valid_hit@100": 4.0
+        },
+        "PUM2_706_1059": {
+          "valid_hit@10": 20.0,
+          "valid_hit@100": 21.0
+        },
+        "PUM1_MUT3_1": {
+          "valid_hit@10": 0.0,
+          "valid_hit@100": 5.0
+        },
+        "NELFE_70nt": {
+          "valid_hit@10": 0.0,
+          "valid_hit@100": 0.0
+        }
+      },
+      "codr_scalar_drift": {
+        "ELAVL1_HuR": {
+          "valid_hit@10": 33.33,
+          "valid_hit@100": 18.67
+        },
+        "SRSF1": {
+          "valid_hit@10": 0.0,
+          "valid_hit@100": 2.67
+        },
+        "PUF4_537_888": {
+          "valid_hit@10": 0.0,
+          "valid_hit@100": 4.33
+        },
+        "PUM1_828_1176": {
+          "valid_hit@10": 6.67,
+          "valid_hit@100": 6.33
+        },
+        "PUM2_706_1059": {
+          "valid_hit@10": 13.33,
+          "valid_hit@100": 25.33
+        },
+        "PUM1_MUT3_1": {
+          "valid_hit@10": 3.33,
+          "valid_hit@100": 6.33
+        },
+        "NELFE_70nt": {
+          "valid_hit@10": 0.0,
+          "valid_hit@100": 0.0
+        }
+      },
+      "codr_kpartition": {
+        "ELAVL1_HuR": {
+          "valid_hit@10": 26.67,
+          "valid_hit@100": 25.67
+        },
+        "SRSF1": {
+          "valid_hit@10": 3.33,
+          "valid_hit@100": 16.33
+        },
+        "PUF4_537_888": {
+          "valid_hit@10": 6.67,
+          "valid_hit@100": 2.0
+        },
+        "PUM1_828_1176": {
+          "valid_hit@10": 6.67,
+          "valid_hit@100": 3.67
+        },
+        "PUM2_706_1059": {
+          "valid_hit@10": 23.33,
+          "valid_hit@100": 15.67
+        },
+        "PUM1_MUT3_1": {
+          "valid_hit@10": 0.0,
+          "valid_hit@100": 1.0
+        },
+        "NELFE_70nt": {
+          "valid_hit@10": 0.0,
+          "valid_hit@100": 0.0
+        }
+      }
+    },
+    "matched_w050": {
+      "p2_self_planning": {
+        "ELAVL1_HuR": {
+          "valid_hit@10": 100.0,
+          "valid_hit@100": 30.33
+        },
+        "SRSF1": {
+          "valid_hit@10": 100.0,
+          "valid_hit@100": 25.67
+        },
+        "PUF4_537_888": {
+          "valid_hit@10": 0.0,
+          "valid_hit@100": 3.67
+        },
+        "PUM1_828_1176": {
+          "valid_hit@10": 0.0,
+          "valid_hit@100": 5.67
+        },
+        "PUM2_706_1059": {
+          "valid_hit@10": 20.0,
+          "valid_hit@100": 19.0
+        },
+        "PUM1_MUT3_1": {
+          "valid_hit@10": 0.0,
+          "valid_hit@100": 3.33
+        },
+        "NELFE_70nt": {
+          "valid_hit@10": 0.0,
+          "valid_hit@100": 0.0
+        }
+      },
+      "codr_scalar_drift": {
+        "ELAVL1_HuR": {
+          "valid_hit@10": 83.33,
+          "valid_hit@100": 38.67
+        },
+        "SRSF1": {
+          "valid_hit@10": 83.33,
+          "valid_hit@100": 16.67
+        },
+        "PUF4_537_888": {
+          "valid_hit@10": 0.0,
+          "valid_hit@100": 3.33
+        },
+        "PUM1_828_1176": {
+          "valid_hit@10": 0.0,
+          "valid_hit@100": 5.67
+        },
+        "PUM2_706_1059": {
+          "valid_hit@10": 16.67,
+          "valid_hit@100": 23.33
+        },
+        "PUM1_MUT3_1": {
+          "valid_hit@10": 3.33,
+          "valid_hit@100": 4.33
+        },
+        "NELFE_70nt": {
+          "valid_hit@10": 0.0,
+          "valid_hit@100": 0.33
+        }
+      },
+      "codr_kpartition": {
+        "ELAVL1_HuR": {
+          "valid_hit@10": 60.0,
+          "valid_hit@100": 29.33
+        },
+        "SRSF1": {
+          "valid_hit@10": 73.33,
+          "valid_hit@100": 21.33
+        },
+        "PUF4_537_888": {
+          "valid_hit@10": 6.67,
+          "valid_hit@100": 2.0
+        },
+        "PUM1_828_1176": {
+          "valid_hit@10": 0.0,
+          "valid_hit@100": 3.33
+        },
+        "PUM2_706_1059": {
+          "valid_hit@10": 23.33,
+          "valid_hit@100": 14.67
+        },
+        "PUM1_MUT3_1": {
+          "valid_hit@10": 0.0,
+          "valid_hit@100": 0.67
+        },
+        "NELFE_70nt": {
+          "valid_hit@10": 0.0,
+          "valid_hit@100": 1.0
+        }
+      }
+    },
+    "const_w100": {
+      "p2_self_planning": {
+        "ELAVL1_HuR": {
+          "valid_hit@10": 100.0,
+          "valid_hit@100": 24.0
+        },
+        "SRSF1": {
+          "valid_hit@10": 100.0,
+          "valid_hit@100": 17.33
+        },
+        "PUF4_537_888": {
+          "valid_hit@10": 0.0,
+          "valid_hit@100": 3.33
+        },
+        "PUM1_828_1176": {
+          "valid_hit@10": 0.0,
+          "valid_hit@100": 5.0
+        },
+        "PUM2_706_1059": {
+          "valid_hit@10": 13.33,
+          "valid_hit@100": 17.33
+        },
+        "PUM1_MUT3_1": {
+          "valid_hit@10": 0.0,
+          "valid_hit@100": 4.0
+        },
+        "NELFE_70nt": {
+          "valid_hit@10": 0.0,
+          "valid_hit@100": 0.0
+        }
+      },
+      "codr_scalar_drift": {
+        "ELAVL1_HuR": {
+          "valid_hit@10": 63.33,
+          "valid_hit@100": 18.67
+        },
+        "SRSF1": {
+          "valid_hit@10": 93.33,
+          "valid_hit@100": 16.0
+        },
+        "PUF4_537_888": {
+          "valid_hit@10": 0.0,
+          "valid_hit@100": 3.33
+        },
+        "PUM1_828_1176": {
+          "valid_hit@10": 6.67,
+          "valid_hit@100": 5.67
+        },
+        "PUM2_706_1059": {
+          "valid_hit@10": 16.67,
+          "valid_hit@100": 23.67
+        },
+        "PUM1_MUT3_1": {
+          "valid_hit@10": 3.33,
+          "valid_hit@100": 4.0
+        },
+        "NELFE_70nt": {
+          "valid_hit@10": 0.0,
+          "valid_hit@100": 0.0
+        }
+      },
+      "codr_kpartition": {
+        "ELAVL1_HuR": {
+          "valid_hit@10": 60.0,
+          "valid_hit@100": 22.0
+        },
+        "SRSF1": {
+          "valid_hit@10": 73.33,
+          "valid_hit@100": 24.0
+        },
+        "PUF4_537_888": {
+          "valid_hit@10": 6.67,
+          "valid_hit@100": 1.67
+        },
+        "PUM1_828_1176": {
+          "valid_hit@10": 0.0,
+          "valid_hit@100": 4.0
+        },
+        "PUM2_706_1059": {
+          "valid_hit@10": 23.33,
+          "valid_hit@100": 14.33
+        },
+        "PUM1_MUT3_1": {
+          "valid_hit@10": 0.0,
+          "valid_hit@100": 0.67
+        },
+        "NELFE_70nt": {
+          "valid_hit@10": 0.0,
+          "valid_hit@100": 2.0
+        }
+      }
+    }
+  },
+  "dinucleotide_shuffled_ugua10_enrichment_1000x": {
+    "ReCAST-RNA_PanStruct83": {
+      "ELAVL1_HuR": {
+        "obs_ugua10_pct": 20.0,
+        "dinuc_expected_pct": 43.7,
+        "dinuc_sd_pct": 13.6,
+        "fold_enrichment": 0.46,
+        "empirical_p": 0.986
+      },
+      "SRSF1": {
+        "obs_ugua10_pct": 40.0,
+        "dinuc_expected_pct": 28.6,
+        "dinuc_sd_pct": 13.1,
+        "fold_enrichment": 1.4,
+        "empirical_p": 0.305
+      },
+      "PUF4_537_888": {
+        "obs_ugua10_pct": 40.0,
+        "dinuc_expected_pct": 25.3,
+        "dinuc_sd_pct": 11.4,
+        "fold_enrichment": 1.58,
+        "empirical_p": 0.192
+      },
+      "PUM1_828_1176": {
+        "obs_ugua10_pct": 30.0,
+        "dinuc_expected_pct": 34.0,
+        "dinuc_sd_pct": 12.8,
+        "fold_enrichment": 0.88,
+        "empirical_p": 0.757
+      },
+      "PUM2_706_1059": {
+        "obs_ugua10_pct": 60.0,
+        "dinuc_expected_pct": 36.2,
+        "dinuc_sd_pct": 12.7,
+        "fold_enrichment": 1.66,
+        "empirical_p": 0.068
+      },
+      "PUM1_MUT3_1": {
+        "obs_ugua10_pct": 20.0,
+        "dinuc_expected_pct": 25.2,
+        "dinuc_sd_pct": 12.7,
+        "fold_enrichment": 0.79,
+        "empirical_p": 0.791
+      },
+      "NELFE_70nt": {
+        "obs_ugua10_pct": 10.0,
+        "dinuc_expected_pct": 14.1,
+        "dinuc_sd_pct": 10.1,
+        "fold_enrichment": 0.71,
+        "empirical_p": 0.813
+      }
+    },
+    "Monotonic_FT-ProRB_PanStruct83": {
+      "ELAVL1_HuR": {
+        "obs_ugua10_pct": 20.0,
+        "dinuc_expected_pct": 9.1,
+        "dinuc_sd_pct": 9.0,
+        "fold_enrichment": 2.2,
+        "empirical_p": 0.227
+      },
+      "SRSF1": {
+        "obs_ugua10_pct": 20.0,
+        "dinuc_expected_pct": 16.3,
+        "dinuc_sd_pct": 11.5,
+        "fold_enrichment": 1.23,
+        "empirical_p": 0.515
+      },
+      "PUF4_537_888": {
+        "obs_ugua10_pct": 30.0,
+        "dinuc_expected_pct": 13.8,
+        "dinuc_sd_pct": 10.2,
+        "fold_enrichment": 2.17,
+        "empirical_p": 0.136
+      },
+      "PUM1_828_1176": {
+        "obs_ugua10_pct": 20.0,
+        "dinuc_expected_pct": 10.3,
+        "dinuc_sd_pct": 9.3,
+        "fold_enrichment": 1.94,
+        "empirical_p": 0.271
+      },
+      "PUM2_706_1059": {
+        "obs_ugua10_pct": 30.0,
+        "dinuc_expected_pct": 10.3,
+        "dinuc_sd_pct": 8.6,
+        "fold_enrichment": 2.92,
+        "empirical_p": 0.05
+      },
+      "PUM1_MUT3_1": {
+        "obs_ugua10_pct": 30.0,
+        "dinuc_expected_pct": 12.9,
+        "dinuc_sd_pct": 10.4,
+        "fold_enrichment": 2.32,
+        "empirical_p": 0.12
+      },
+      "NELFE_70nt": {
+        "obs_ugua10_pct": 20.0,
+        "dinuc_expected_pct": 17.2,
+        "dinuc_sd_pct": 11.3,
+        "fold_enrichment": 1.16,
+        "empirical_p": 0.558
+      }
+    },
+    "FT-RNAtranslator_PanStruct83": {
+      "ELAVL1_HuR": {
+        "obs_ugua10_pct": 10.0,
+        "dinuc_expected_pct": 15.5,
+        "dinuc_sd_pct": 10.1,
+        "fold_enrichment": 0.65,
+        "empirical_p": 0.854
+      },
+      "SRSF1": {
+        "obs_ugua10_pct": 10.0,
+        "dinuc_expected_pct": 3.3,
+        "dinuc_sd_pct": 5.7,
+        "fold_enrichment": 3.01,
+        "empirical_p": 0.288
+      },
+      "PUF4_537_888": {
+        "obs_ugua10_pct": 50.0,
+        "dinuc_expected_pct": 15.0,
+        "dinuc_sd_pct": 10.4,
+        "fold_enrichment": 3.34,
+        "empirical_p": 0.003
+      },
+      "PUM1_828_1176": {
+        "obs_ugua10_pct": 40.0,
+        "dinuc_expected_pct": 9.8,
+        "dinuc_sd_pct": 8.7,
+        "fold_enrichment": 4.09,
+        "empirical_p": 0.007
+      },
+      "PUM2_706_1059": {
+        "obs_ugua10_pct": 50.0,
+        "dinuc_expected_pct": 13.0,
+        "dinuc_sd_pct": 10.0,
+        "fold_enrichment": 3.84,
+        "empirical_p": 0.001
+      },
+      "PUM1_MUT3_1": {
+        "obs_ugua10_pct": 50.0,
+        "dinuc_expected_pct": 11.4,
+        "dinuc_sd_pct": 9.0,
+        "fold_enrichment": 4.39,
+        "empirical_p": 0.001
+      },
+      "NELFE_70nt": {
+        "obs_ugua10_pct": 20.0,
+        "dinuc_expected_pct": 8.1,
+        "dinuc_sd_pct": 8.1,
+        "fold_enrichment": 2.47,
+        "empirical_p": 0.183
+      }
+    }
+  },
+  "v233_mismatch_tolerant_ncrna_audit": {
+    "detector": "v2.3.3 canonical 17 seeds + 21 conserved internal 5S/5.8S/tRNA core motifs + sliding-window Hamming<=2 (<=1 for 14-15 nt)",
+    "total_top10_exact_legacy": 9,
+    "total_top10_approx": 19,
+    "total_top10_approx_valid_hits": 0,
+    "total_pool_approx": 24,
+    "total_pool_approx_valid_hits": 0,
+    "pum1_pum2_top10_overlap_after_approx_filter": 1,
+    "per_target": {
+      "ELAVL1_HuR": {
+        "pool_ncrna_exact_count": 0,
+        "top10_ncrna_exact_count": 0,
+        "pool_ncrna_approx_count": 0,
+        "pool_ncrna_approx_valid_hits": 0,
+        "top10_ncrna_approx_count": 0,
+        "top10_ncrna_approx_valid_hits": 0,
+        "top10_ncrna_approx_entries": []
+      },
+      "SRSF1": {
+        "pool_ncrna_exact_count": 0,
+        "top10_ncrna_exact_count": 0,
+        "pool_ncrna_approx_count": 0,
+        "pool_ncrna_approx_valid_hits": 0,
+        "top10_ncrna_approx_count": 0,
+        "top10_ncrna_approx_valid_hits": 0,
+        "top10_ncrna_approx_entries": []
+      },
+      "PUF4_537_888": {
+        "pool_ncrna_exact_count": 2,
+        "top10_ncrna_exact_count": 2,
+        "pool_ncrna_approx_count": 5,
+        "pool_ncrna_approx_valid_hits": 0,
+        "top10_ncrna_approx_count": 4,
+        "top10_ncrna_approx_valid_hits": 0,
+        "top10_ncrna_approx_entries": [
+          {
+            "cand": "PUF4_537_888_ReCAST-RNA_PanStruct83_cand024",
+            "class": "U6_snRNA",
+            "matched_exact": true,
+            "c_traj": 2.295,
+            "valid_hit": false
+          },
+          {
+            "cand": "PUF4_537_888_ReCAST-RNA_PanStruct83_cand007",
+            "class": "5S_rRNA",
+            "matched_exact": false,
+            "c_traj": 1.846,
+            "valid_hit": false
+          },
+          {
+            "cand": "PUF4_537_888_ReCAST-RNA_PanStruct83_cand093",
+            "class": "5S_rRNA",
+            "matched_exact": true,
+            "c_traj": 1.821,
+            "valid_hit": false
+          },
+          {
+            "cand": "PUF4_537_888_ReCAST-RNA_PanStruct83_cand087",
+            "class": "tRNA_like",
+            "matched_exact": false,
+            "c_traj": 1.43,
+            "valid_hit": false
+          }
+        ]
+      },
+      "PUM1_828_1176": {
+        "pool_ncrna_exact_count": 2,
+        "top10_ncrna_exact_count": 2,
+        "pool_ncrna_approx_count": 2,
+        "pool_ncrna_approx_valid_hits": 0,
+        "top10_ncrna_approx_count": 2,
+        "top10_ncrna_approx_valid_hits": 0,
+        "top10_ncrna_approx_entries": [
+          {
+            "cand": "PUM1_828_1176_ReCAST-RNA_PanStruct83_cand024",
+            "class": "U6_snRNA",
+            "matched_exact": true,
+            "c_traj": 2.624,
+            "valid_hit": false
+          },
+          {
+            "cand": "PUM1_828_1176_ReCAST-RNA_PanStruct83_cand087",
+            "class": "tRNA_like",
+            "matched_exact": true,
+            "c_traj": 2.298,
+            "valid_hit": false
+          }
+        ]
+      },
+      "PUM2_706_1059": {
+        "pool_ncrna_exact_count": 1,
+        "top10_ncrna_exact_count": 1,
+        "pool_ncrna_approx_count": 2,
+        "pool_ncrna_approx_valid_hits": 0,
+        "top10_ncrna_approx_count": 1,
+        "top10_ncrna_approx_valid_hits": 0,
+        "top10_ncrna_approx_entries": [
+          {
+            "cand": "PUM2_706_1059_ReCAST-RNA_PanStruct83_cand024",
+            "class": "U6_snRNA",
+            "matched_exact": true,
+            "c_traj": 1.189,
+            "valid_hit": false
+          }
+        ]
+      },
+      "PUM1_MUT3_1": {
+        "pool_ncrna_exact_count": 2,
+        "top10_ncrna_exact_count": 2,
+        "pool_ncrna_approx_count": 2,
+        "pool_ncrna_approx_valid_hits": 0,
+        "top10_ncrna_approx_count": 2,
+        "top10_ncrna_approx_valid_hits": 0,
+        "top10_ncrna_approx_entries": [
+          {
+            "cand": "PUM1_MUT3_1_ReCAST-RNA_PanStruct83_cand024",
+            "class": "U6_snRNA",
+            "matched_exact": true,
+            "c_traj": 2.607,
+            "valid_hit": false
+          },
+          {
+            "cand": "PUM1_MUT3_1_ReCAST-RNA_PanStruct83_cand087",
+            "class": "tRNA_like",
+            "matched_exact": true,
+            "c_traj": 2.206,
+            "valid_hit": false
+          }
+        ]
+      },
+      "NELFE_70nt": {
+        "pool_ncrna_exact_count": 2,
+        "top10_ncrna_exact_count": 2,
+        "pool_ncrna_approx_count": 13,
+        "pool_ncrna_approx_valid_hits": 0,
+        "top10_ncrna_approx_count": 10,
+        "top10_ncrna_approx_valid_hits": 0,
+        "top10_ncrna_approx_entries": [
+          {
+            "cand": "NELFE_70nt_ReCAST-RNA_PanStruct83_cand098",
+            "class": "5.8S_rRNA",
+            "matched_exact": false,
+            "c_traj": 15.163,
+            "valid_hit": false
+          },
+          {
+            "cand": "NELFE_70nt_ReCAST-RNA_PanStruct83_cand093",
+            "class": "5S_rRNA",
+            "matched_exact": false,
+            "c_traj": 13.941,
+            "valid_hit": false
+          },
+          {
+            "cand": "NELFE_70nt_ReCAST-RNA_PanStruct83_cand070",
+            "class": "5.8S_rRNA",
+            "matched_exact": true,
+            "c_traj": 13.651,
+            "valid_hit": false
+          },
+          {
+            "cand": "NELFE_70nt_ReCAST-RNA_PanStruct83_cand055",
+            "class": "5S_rRNA",
+            "matched_exact": false,
+            "c_traj": 12.773,
+            "valid_hit": false
+          },
+          {
+            "cand": "NELFE_70nt_ReCAST-RNA_PanStruct83_cand071",
+            "class": "tRNA_like",
+            "matched_exact": false,
+            "c_traj": 10.472,
+            "valid_hit": false
+          },
+          {
+            "cand": "NELFE_70nt_ReCAST-RNA_PanStruct83_cand083",
+            "class": "5S_rRNA",
+            "matched_exact": false,
+            "c_traj": 10.449,
+            "valid_hit": false
+          },
+          {
+            "cand": "NELFE_70nt_ReCAST-RNA_PanStruct83_cand024",
+            "class": "U6_snRNA",
+            "matched_exact": true,
+            "c_traj": 9.982,
+            "valid_hit": false
+          },
+          {
+            "cand": "NELFE_70nt_ReCAST-RNA_PanStruct83_cand081",
+            "class": "5S_rRNA",
+            "matched_exact": false,
+            "c_traj": 8.149,
+            "valid_hit": false
+          },
+          {
+            "cand": "NELFE_70nt_ReCAST-RNA_PanStruct83_cand046",
+            "class": "tRNA_like",
+            "matched_exact": false,
+            "c_traj": 6.996,
+            "valid_hit": false
+          },
+          {
+            "cand": "NELFE_70nt_ReCAST-RNA_PanStruct83_cand086",
+            "class": "5S_rRNA",
+            "matched_exact": false,
+            "c_traj": 5.477,
+            "valid_hit": false
+          }
+        ]
+      }
+    },
+    "recast_guarded_vs_approx_ncrna_filter": {
+      "ELAVL1_HuR": {
+        "guarded_hit10_pct": 60.0,
+        "ncrna_approx_filtered_hit10_pct": 60.0,
+        "ncrna_approx_filtered_hit25_pct": 44.0,
+        "ncrna_approx_filtered_hit50_pct": 46.0
+      },
+      "SRSF1": {
+        "guarded_hit10_pct": 10.0,
+        "ncrna_approx_filtered_hit10_pct": 10.0,
+        "ncrna_approx_filtered_hit25_pct": 24.0,
+        "ncrna_approx_filtered_hit50_pct": 36.0
+      },
+      "PUF4_537_888": {
+        "guarded_hit10_pct": 40.0,
+        "ncrna_approx_filtered_hit10_pct": 40.0,
+        "ncrna_approx_filtered_hit25_pct": 20.0,
+        "ncrna_approx_filtered_hit50_pct": 22.0
+      },
+      "PUM1_828_1176": {
+        "guarded_hit10_pct": 50.0,
+        "ncrna_approx_filtered_hit10_pct": 70.0,
+        "ncrna_approx_filtered_hit25_pct": 44.0,
+        "ncrna_approx_filtered_hit50_pct": 36.0
+      },
+      "PUM2_706_1059": {
+        "guarded_hit10_pct": 80.0,
+        "ncrna_approx_filtered_hit10_pct": 90.0,
+        "ncrna_approx_filtered_hit25_pct": 68.0,
+        "ncrna_approx_filtered_hit50_pct": 64.0
+      },
+      "PUM1_MUT3_1": {
+        "guarded_hit10_pct": 20.0,
+        "ncrna_approx_filtered_hit10_pct": 30.0,
+        "ncrna_approx_filtered_hit25_pct": 20.0,
+        "ncrna_approx_filtered_hit50_pct": 12.0
+      },
+      "NELFE_70nt": {
+        "guarded_hit10_pct": 0.0,
+        "ncrna_approx_filtered_hit10_pct": 20.0,
+        "ncrna_approx_filtered_hit25_pct": 12.0,
+        "ncrna_approx_filtered_hit50_pct": 6.0
+      }
+    },
+    "cohort_summary": {
+      "seen_hit10_approx_filtered": 36.67,
+      "puf_hit10_approx_filtered": 63.33,
+      "wt_puf_hit10_approx_filtered": 80.0,
+      "nelfe_hit10_approx_filtered": 20.0,
+      "all7_hit10_approx_filtered": 45.71
+    }
+  }
+}

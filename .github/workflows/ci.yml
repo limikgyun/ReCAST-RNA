@@ -25,10 +25,15 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install --extra-index-url https://download.pytorch.org/whl/cpu torch numpy scipy pytest
+          pip install viennarna || true
           pip install --no-deps -e .
-      - name: Run Algorithmic Unit Tests (0 external backbone download required)
+      - name: Verify Bundled Checkpoint SHA-256 Manifest
+        run: |
+          python scripts/setup_assets.py
+          recast-rna setup
+      - name: Run Full Unit & Mock-Backbone Adaptive-n E2E Tests
         run: |
           python -m unittest discover -s tests -p "test_*.py" -v
-      - name: Verify Candidate-Level Manuscript Audit Tables
+      - name: Verify Strict Per-Candidate (<55%) Manuscript Audit Tables
         run: |
           recast-rna verify-audit

@@ -24,7 +24,9 @@
             "debiased_hit@10": 10.34,
             "debiased_comp_hit@10": 7.65,
             "debiased_pass@10": 39.22,
-            "mean_active_w": 0.0
+            "mean_active_w": 0.0,
+            "applied_matched_w": 0.264,
+            "mean_active_w_note": "mean_active_w logs pre-override drift envelope (0.0 under phi=0); applied_matched_w is the active residual scale injected during decoding."
           },
           "C_HistOff_AdapterOn_StructOn": {
             "ctraj_hit@10": 9.9,
@@ -33,7 +35,9 @@
             "debiased_hit@10": 9.51,
             "debiased_comp_hit@10": 7.01,
             "debiased_pass@10": 39.71,
-            "mean_active_w": 0.0
+            "mean_active_w": 0.0,
+            "applied_matched_w": 0.264,
+            "mean_active_w_note": "mean_active_w logs pre-override drift envelope (0.0 under phi=0); applied_matched_w is the active residual scale injected during decoding."
           },
           "D_HistOn_Full": {
             "ctraj_hit@10": 9.41,
@@ -211,7 +215,9 @@
             "debiased_hit@10": 14.71,
             "debiased_comp_hit@10": 9.2,
             "debiased_pass@10": 44.83,
-            "mean_active_w": 0.0
+            "mean_active_w": 0.0,
+            "applied_matched_w": 0.264,
+            "mean_active_w_note": "mean_active_w logs pre-override drift envelope (0.0 under phi=0); applied_matched_w is the active residual scale injected during decoding."
           },
           "C_HistOff_AdapterOn_StructOn": {
             "ctraj_hit@10": 14.83,
@@ -220,7 +226,9 @@
             "debiased_hit@10": 14.14,
             "debiased_comp_hit@10": 8.85,
             "debiased_pass@10": 43.68,
-            "mean_active_w": 0.0
+            "mean_active_w": 0.0,
+            "applied_matched_w": 0.264,
+            "mean_active_w_note": "mean_active_w logs pre-override drift envelope (0.0 under phi=0); applied_matched_w is the active residual scale injected during decoding."
           },
           "D_HistOn_Full": {
             "ctraj_hit@10": 11.15,
@@ -398,7 +406,9 @@
             "debiased_hit@10": 7.09,
             "debiased_comp_hit@10": 6.5,
             "debiased_pass@10": 35.04,
-            "mean_active_w": 0.0
+            "mean_active_w": 0.0,
+            "applied_matched_w": 0.264,
+            "mean_active_w_note": "mean_active_w logs pre-override drift envelope (0.0 under phi=0); applied_matched_w is the active residual scale injected during decoding."
           },
           "C_HistOff_AdapterOn_StructOn": {
             "ctraj_hit@10": 6.24,
@@ -407,7 +417,9 @@
             "debiased_hit@10": 6.07,
             "debiased_comp_hit@10": 5.64,
             "debiased_pass@10": 36.75,
-            "mean_active_w": 0.0
+            "mean_active_w": 0.0,
+            "applied_matched_w": 0.264,
+            "mean_active_w_note": "mean_active_w logs pre-override drift envelope (0.0 under phi=0); applied_matched_w is the active residual scale injected during decoding."
           },
           "D_HistOn_Full": {
             "ctraj_hit@10": 8.12,
@@ -587,7 +599,9 @@
             "debiased_hit@10": 7.84,
             "debiased_comp_hit@10": 7.6,
             "debiased_pass@10": 40.69,
-            "mean_active_w": 0.0
+            "mean_active_w": 0.0,
+            "applied_matched_w": 0.715,
+            "mean_active_w_note": "mean_active_w logs pre-override drift envelope (0.0 under phi=0); applied_matched_w is the active residual scale injected during decoding."
           },
           "C_HistOff_AdapterOn_StructOn": {
             "ctraj_hit@10": 9.31,
@@ -596,7 +610,9 @@
             "debiased_hit@10": 9.22,
             "debiased_comp_hit@10": 8.68,
             "debiased_pass@10": 45.59,
-            "mean_active_w": 0.0
+            "mean_active_w": 0.0,
+            "applied_matched_w": 0.715,
+            "mean_active_w_note": "mean_active_w logs pre-override drift envelope (0.0 under phi=0); applied_matched_w is the active residual scale injected during decoding."
           },
           "D_HistOn_Full": {
             "ctraj_hit@10": 10.0,
@@ -774,7 +790,9 @@
             "debiased_hit@10": 9.66,
             "debiased_comp_hit@10": 9.54,
             "debiased_pass@10": 48.28,
-            "mean_active_w": 0.0
+            "mean_active_w": 0.0,
+            "applied_matched_w": 0.715,
+            "mean_active_w_note": "mean_active_w logs pre-override drift envelope (0.0 under phi=0); applied_matched_w is the active residual scale injected during decoding."
           },
           "C_HistOff_AdapterOn_StructOn": {
             "ctraj_hit@10": 11.95,
@@ -783,7 +801,9 @@
             "debiased_hit@10": 12.76,
             "debiased_comp_hit@10": 12.18,
             "debiased_pass@10": 59.77,
-            "mean_active_w": 0.0
+            "mean_active_w": 0.0,
+            "applied_matched_w": 0.715,
+            "mean_active_w_note": "mean_active_w logs pre-override drift envelope (0.0 under phi=0); applied_matched_w is the active residual scale injected during decoding."
           },
           "D_HistOn_Full": {
             "ctraj_hit@10": 11.03,
@@ -961,7 +981,9 @@
             "debiased_hit@10": 6.5,
             "debiased_comp_hit@10": 6.15,
             "debiased_pass@10": 35.04,
-            "mean_active_w": 0.0
+            "mean_active_w": 0.0,
+            "applied_matched_w": 0.715,
+            "mean_active_w_note": "mean_active_w logs pre-override drift envelope (0.0 under phi=0); applied_matched_w is the active residual scale injected during decoding."
           },
           "C_HistOff_AdapterOn_StructOn": {
             "ctraj_hit@10": 7.35,
@@ -970,7 +992,9 @@
             "debiased_hit@10": 6.58,
             "debiased_comp_hit@10": 6.07,
             "debiased_pass@10": 35.04,
-            "mean_active_w": 0.0
+            "mean_active_w": 0.0,
+            "applied_matched_w": 0.715,
+            "mean_active_w_note": "mean_active_w logs pre-override drift envelope (0.0 under phi=0); applied_matched_w is the active residual scale injected during decoding."
           },
           "D_HistOn_Full": {
             "ctraj_hit@10": 9.23,

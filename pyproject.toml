@@ -1,29 +1,31 @@
 [build-system]
-requires = ["setuptools>=68.0", "wheel"]
+requires = ["setuptools>=77.0.3", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "recast-rna"
-version = "2.2.0"
+version = "2.3.3"
 description = "ReCAST-RNA: Non-Monotonic Structural Remasking and Adaptive-n Test-Time Scaling for Generalizable Protein-Conditioned RNA Design"
 readme = "README.md"
-license = {text = "Apache-2.0"}
+license = "Apache-2.0"
 requires-python = ">=3.10"
 authors = [
   {name = "Ik-Gyun Lim", email = "limikgyun@pusan.ac.kr"}
 ]
 dependencies = [
-  "numpy>=1.24",
-  "torch>=2.1",
-  "scipy>=1.10",
+  "numpy>=1.26.0",
+  "torch>=2.2.0",
+  "scipy>=1.11.0",
 ]
 
 [project.optional-dependencies]
 full = [
   "transformers>=4.40",
+  "multimolecule>=0.0.6",
   "esm>=3.0",
-  "viennarna>=2.6",
-  "matplotlib>=3.7",
+  "viennarna>=2.7.0",
+  "matplotlib>=3.8.0",
+  "pandas>=2.0.0",
 ]
 dev = [
   "pytest>=7.4",

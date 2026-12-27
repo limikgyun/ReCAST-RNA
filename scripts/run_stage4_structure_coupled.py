@@ -202,7 +202,7 @@ def build_or_load_structured_seen_cohort() -> Tuple[dict[str, dict], dict]:
 
     # Build strict evaluation RNA sequence & 18-mer blocklist across ALL 7 locked oracle splits
     d_npz = np.load(DATA_DIR / "direct_5constructs_locked.npz", allow_pickle=False)
-    rc_npz = np.load(Path.home() / "workspace/rna-pbl/dataset/data.npz", allow_pickle=False)
+    rc_npz = np.load(Path(os.environ.get("RNACOMPETE_NPZ", str(Path(__file__).resolve().parents[1] / "datasets" / "rnacompete_data.npz"))), allow_pickle=False)
     rc_seq, rc_len, rc_sp = rc_npz["seq"], rc_npz["length"], rc_npz["split"]
 
     eval_exact_set: set[str] = set()
@@ -253,7 +253,7 @@ def build_or_load_structured_seen_cohort() -> Tuple[dict[str, dict], dict]:
         ("KHDRBS3_SLM2_SL2009", "Slm2", "KHDRBS3_RNCMPT00034"),
         ("SRSF10_FUSIP1_SL2009", "Fusip1", "SRSF10_RNCMPT00090"),
     ]
-    p2009 = Path.home() / "workspace/rna-pbl/inputs/2009_measured.gz"
+    p2009 = Path(os.environ.get("RNACOMPETE_INPUTS_DIR", str(Path(__file__).resolve().parents[1] / "datasets" / "rnacompete_inputs"))) / "2009_measured.gz"
     col_records: dict[str, list[Tuple[str, float]]] = defaultdict(list)
     with gzip.open(p2009, "rt", encoding="utf-8", errors="replace") as f:
         hdr = f.readline().rstrip("\n").split("\t")
@@ -1394,7 +1394,7 @@ def main() -> None:
     s1_raw = json.loads((STAGE1_DIR / "stage1_trust_raw_panels.json").read_text(encoding="utf-8"))
     d_meta = json.loads((DATA_DIR / "direct_5constructs_meta.json").read_text(encoding="utf-8"))
     d_npz = np.load(DATA_DIR / "direct_5constructs_locked.npz", allow_pickle=False)
-    rc_npz = np.load(Path.home() / "workspace/rna-pbl/dataset/data.npz", allow_pickle=False)
+    rc_npz = np.load(Path(os.environ.get("RNACOMPETE_NPZ", str(Path(__file__).resolve().parents[1] / "datasets" / "rnacompete_data.npz"))), allow_pickle=False)
     rc_seq, rc_len, rc_sp = rc_npz["seq"], rc_npz["length"], rc_npz["split"]
     rc_tr_idx = np.nonzero(rc_sp == 0)[0][:400]
     rc_ref_strs = ["".join(IDX_TO_BASE[int(x)] for x in rc_seq[i, : int(rc_len[i])]) for i in rc_tr_idx]

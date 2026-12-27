@@ -1163,7 +1163,7 @@ def main() -> None:
     train_summary = {
         "timestamp_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
         "elapsed_sec": round(time.perf_counter() - t_all, 1),
-        "pnu141_free_disk_gb": round(free_gb, 2),
+        "host_free_disk_gb": round(free_gb, 2),
         "n_checkpoints_trained": len(all_summaries),
         "expbank_mb_cleaned": round(tot_mb, 2),
         "gradient_conflict_summary": cg_summary,

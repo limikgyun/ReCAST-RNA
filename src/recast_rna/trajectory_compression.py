@@ -4,19 +4,80 @@ Oracle-Free Terminal Trajectory-Stability Reranking & Diversity-Regularized Top-
 STRICT ORACLE ISOLATION INVARIANT:
   - Uses ZERO external affinity predictors / oracles.
   - Uses ONLY internal 0-extra-NFE round-R trajectory stability diagnostics:
-      1) terminal_cauchy_d_js:  D_JS(a^(R), a^(R-1)) final-step cross-attention contraction (rewards converged
-                                repairs without penalizing productive early deviations from the t=1 draft)
-      2) terminal_attn_entropy: H(a^(R)) residue cross-attention Shannon entropy (interface-residue focus)
+      1) terminal_cauchy_d_js:  D_JS(a^(R), a^(R-1)) final-step cross-attention contraction
+      2) terminal_attn_entropy: H(a^(R)) residue cross-attention Shannon entropy
       3) terminal_gate_conflict: post-commit gate conflict alarm probability
-      4) terminal_adapted_conf: protein-conditioned predictive probability consistency (0 extra backbone NFE)
+      4) terminal_adapted_conf: protein-conditioned predictive probability consistency
 """
 from __future__ import annotations
 
-from typing import List, Sequence
+from typing import List, Sequence, Tuple
 import numpy as np
 
 from .eval_panel import hamming_or_levenshtein
 from .nfe_controller import GenerationTrace
+
+# Canonical 17 cellular housekeeping ncRNA seed cores (v2.3.0 exact legacy set:
+# human U6 snRNA, 5S/5.8S rRNA, tRNA 5'-half) occasionally emitted by seq2seq draft generators.
+_HOUSEKEEPING_NCRNA_MOTIFS: Tuple[Tuple[str, Tuple[str, ...]], ...] = (
+    ("U6_snRNA", ("GUGCUCGCUUCGGCAGCACA", "CGCUUCGGCAGCAC", "AUAUACUAAAAUUGGAACGA")),
+    ("5S_rRNA", ("GUCUACGGCCAUACCACCCU", "GGCCAUACCACCCU", "UACGGCCAUACCAC")),
+    ("5.8S_rRNA", ("CGACUCUUAGCGGUGGAUCA", "ACUCUUAGCGGUGG", "GCGGUGGAUCACUC")),
+    (
+        "tRNA_like",
+        (
+            "GCCCGGAUAGCUCAGUCGGU",
+            "GCCCGGCUAGCUCAGUCGGU",
+            "GGUUCCGUGGUGUAGUGGUU",
+            "GUUUCCGUAGUGUAGUGGUU",
+            "AUAGCUCAGUCGGU",
+            "CUAGCUCAGUCGGU",
+            "AGCUCAGUCGGUAGAGCA",
+            "AGCUCAGUGGUAGA",
+        ),
+    ),
+)
+
+# Conserved internal eukaryotic/prokaryotic housekeeping cores (v2.3.3 upgrade):
+# detects 5S/5.8S rRNA paralogs and tRNA D-loop/TpsiC-loop fragments missed by 5'-seed substrings.
+_HOUSEKEEPING_NCRNA_CORE_MOTIFS: Tuple[Tuple[str, Tuple[str, ...]], ...] = (
+    (
+        "5S_rRNA",
+        (
+            "CGAUCUCGUCUGAUCUCG",
+            "GUCUGAUCUCGGAAGC",
+            "GAAGCUAAGCAGGGU",
+            "GAAGUUAAGCAGGGU",
+            "CACCUGUUCCCGUGCC",
+            "CCGAACACAGAAGUGAAG",
+            "ACUCAGAAGUGAAG",
+            "CCCAGCAGUGAAG",
+            "CUCUGAAGUGAAG",
+            "GAUCCCAUCAGAACUCCG",
+            "CAUACCAGCACUAAA",
+        ),
+    ),
+    (
+        "5.8S_rRNA",
+        (
+            "CGAUGAAGAACGCAGC",
+            "GAUGAAGAACGCAGC",
+            "AGAACGCAGCUAGCUGC",
+        ),
+    ),
+    (
+        "tRNA_like",
+        (
+            "GAUCGAAACC",
+            "GGAUCGAAAC",
+            "UAGCUCCCUCCGCGUAGCCA",
+            "GGCGCAGCGGAAGC",
+            "GCCCGGAUAGCUCAG",
+            "GUCCGAAUCCCCUUCC",
+            "GCUAAGGUGGCUCAAUC",
+        ),
+    ),
+)
 
 
 def _robust_z(vals: np.ndarray) -> np.ndarray:
@@ -40,9 +101,6 @@ def score_trajectory_convergence(
 ) -> np.ndarray:
     """
     Compute scale-invariant oracle-free terminal trajectory-stability score C_traj(x_m).
-    Combines robust IQR-standardized final-step cross-attention contraction D_JS(a^(R), a^(R-1)),
-    cross-attention Shannon entropy H(a^(R)), post-commit gate conflict probability g^(R),
-    and optional adapted predictive consistency.
     """
     w_step = float(w_step_contraction if w_step_contraction is not None else w_cauchy)
     step_djs = (
@@ -79,11 +137,58 @@ def score_trajectory_convergence(
 
 def is_candidate_homopolymer_collapsed(sequence: str, max_base_threshold: float = 0.55) -> bool:
     """Return True if any single nucleotide accounts for >= max_base_threshold of sequence length."""
-    s = sequence.strip().upper()
+    s = sequence.strip().upper().replace("T", "U")
     if not s:
         return True
     L = float(len(s))
     return max(s.count(b) / L for b in ("A", "C", "G", "U")) >= float(max_base_threshold)
+
+
+def detect_housekeeping_ncrna_class(
+    sequence: str,
+    *,
+    allow_mismatches: bool = True,
+    max_mismatches: int = 2,
+) -> str:
+    """Return matched housekeeping ncRNA class (U6_snRNA / 5S_rRNA / 5.8S_rRNA / tRNA_like) or empty string.
+
+    When ``allow_mismatches=True`` (v2.3.3 default), combines canonical exact seeds, conserved
+    internal 5S/5.8S/tRNA core motifs, and sliding-window Hamming matching (<=1 mismatch on
+    14-15 nt seeds, <=2 mismatches on >=16 nt seeds) so 1-2 nt refinement edits on memorized
+    housekeeping ncRNA templates are reliably caught. Set ``allow_mismatches=False`` to
+    reproduce the legacy v2.3.0 exact 17-seed screen.
+    """
+    s = sequence.strip().upper().replace("T", "U")
+    for label, motifs in _HOUSEKEEPING_NCRNA_MOTIFS:
+        if any(m in s for m in motifs):
+            return label
+    if not allow_mismatches:
+        return ""
+    for label, motifs in _HOUSEKEEPING_NCRNA_CORE_MOTIFS:
+        if any(m in s for m in motifs):
+            return label
+    for label, motifs in _HOUSEKEEPING_NCRNA_MOTIFS:
+        for motif in motifs:
+            mlen = len(motif)
+            if mlen < 14 or len(s) < mlen:
+                continue
+            allowed = min(int(max_mismatches), 2 if mlen >= 16 else 1)
+            for start in range(len(s) - mlen + 1):
+                sub = s[start : start + mlen]
+                mm = 0
+                for a, b in zip(sub, motif):
+                    if a != b:
+                        mm += 1
+                        if mm > allowed:
+                            break
+                if mm <= allowed:
+                    return label
+    return ""
+
+
+def is_housekeeping_ncrna_like(sequence: str, *, allow_mismatches: bool = True) -> bool:
+    """Return True if sequence matches canonical or 1-2 nt edited housekeeping ncRNA motifs."""
+    return bool(detect_housekeeping_ncrna_class(sequence, allow_mismatches=allow_mismatches))
 
 
 def select_convergent_diverse_panel(
@@ -93,15 +198,15 @@ def select_convergent_diverse_panel(
     min_edit_ratio: float = 0.16,
     filter_collapsed: bool = True,
     max_base_threshold: float = 0.55,
+    filter_ncrna: bool = False,
 ) -> List[int]:
     """
     Oracle-free diversity-regularized greedy panel selector returning `k` distinct indices:
-      - When `filter_collapsed=True` (v2.2.0 default), strictly prioritizes non-collapsed candidates
-        (per-candidate max single-base fraction < `max_base_threshold`, default 55%) before any
-        collapsed fallback, preventing low-entropy homopolymer pulls into Top-K subsets.
-      - Ranks candidates by descending `utility_scores`.
-      - Enforces pairwise edit distance >= round(L * min_edit_ratio) against already-selected sequences,
-        smoothly relaxing the radius only if needed to fill all `k` slots without duplicates.
+      - When `filter_collapsed=True` (default), strictly prioritizes per-candidate non-collapsed
+        candidates (< `max_base_threshold`, default 55%) before any collapsed fallback.
+      - When `filter_ncrna=True` (optional wet-lab deployment guard), deprioritizes memorized
+        housekeeping ncRNA sequences (U6 snRNA, 5S/5.8S rRNA, tRNA) behind non-ncRNA candidates.
+      - Enforces pairwise edit distance >= round(L * min_edit_ratio), relaxing only if needed.
     """
     n = len(sequences)
     if len(utility_scores) != n:
@@ -109,20 +214,30 @@ def select_convergent_diverse_panel(
     if k <= 0 or k > n:
         raise ValueError(f"Require 1 <= k <= {n}, got k={k}")
 
-    if filter_collapsed:
-        valid_order = sorted(
-            [idx for idx in range(n) if not is_candidate_homopolymer_collapsed(sequences[idx], max_base_threshold)],
-            key=lambda idx: float(utility_scores[idx]),
-            reverse=True,
-        )
-        coll_order = sorted(
-            [idx for idx in range(n) if is_candidate_homopolymer_collapsed(sequences[idx], max_base_threshold)],
-            key=lambda idx: float(utility_scores[idx]),
-            reverse=True,
-        )
-        tiers = (valid_order, coll_order)
+    def _is_coll(idx: int) -> bool:
+        return is_candidate_homopolymer_collapsed(sequences[idx], max_base_threshold)
+
+    def _is_nc(idx: int) -> bool:
+        return is_housekeeping_ncrna_like(sequences[idx])
+
+    tiers: List[List[int]] = []
+    if filter_collapsed and filter_ncrna:
+        t0 = [i for i in range(n) if (not _is_coll(i)) and (not _is_nc(i))]
+        t1 = [i for i in range(n) if (not _is_coll(i)) and _is_nc(i)]
+        t2 = [i for i in range(n) if _is_coll(i)]
+        tiers = [t0, t1, t2]
+    elif filter_collapsed:
+        t0 = [i for i in range(n) if not _is_coll(i)]
+        t1 = [i for i in range(n) if _is_coll(i)]
+        tiers = [t0, t1]
+    elif filter_ncrna:
+        t0 = [i for i in range(n) if not _is_nc(i)]
+        t1 = [i for i in range(n) if _is_nc(i)]
+        tiers = [t0, t1]
     else:
-        tiers = (sorted(range(n), key=lambda idx: float(utility_scores[idx]), reverse=True),)
+        tiers = [list(range(n))]
+
+    tiers = [sorted(t, key=lambda idx: float(utility_scores[idx]), reverse=True) for t in tiers]
 
     seq_len = len(sequences[0]) if sequences else 0
     init_min_dist = max(1, int(round(seq_len * min_edit_ratio)))

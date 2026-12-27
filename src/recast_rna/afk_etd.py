@@ -179,7 +179,7 @@ def score_rnatranslator_consensus_batch(
     p_inp = ptok(aa_seq.strip()[:1024], return_tensors="pt").to(dev)
     enc_p = model.get_encoder()(input_ids=p_inp.input_ids, attention_mask=p_inp.attention_mask).last_hidden_state
 
-    null_key = int(dev.index or 0)
+    null_key = str(dev)
     if null_key not in _NULL_PROT_CACHE:
         null_aa = "GSAG" * min(80, max(16, len(aa_seq.strip()) // 4))
         n_inp = ptok(null_aa, return_tensors="pt").to(dev)
@@ -189,8 +189,9 @@ def score_rnatranslator_consensus_batch(
     enc_null = _NULL_PROT_CACHE[null_key]
     if enc_null.shape[1] != enc_p.shape[1]:
         # Re-encode matched-length null so cross-attention length bias cancels cleanly
-        null_aa = "GSAG" * max(8, len(aa_seq.strip()[:1024]) // 4)
-        n_inp = ptok(null_aa[: len(aa_seq.strip()[:1024])], return_tensors="pt").to(dev)
+        s_aa = aa_seq.strip()[:1024]
+        null_aa = "GSAG" * max(8, (len(s_aa) + 3) // 4)
+        n_inp = ptok(null_aa[: max(32, len(s_aa))], return_tensors="pt").to(dev)
         enc_null = model.get_encoder()(input_ids=n_inp.input_ids, attention_mask=n_inp.attention_mask).last_hidden_state
 
     from transformers.modeling_outputs import BaseModelOutput

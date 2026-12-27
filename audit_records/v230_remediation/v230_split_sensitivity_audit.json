@@ -1,0 +1,711 @@
+{
+  "catalog_assays_total": 388,
+  "catalog_assays_active": 377,
+  "homolog_guard_excluded_assays": 11,
+  "raw_unique_parent_keys_all": 305,
+  "active_catalog_parent_keys": 299,
+  "detected_aff_duplicates": {
+    "Aff_FMRP": "Homo_sapiens::FMR1",
+    "Aff_HNRNPK": "Homo_sapiens::HNRNPK",
+    "Aff_MBNL1": "Homo_sapiens::MBNL1",
+    "Aff_RBFOX1_RRM": "Homo_sapiens::RBFOX1",
+    "Aff_RO60": "Homo_sapiens::TROVE2",
+    "Aff_SAM68": "Homo_sapiens::KHDRBS1"
+  },
+  "non_rbp_targets_in_train_pool": [
+    "Aff_ERALPHA_LIGAND_BINDING_DOMAI",
+    "Aff_RHTNF_ALPHA_WT"
+  ],
+  "selection_cal_train_pool_alias_overlap": {
+    "selection_cal_construct": "FMR1_RNCMPT00016 (Homo_sapiens::FMR1)",
+    "train_pool_construct": "RNAffDB_FMRP (Homo_sapiens::Aff_FMRP)",
+    "note": "1 of 5 Selection_Cal genes (1/7 constructs) shares cross-platform protein identity with Train_Pool; disclosed in Sec. 2.7 and Table S12/S16."
+  },
+  "active_deduplicated_proteins": 293,
+  "active_deduplicated_canonical_rbps": 291,
+  "all_catalog_deduplicated_proteins": 299,
+  "all_catalog_deduplicated_canonical_rbps": 297,
+  "tier2b_audit": [
+    {
+      "construct_id": "HNRNPK_RBNS",
+      "parent_key": "Homo_sapiens::HNRNPK",
+      "in_train_pool": true,
+      "corrected_role": "Eval_Tier2B_CrossAssay"
+    },
+    {
+      "construct_id": "MBNL1_RBNS",
+      "parent_key": "Homo_sapiens::MBNL1",
+      "in_train_pool": true,
+      "corrected_role": "Eval_Tier2B_CrossAssay"
+    },
+    {
+      "construct_id": "PCBP2_RBNS",
+      "parent_key": "Homo_sapiens::PCBP2",
+      "in_train_pool": false,
+      "corrected_role": "Eval_Tier2A"
+    },
+    {
+      "construct_id": "RBFOX2_RBNS",
+      "parent_key": "Homo_sapiens::RBFOX2",
+      "in_train_pool": false,
+      "corrected_role": "Eval_Tier2A"
+    }
+  ],
+  "qualified_eval_n": 68,
+  "tier3_multi_domain_rrm_targets": [
+    "EWSR1_RBNS",
+    "FUS_RBNS",
+    "NELFE_70nt",
+    "RBM5_RBNS",
+    "RBM5_RNCMPT00055"
+  ],
+  "tier3_pure_non_rrm_targets": [
+    "AKAP8L_RBNS",
+    "CSDE1_RBNS",
+    "EIF3D_RBNS",
+    "EXOSC4_RBNS",
+    "LIN28A_RNCMPT00036",
+    "LIN28B_RBNS",
+    "NSUN2_RBNS",
+    "RC3H1_RBNS",
+    "SAFB2_RBNS",
+    "THUMPD1_RBNS",
+    "TROVE2_RBNS",
+    "XRCC6_RBNS",
+    "XRN2_RBNS",
+    "YBX1_RNCMPT00083",
+    "YBX2_RBNS",
+    "ZNF326_RBNS",
+    "ZRANB2_RBNS"
+  ],
+  "tier2a_cross_platform_paralog_targets": [
+    "KHDRBS2_RBNS",
+    "RBMS1_RNCMPT00152"
+  ],
+  "strictly_clean_subset_n": 61,
+  "expR3_sensitivity": {
+    "All_68": {
+      "n": 68,
+      "MB400_n16_vs_n0_CompHit96": {
+        "n": 68,
+        "mean_a": 12.14,
+        "mean_b": 7.88,
+        "delta_pp": 4.25,
+        "wtl": "46W/2T/20L",
+        "p_value": 0.002678
+      },
+      "MB400_n16_vs_n5_CompHit96": {
+        "n": 68,
+        "mean_a": 12.14,
+        "mean_b": 10.13,
+        "delta_pp": 2.01,
+        "wtl": "39W/3T/26L",
+        "p_value": 0.02315
+      },
+      "MB100_n16_vs_n5_CompHit50": {
+        "n": 68,
+        "mean_a": 12.28,
+        "mean_b": 9.61,
+        "delta_pp": 2.68,
+        "wtl": "38W/8T/22L",
+        "p_value": 0.008582
+      },
+      "MB100_n16_vs_n5_CompHit10": {
+        "n": 68,
+        "mean_a": 11.37,
+        "mean_b": 8.58,
+        "delta_pp": 2.79,
+        "wtl": "33W/18T/17L",
+        "p_value": 0.014953
+      },
+      "ZeroPred_MB300_n16_vs_n0_CompHit96": {
+        "n": 68,
+        "mean_a": 12.24,
+        "mean_b": 8.13,
+        "delta_pp": 4.12,
+        "wtl": "41W/3T/24L",
+        "p_value": 0.008129
+      }
+    },
+    "Strictly_Clean_n61_Excl_MultiRRM_And_ParalogOverlap": {
+      "n": 61,
+      "MB400_n16_vs_n0_CompHit96": {
+        "n": 61,
+        "mean_a": 12.1,
+        "mean_b": 7.63,
+        "delta_pp": 4.47,
+        "wtl": "42W/1T/18L",
+        "p_value": 0.005577
+      },
+      "MB400_n16_vs_n5_CompHit96": {
+        "n": 61,
+        "mean_a": 12.1,
+        "mean_b": 9.79,
+        "delta_pp": 2.31,
+        "wtl": "37W/2T/22L",
+        "p_value": 0.011952
+      },
+      "MB100_n16_vs_n5_CompHit50": {
+        "n": 61,
+        "mean_a": 12.57,
+        "mean_b": 9.15,
+        "delta_pp": 3.42,
+        "wtl": "38W/7T/16L",
+        "p_value": 0.000324
+      },
+      "MB100_n16_vs_n5_CompHit10": {
+        "n": 61,
+        "mean_a": 11.37,
+        "mean_b": 8.2,
+        "delta_pp": 3.17,
+        "wtl": "31W/17T/13L",
+        "p_value": 0.009074
+      },
+      "ZeroPred_MB300_n16_vs_n0_CompHit96": {
+        "n": 61,
+        "mean_a": 12.27,
+        "mean_b": 7.96,
+        "delta_pp": 4.31,
+        "wtl": "37W/2T/22L",
+        "p_value": 0.014615
+      }
+    },
+    "Tier3_All_22": {
+      "n": 22,
+      "MB400_n16_vs_n0_CompHit96": {
+        "n": 22,
+        "mean_a": 11.76,
+        "mean_b": 7.43,
+        "delta_pp": 4.32,
+        "wtl": "16W/1T/5L",
+        "p_value": 0.014166
+      },
+      "MB400_n16_vs_n5_CompHit96": {
+        "n": 22,
+        "mean_a": 11.76,
+        "mean_b": 11.0,
+        "delta_pp": 0.76,
+        "wtl": "11W/1T/10L",
+        "p_value": 0.73347
+      },
+      "MB100_n16_vs_n5_CompHit50": {
+        "n": 22,
+        "mean_a": 11.76,
+        "mean_b": 11.27,
+        "delta_pp": 0.48,
+        "wtl": "9W/4T/9L",
+        "p_value": 0.896039
+      },
+      "MB100_n16_vs_n5_CompHit10": {
+        "n": 22,
+        "mean_a": 11.21,
+        "mean_b": 9.55,
+        "delta_pp": 1.67,
+        "wtl": "11W/4T/7L",
+        "p_value": 0.570969
+      },
+      "ZeroPred_MB300_n16_vs_n0_CompHit96": {
+        "n": 22,
+        "mean_a": 11.85,
+        "mean_b": 7.95,
+        "delta_pp": 3.9,
+        "wtl": "13W/1T/8L",
+        "p_value": 0.045993
+      }
+    },
+    "Tier3_Pure_NonRRM": {
+      "n": 17,
+      "MB400_n16_vs_n0_CompHit96": {
+        "n": 17,
+        "mean_a": 10.44,
+        "mean_b": 5.74,
+        "delta_pp": 4.7,
+        "wtl": "13W/0T/4L",
+        "p_value": 0.056885
+      },
+      "MB400_n16_vs_n5_CompHit96": {
+        "n": 17,
+        "mean_a": 10.44,
+        "mean_b": 9.15,
+        "delta_pp": 1.29,
+        "wtl": "10W/0T/7L",
+        "p_value": 0.487381
+      },
+      "MB100_n16_vs_n5_CompHit50": {
+        "n": 17,
+        "mean_a": 11.37,
+        "mean_b": 9.45,
+        "delta_pp": 1.92,
+        "wtl": "9W/3T/5L",
+        "p_value": 0.267578
+      },
+      "MB100_n16_vs_n5_CompHit10": {
+        "n": 17,
+        "mean_a": 9.8,
+        "mean_b": 8.04,
+        "delta_pp": 1.76,
+        "wtl": "9W/3T/5L",
+        "p_value": 0.729571
+      },
+      "ZeroPred_MB300_n16_vs_n0_CompHit96": {
+        "n": 17,
+        "mean_a": 10.78,
+        "mean_b": 6.64,
+        "delta_pp": 4.15,
+        "wtl": "10W/0T/7L",
+        "p_value": 0.145432
+      }
+    },
+    "Tier3_MultiDomain_RRM": {
+      "n": 5,
+      "MB400_n16_vs_n0_CompHit96": {
+        "n": 5,
+        "mean_a": 16.25,
+        "mean_b": 13.19,
+        "delta_pp": 3.06,
+        "wtl": "3W/1T/1L",
+        "p_value": 0.25
+      },
+      "MB400_n16_vs_n5_CompHit96": {
+        "n": 5,
+        "mean_a": 16.25,
+        "mean_b": 17.29,
+        "delta_pp": -1.04,
+        "wtl": "1W/1T/3L",
+        "p_value": 0.625
+      },
+      "MB100_n16_vs_n5_CompHit50": {
+        "n": 5,
+        "mean_a": 13.07,
+        "mean_b": 17.47,
+        "delta_pp": -4.4,
+        "wtl": "0W/1T/4L",
+        "p_value": 0.125
+      },
+      "MB100_n16_vs_n5_CompHit10": {
+        "n": 5,
+        "mean_a": 16.0,
+        "mean_b": 14.67,
+        "delta_pp": 1.33,
+        "wtl": "2W/1T/2L",
+        "p_value": 0.875
+      },
+      "ZeroPred_MB300_n16_vs_n0_CompHit96": {
+        "n": 5,
+        "mean_a": 15.49,
+        "mean_b": 12.43,
+        "delta_pp": 3.06,
+        "wtl": "3W/1T/1L",
+        "p_value": 0.25
+      }
+    },
+    "Tier2A_Reclassified_28_incl_PCBP2": {
+      "n": 28,
+      "MB400_n16_vs_n0_CompHit96": {
+        "n": 28,
+        "mean_a": 11.95,
+        "mean_b": 6.45,
+        "delta_pp": 5.51,
+        "wtl": "21W/1T/6L",
+        "p_value": 0.01628
+      },
+      "MB400_n16_vs_n5_CompHit96": {
+        "n": 28,
+        "mean_a": 11.95,
+        "mean_b": 8.97,
+        "delta_pp": 2.99,
+        "wtl": "14W/1T/13L",
+        "p_value": 0.13946
+      },
+      "MB100_n16_vs_n5_CompHit50": {
+        "n": 28,
+        "mean_a": 12.29,
+        "mean_b": 9.12,
+        "delta_pp": 3.17,
+        "wtl": "17W/3T/8L",
+        "p_value": 0.037018
+      },
+      "MB100_n16_vs_n5_CompHit10": {
+        "n": 28,
+        "mean_a": 11.07,
+        "mean_b": 8.1,
+        "delta_pp": 2.98,
+        "wtl": "12W/10T/6L",
+        "p_value": 0.035782
+      },
+      "ZeroPred_MB300_n16_vs_n0_CompHit96": {
+        "n": 28,
+        "mean_a": 11.81,
+        "mean_b": 5.92,
+        "delta_pp": 5.89,
+        "wtl": "19W/2T/7L",
+        "p_value": 0.011045
+      }
+    },
+    "Tier2A_Clean_Excl_RBMS1_KHDRBS2": {
+      "n": 26,
+      "MB400_n16_vs_n0_CompHit96": {
+        "n": 26,
+        "mean_a": 12.65,
+        "mean_b": 6.76,
+        "delta_pp": 5.89,
+        "wtl": "20W/1T/5L",
+        "p_value": 0.01281
+      },
+      "MB400_n16_vs_n5_CompHit96": {
+        "n": 26,
+        "mean_a": 12.65,
+        "mean_b": 9.47,
+        "delta_pp": 3.18,
+        "wtl": "13W/1T/12L",
+        "p_value": 0.14614
+      },
+      "MB100_n16_vs_n5_CompHit50": {
+        "n": 26,
+        "mean_a": 13.1,
+        "mean_b": 9.51,
+        "delta_pp": 3.59,
+        "wtl": "17W/3T/6L",
+        "p_value": 0.014949
+      },
+      "MB100_n16_vs_n5_CompHit10": {
+        "n": 26,
+        "mean_a": 11.92,
+        "mean_b": 8.33,
+        "delta_pp": 3.59,
+        "wtl": "12W/10T/4L",
+        "p_value": 0.012746
+      },
+      "ZeroPred_MB300_n16_vs_n0_CompHit96": {
+        "n": 26,
+        "mean_a": 12.46,
+        "mean_b": 6.17,
+        "delta_pp": 6.29,
+        "wtl": "18W/2T/6L",
+        "p_value": 0.009576
+      }
+    },
+    "Tier2B_True_n2_HNRNPK_MBNL1": {
+      "n": 2,
+      "MB400_n16_vs_n0_CompHit96": {
+        "n": 2,
+        "mean_a": 9.55,
+        "mean_b": 12.85,
+        "delta_pp": -3.3,
+        "wtl": "0W/0T/2L",
+        "p_value": 0.5
+      },
+      "MB400_n16_vs_n5_CompHit96": {
+        "n": 2,
+        "mean_a": 9.55,
+        "mean_b": 8.33,
+        "delta_pp": 1.22,
+        "wtl": "2W/0T/0L",
+        "p_value": 0.5
+      },
+      "MB100_n16_vs_n5_CompHit50": {
+        "n": 2,
+        "mean_a": 5.67,
+        "mean_b": 7.0,
+        "delta_pp": -1.33,
+        "wtl": "0W/1T/1L",
+        "p_value": 1.0
+      },
+      "MB100_n16_vs_n5_CompHit10": {
+        "n": 2,
+        "mean_a": 6.67,
+        "mean_b": 5.0,
+        "delta_pp": 1.67,
+        "wtl": "1W/1T/0L",
+        "p_value": 1.0
+      },
+      "ZeroPred_MB300_n16_vs_n0_CompHit96": {
+        "n": 2,
+        "mean_a": 9.72,
+        "mean_b": 16.67,
+        "delta_pp": -6.94,
+        "wtl": "0W/0T/2L",
+        "p_value": 0.5
+      }
+    },
+    "Unique_ParentKey_n61_Averaged": {
+      "n": 61,
+      "MB400_n16_vs_n0_CompHit96": {
+        "n": 61,
+        "mean_a": 12.31,
+        "mean_b": 7.91,
+        "delta_pp": 4.39,
+        "wtl": "42W/2T/17L",
+        "p_value": 0.00218
+      },
+      "MB400_n16_vs_n5_CompHit96": {
+        "n": 61,
+        "mean_a": 12.31,
+        "mean_b": 10.36,
+        "delta_pp": 1.95,
+        "wtl": "35W/2T/24L",
+        "p_value": 0.027257
+      },
+      "MB100_n16_vs_n5_CompHit50": {
+        "n": 61,
+        "mean_a": 12.59,
+        "mean_b": 9.85,
+        "delta_pp": 2.74,
+        "wtl": "34W/9T/18L",
+        "p_value": 0.011791
+      },
+      "MB100_n16_vs_n5_CompHit10": {
+        "n": 61,
+        "mean_a": 11.68,
+        "mean_b": 8.99,
+        "delta_pp": 2.7,
+        "wtl": "30W/16T/15L",
+        "p_value": 0.027108
+      },
+      "ZeroPred_MB300_n16_vs_n0_CompHit96": {
+        "n": 61,
+        "mean_a": 12.51,
+        "mean_b": 8.21,
+        "delta_pp": 4.3,
+        "wtl": "37W/3T/21L",
+        "p_value": 0.00756
+      }
+    },
+    "Strictly_Clean_Unique_ParentKey_n55_Joint": {
+      "n": 55,
+      "MB400_n16_vs_n0_CompHit96": {
+        "n": 55,
+        "mean_a": 12.28,
+        "mean_b": 7.62,
+        "delta_pp": 4.66,
+        "wtl": "39W/1T/15L",
+        "p_value": 0.003661
+      },
+      "MB400_n16_vs_n5_CompHit96": {
+        "n": 55,
+        "mean_a": 12.28,
+        "mean_b": 10.13,
+        "delta_pp": 2.15,
+        "wtl": "33W/1T/21L",
+        "p_value": 0.021749
+      },
+      "MB100_n16_vs_n5_CompHit50": {
+        "n": 55,
+        "mean_a": 12.95,
+        "mean_b": 9.5,
+        "delta_pp": 3.45,
+        "wtl": "34W/8T/13L",
+        "p_value": 0.000825
+      },
+      "MB100_n16_vs_n5_CompHit10": {
+        "n": 55,
+        "mean_a": 11.69,
+        "mean_b": 8.76,
+        "delta_pp": 2.93,
+        "wtl": "28W/15T/12L",
+        "p_value": 0.016572
+      },
+      "ZeroPred_MB300_n16_vs_n0_CompHit96": {
+        "n": 55,
+        "mean_a": 12.58,
+        "mean_b": 8.01,
+        "delta_pp": 4.57,
+        "wtl": "34W/2T/19L",
+        "p_value": 0.011345
+      }
+    }
+  },
+  "expR2_sensitivity": {
+    "All_68": {
+      "DG_RoleMoE_D_vs_B": {
+        "n": 68,
+        "mean_a": 10.0,
+        "mean_b": 7.3,
+        "delta_pp": 2.7,
+        "wtl": "32W/20T/16L",
+        "p_value": 0.004161
+      },
+      "RoleMoE_NoDG_D_vs_B": {
+        "n": 68,
+        "mean_a": 9.41,
+        "mean_b": 7.25,
+        "delta_pp": 2.16,
+        "wtl": "30W/19T/19L",
+        "p_value": 0.045347
+      }
+    },
+    "Strictly_Clean_n61_Excl_MultiRRM_And_ParalogOverlap": {
+      "DG_RoleMoE_D_vs_B": {
+        "n": 61,
+        "mean_a": 9.51,
+        "mean_b": 6.99,
+        "delta_pp": 2.51,
+        "wtl": "28W/18T/15L",
+        "p_value": 0.008502
+      },
+      "RoleMoE_NoDG_D_vs_B": {
+        "n": 61,
+        "mean_a": 9.4,
+        "mean_b": 7.49,
+        "delta_pp": 1.91,
+        "wtl": "27W/16T/18L",
+        "p_value": 0.059952
+      }
+    },
+    "Tier3_All_22": {
+      "DG_RoleMoE_D_vs_B": {
+        "n": 22,
+        "mean_a": 9.55,
+        "mean_b": 7.12,
+        "delta_pp": 2.42,
+        "wtl": "9W/8T/5L",
+        "p_value": 0.207937
+      },
+      "RoleMoE_NoDG_D_vs_B": {
+        "n": 22,
+        "mean_a": 7.73,
+        "mean_b": 6.67,
+        "delta_pp": 1.06,
+        "wtl": "8W/6T/8L",
+        "p_value": 0.517346
+      }
+    },
+    "Tier3_Pure_NonRRM": {
+      "DG_RoleMoE_D_vs_B": {
+        "n": 17,
+        "mean_a": 7.45,
+        "mean_b": 6.27,
+        "delta_pp": 1.18,
+        "wtl": "6W/6T/5L",
+        "p_value": 0.788086
+      },
+      "RoleMoE_NoDG_D_vs_B": {
+        "n": 17,
+        "mean_a": 6.86,
+        "mean_b": 7.06,
+        "delta_pp": -0.2,
+        "wtl": "6W/4T/7L",
+        "p_value": 0.751465
+      }
+    },
+    "Tier3_MultiDomain_RRM": {
+      "DG_RoleMoE_D_vs_B": {
+        "n": 5,
+        "mean_a": 16.67,
+        "mean_b": 10.0,
+        "delta_pp": 6.67,
+        "wtl": "3W/2T/0L",
+        "p_value": 0.25
+      },
+      "RoleMoE_NoDG_D_vs_B": {
+        "n": 5,
+        "mean_a": 10.67,
+        "mean_b": 5.33,
+        "delta_pp": 5.33,
+        "wtl": "2W/2T/1L",
+        "p_value": 0.75
+      }
+    },
+    "Tier2A_Reclassified_28_incl_PCBP2": {
+      "DG_RoleMoE_D_vs_B": {
+        "n": 28,
+        "mean_a": 8.93,
+        "mean_b": 7.5,
+        "delta_pp": 1.43,
+        "wtl": "13W/7T/8L",
+        "p_value": 0.223263
+      },
+      "RoleMoE_NoDG_D_vs_B": {
+        "n": 28,
+        "mean_a": 8.45,
+        "mean_b": 6.07,
+        "delta_pp": 2.38,
+        "wtl": "13W/9T/6L",
+        "p_value": 0.176743
+      }
+    },
+    "Tier2A_Clean_Excl_RBMS1_KHDRBS2": {
+      "DG_RoleMoE_D_vs_B": {
+        "n": 26,
+        "mean_a": 8.97,
+        "mean_b": 7.31,
+        "delta_pp": 1.67,
+        "wtl": "12W/7T/7L",
+        "p_value": 0.158441
+      },
+      "RoleMoE_NoDG_D_vs_B": {
+        "n": 26,
+        "mean_a": 8.59,
+        "mean_b": 6.15,
+        "delta_pp": 2.44,
+        "wtl": "12W/8T/6L",
+        "p_value": 0.205687
+      }
+    },
+    "Tier2B_True_n2_HNRNPK_MBNL1": {
+      "DG_RoleMoE_D_vs_B": {
+        "n": 2,
+        "mean_a": 11.67,
+        "mean_b": 6.67,
+        "delta_pp": 5.0,
+        "wtl": "1W/0T/1L",
+        "p_value": 1.0
+      },
+      "RoleMoE_NoDG_D_vs_B": {
+        "n": 2,
+        "mean_a": 8.33,
+        "mean_b": 5.0,
+        "delta_pp": 3.33,
+        "wtl": "1W/0T/1L",
+        "p_value": 1.0
+      }
+    },
+    "Unique_ParentKey_n61_Averaged": {
+      "DG_RoleMoE_D_vs_B": {
+        "n": 61,
+        "mean_a": 10.24,
+        "mean_b": 7.72,
+        "delta_pp": 2.51,
+        "wtl": "30W/17T/14L",
+        "p_value": 0.010896
+      },
+      "RoleMoE_NoDG_D_vs_B": {
+        "n": 61,
+        "mean_a": 9.81,
+        "mean_b": 7.7,
+        "delta_pp": 2.1,
+        "wtl": "27W/16T/18L",
+        "p_value": 0.056985
+      }
+    },
+    "Strictly_Clean_Unique_ParentKey_n55_Joint": {
+      "n": 55,
+      "DG_RoleMoE_D_vs_B": {
+        "n": 55,
+        "mean_a": 9.69,
+        "mean_b": 7.29,
+        "delta_pp": 2.39,
+        "wtl": "26W/16T/13L",
+        "p_value": 0.019291
+      },
+      "DG_RoleMoE_D_vs_C": {
+        "n": 55,
+        "mean_a": 9.69,
+        "mean_b": 8.17,
+        "delta_pp": 1.52,
+        "wtl": "24W/14T/17L",
+        "p_value": 0.203538
+      },
+      "RoleMoE_NoDG_D_vs_B": {
+        "n": 55,
+        "mean_a": 9.76,
+        "mean_b": 8.06,
+        "delta_pp": 1.7,
+        "wtl": "24W/14T/17L",
+        "p_value": 0.100842
+      }
+    }
+  },
+  "tier2a_paralog_exclusion_criterion": "Excludes the 2 Tier 2A constructs linked to cross-platform RNAffinityDB/Train_Pool alias or MSSP paralog overlaps (KHDRBS2_RBNS vs. RNAffDB_SAM68/KHDRBS1; RBMS1_RNCMPT00152 vs. Train_Pool RBMS3) alongside the 5 multi-domain RRM Tier 3 constructs (EWSR1, FUS, NELFE_70nt, RBM5 x2). Remaining within-clan paralogs (e.g., ZFP36L1/L2, PCBP3, SRSF4) conform to the intended within-clan Tier 2A split definition.",
+  "strictly_clean_unique_parent_key_n": 55
+}

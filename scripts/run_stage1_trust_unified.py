@@ -125,7 +125,7 @@ def load_seen_gen_datasets_unpadded() -> dict[str, dict]:
     puf4_aa = d_meta["constructs"]["PUF4_537_888"]["prot_seq"]
     proteins = {**SEEN_PROTEINS, "PUF4_537_888": puf4_aa}
 
-    rc = np.load(Path.home() / "workspace/rna-pbl/dataset/data.npz", allow_pickle=False)
+    rc = np.load(Path(os.environ.get("RNACOMPETE_NPZ", str(Path(__file__).resolve().parents[1] / "datasets" / "rnacompete_data.npz"))), allow_pickle=False)
     rc_seq, rc_len, rc_sp, rc_sig, rc_grade = rc["seq"], rc["length"], rc["split"], rc["signal"], rc["grade"]
     tr_idx = np.nonzero(rc_sp == 0)[0]
     va_idx = np.nonzero(rc_sp == 2)[0]
@@ -932,7 +932,7 @@ def main() -> None:
     qual = json.loads((ROOT / "results" / "phase1b" / "phase1b_isolated_oracles_qualification.json").read_text(encoding="utf-8"))
     d_meta = json.loads((DATA_DIR / "direct_5constructs_meta.json").read_text(encoding="utf-8"))
     d_npz = np.load(DATA_DIR / "direct_5constructs_locked.npz", allow_pickle=False)
-    rc_npz = np.load(Path.home() / "workspace/rna-pbl/dataset/data.npz", allow_pickle=False)
+    rc_npz = np.load(Path(os.environ.get("RNACOMPETE_NPZ", str(Path(__file__).resolve().parents[1] / "datasets" / "rnacompete_data.npz"))), allow_pickle=False)
     rc_seq, rc_len, rc_sp = rc_npz["seq"], rc_npz["length"], rc_npz["split"]
     rc_tr_idx = np.nonzero(rc_sp == 0)[0][:400]
     rc_ref_strs = ["".join(IDX_TO_BASE[int(x)] for x in rc_seq[i, : int(rc_len[i])]) for i in rc_tr_idx]

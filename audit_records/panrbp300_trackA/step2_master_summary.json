@@ -1,6 +1,6 @@
 {
   "timestamp_utc": "2026-12-23T10:26:01.661413+00:00",
-  "pnu141_free_disk_gb": 36.01,
+  "host_free_disk_gb": 36.01,
   "row_counts": {
     "multibase_draft_profile_rows": 340,
     "pdb_3d_complexes": 40,
@@ -9,7 +9,7 @@
   "step2b_multibase": {
     "timestamp_utc": "2026-12-23T10:25:46.945743+00:00",
     "elapsed_sec": 708.51,
-    "pnu141_free_disk_gb": 36.01,
+    "host_free_disk_gb": 36.01,
     "n_targets": 68,
     "total_raw_drafts_generated": 27200,
     "native_length_distribution": {
@@ -343,7 +343,7 @@
   "step2c_mechanistic_validation": {
     "timestamp_utc": "2026-12-23T10:23:05.614681+00:00",
     "elapsed_sec": 151.22,
-    "pnu141_free_disk_gb": 36.01,
+    "host_free_disk_gb": 36.01,
     "pdb_3d_validation": {
       "n_complexes": 40,
       "mean_rna_interface_auroc": 0.5088,

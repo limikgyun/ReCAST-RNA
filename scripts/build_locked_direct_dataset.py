@@ -1,6 +1,6 @@
 """
 Build leak-free, core-disjoint quantitative RBP-RNA dataset archive (28,492 rows across 5 direct constructs)
-to pair with pnu141's existing 219,934-row RNAcompete data.npz (HuR, SRSF1), yielding 7 constructs across 3 tiers:
+to pair with the existing 219,934-row RNAcompete data.npz (HuR, SRSF1), yielding 7 constructs across 3 tiers:
   - Seen RBP:      ELAVL1_HuR, SRSF1 (from data.npz), PUF4_537_888
   - Unseen RBP:    PUM1_828_1176, PUM2_706_1059, PUM1_MUT3_1 (0 gen_train rows!)
   - Unseen Family: NELFE_70nt (70-nt full-length HiTS-RAP, 0 gen_train rows, PRI30k=0, PRA201=0!)
